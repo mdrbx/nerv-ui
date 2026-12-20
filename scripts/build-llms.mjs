@@ -22,14 +22,15 @@ const llmsTxt = `# NERV-UI v${pkg.version}
 - Optional peers: \`npm install three\` (for \`@mdrbx/nerv-ui/3d\`), \`npm install @xyflow/react\` (for \`@mdrbx/nerv-ui/flow\`)
 - Stylesheet: \`import "@mdrbx/nerv-ui/styles.css";\`
 - shadcn Registry (all items): \`npx shadcn@latest add ${siteBase}/r/nerv-all.json\`
-- Agent Skill: \`npx skills add https://github.com/mdrbx/nerv-ui --skill nerv-ui\`
+- Agent Skill (Build v2): \`npx skills add https://github.com/mdrbx/nerv-ui --skill nerv-ui\`
+- Agent Skill (Migrate v1 -> v2): \`npx skills add https://github.com/mdrbx/nerv-ui --skill nerv-ui-migrate-v2\`
 
 ## Key Documentation & Pages
-- [Control Room Overview](${siteBase}/): Living multi-scenario command center
-- [Component Catalog](${siteBase}/components/): 71 interactive multi-theme component stages
+- [Control Room Overview](${siteBase}/): 5-Act Episode Crisis Simulator command center
+- [Component Catalog](${siteBase}/components/): 80 interactive visual-preview component stages
 - [Copyable Blocks](${siteBase}/blocks/): 7 drop-in composite blocks
-- [Typeset & TitleScreen Studio](${siteBase}/typeset/): Interactive 9-font typography & 4:3 title card studio
-- [Application Examples](${siteBase}/examples/): 5 full-page templates across 5 themes
+- [Typeset & TitleScreen Studio](${siteBase}/typeset/): Interactive 9-font typography & multi-aspect title card studio
+- [Application Examples](${siteBase}/examples/): 15 full-page templates across 5 themes
 - [Documentation](${siteBase}/docs/): Quick start & subpath architecture
 - [Installation Guide](${siteBase}/docs/installation/): Vite, Next.js SSR zero-FOUC, shadcn CLI
 - [Theming (5 Worlds)](${siteBase}/docs/theming/): Original, Modern, Mono, Wille, Blueprint & custom themes
@@ -39,7 +40,7 @@ const llmsTxt = `# NERV-UI v${pkg.version}
 - [Full LLM Reference](${siteBase}/llms-full.txt): Complete API, tokens, and registry manifest
 
 ## Subpath Entry Points
-- \`@mdrbx/nerv-ui\`: NervShell, 32 Base UI primitives, 15 telemetry & chart components, 11 real-time/crisis instruments, 9 signature exclusives, SystemMap
+- \`@mdrbx/nerv-ui\`: NervShell, 32 Base UI primitives, 15 telemetry & chart components, 11 real-time/crisis instruments, 9 signature exclusives, 9 canon TV/EoE/Rebuild displays, SystemMap
 - \`@mdrbx/nerv-ui/styles.css\`: Standalone scoped stylesheet (.nerv-shell)
 - \`@mdrbx/nerv-ui/server\`: SSR-safe \`getNervThemeInitScript()\` (Next.js Server Component safe)
 - \`@mdrbx/nerv-ui/post\`: \`NervPostLayer\` & \`POST_THEME_PROFILES\` (WebGPU -> WebGL2 -> Canvas 2D, 0 deps)

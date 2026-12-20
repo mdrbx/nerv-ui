@@ -424,6 +424,27 @@ export function App({ children }: { children: React.ReactNode }) {
       </header>
 
       <CodeTabs
+        title="AUTOMATED AI MIGRATION SKILL (CLAUDE CODE / CODEX / CURSOR / ANTIGRAVITY)"
+        tabs={[
+          {
+            id: "skill-cli",
+            label: "Install Migration Skill",
+            code: `# Install the dedicated v1 -> v2 migration skill for your coding agent
+npx skills add https://github.com/mdrbx/nerv-ui --skill nerv-ui-migrate-v2
+
+# Then prompt your agent:
+# "Migrate this repository from @mdrbx/nerv-ui v1 to v2.0.0 using the nerv-ui-migrate-v2 skill."`,
+          },
+          {
+            id: "both-skills",
+            label: "Install Both Skills",
+            code: `npx skills add https://github.com/mdrbx/nerv-ui --skill nerv-ui
+npx skills add https://github.com/mdrbx/nerv-ui --skill nerv-ui-migrate-v2`,
+          },
+        ]}
+      />
+
+      <CodeTabs
         title="BEFORE (v1.0.8) vs AFTER (v2.0.0)"
         tabs={[
           {

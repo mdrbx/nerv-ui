@@ -1,33 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import {
-  Badge,
-  Card,
-  Countdown,
-  Gauge,
-  PieChart,
-  SeeleMonolith,
-  SegmentedControl,
-  Stepper,
-  SyncBlock,
-  TargetingReticle,
-  TerminalConsole,
-  UnitDossier,
-  useNervShell,
-} from "@mdrbx/nerv-ui";
-import { AgentOpsBlock } from "../../blocks/AgentOpsBlock";
-import { AuthTerminalBlock } from "../../blocks/AuthTerminalBlock";
-import { IncidentWarRoomBlock } from "../../blocks/IncidentWarRoomBlock";
-import { MagiConsensusBlock } from "../../blocks/MagiConsensusBlock";
-import { SurveillanceDeckBlock } from "../../blocks/SurveillanceDeckBlock";
-import { TacticalTopoBlock } from "../../blocks/TacticalTopoBlock";
+import Link from "next/link";
+import { Badge, SegmentedControl, useNervShell } from "@mdrbx/nerv-ui";
+import { EXAMPLE_TEMPLATES, type ExampleGroup } from "../../lib/examples";
+import { CatalogCardPreview } from "../../components/CatalogCardPreview";
 
-type ExampleId = "warroom" | "surveillance" | "agents" | "magi" | "auth";
-
-export default function ExamplesPage() {
+export default function ExamplesIndexPage() {
   const { meta } = useNervShell();
-  const [active, setActive] = useState<ExampleId>("warroom");
+  const [group, setGroup] = useState<"all" | ExampleGroup>("all");
+
+  const visible =
+    group === "all"
+      ? EXAMPLE_TEMPLATES
+      : EXAMPLE_TEMPLATES.filter((t) => t.group === group);
+
+  const ops = visible.filter((t) => t.group === "operations");
+  const apps = visible.filter((t) => t.group === "applications");
 
   return (
     <div className="site-stack">
@@ -35,118 +24,124 @@ export default function ExamplesPage() {
         <div className="site-row-between">
           <div className="site-stack-sm">
             <span className="site-page-kicker">
-              FULL-PAGE APPLICATION TEMPLATES // MULTI-THEME LIVE DEMOS ({meta.label.toUpperCase()})
+              15 FULL-PAGE APPLICATION TEMPLATES // MULTI-THEME LIVE DEMOS ({meta.label.toUpperCase()})
             </span>
             <h1 className="site-page-title">APPLICATION EXAMPLES</h1>
             <p className="site-page-desc">
-              Five end-to-end operational interfaces demonstrating NERV-UI v2.0 across command
-              centers, surveillance decks, autonomous AI agent operations, MAGI consensus terminals,
-              and zero-trust authentication gates. Toggle any of the 5 themes in the top bar to
-              transform every template instantaneously.
+              Fifteen complete operational &amp; production application pages spanning iconic NERV / WILLE
+              command consoles (Central Dogma, Operation Yashima, Entry Plug, MAGI 666, AAA Wunder) and
+              real-world software screens (AI Agent Ops, Zero-Trust Auth, File Vault, Incident Reports, Forms, System States).
             </p>
           </div>
           <Badge tone="nominal" variant="subtle">
-            5 TEMPLATES × 5 THEMES
+            15 PAGES × 5 THEMES
           </Badge>
         </div>
 
         <SegmentedControl
-          ariaLabel="Select application template"
-          value={active}
-          onValueChange={(v) => setActive(v as ExampleId)}
+          ariaLabel="Filter example templates"
+          value={group}
+          onValueChange={(v) => setGroup(v as "all" | ExampleGroup)}
           options={[
-            { value: "warroom", label: "01 WAR-ROOM" },
-            { value: "surveillance", label: "02 SURVEILLANCE" },
-            { value: "agents", label: "03 AGENT FLEET" },
-            { value: "magi", label: "04 MAGI CONSOLE" },
-            { value: "auth", label: "05 CLEARANCE GATE" },
+            { value: "all", label: `ALL TEMPLATES (${EXAMPLE_TEMPLATES.length})` },
+            { value: "operations", label: "NERV & WILLE OPS (8)" },
+            { value: "applications", label: "PRODUCTION APPS (7)" },
           ]}
         />
       </header>
 
-      {active === "warroom" && (
-        <div className="site-stack">
-          <IncidentWarRoomBlock />
-          <div className="site-grid-cockpit">
-            <SyncBlock scenario="perturbation" channelCount={6} />
-            <div className="site-stack">
-              <Countdown initialSeconds={300} />
-              <TacticalTopoBlock />
+      {ops.length > 0 && (
+        <section className="site-stack-sm">
+          <div className="site-catalog-section-head">
+            <div className="site-row">
+              <span className="site-catalog-section-index">01</span>
+              <h2 className="site-catalog-section-title">NERV &amp; WILLE TACTICAL OPERATIONS</h2>
+              <span className="nerv-chart-jp">作戦発令所</span>
             </div>
+            <Badge tone="accent" variant="outline" showGlyph={false}>
+              {ops.length} FULL PAGES
+            </Badge>
           </div>
-        </div>
+
+          <div className="site-grid-gallery">
+            {ops.map((tpl) => (
+              <Link key={tpl.slug} href={`/examples/${tpl.slug}/`} className="site-visual-card">
+                <CatalogCardPreview slug={tpl.previewSlug} />
+                <div className="site-visual-card-meta">
+                  <div className="site-row-between">
+                    <span className="nerv-type-mono" style={{ fontSize: "var(--nerv-text-2xs)", color: "var(--nerv-accent)", fontWeight: 700 }}>
+                      {tpl.code} // {tpl.jpLabel}
+                    </span>
+                    <Badge tone="info" variant="subtle" showGlyph={false}>
+                      {tpl.recommendedTheme.toUpperCase()}
+                    </Badge>
+                  </div>
+                  <h3 className="site-catalog-title">{tpl.title}</h3>
+                  <p className="site-catalog-desc">{tpl.description}</p>
+                  <div className="site-row-between" style={{ marginTop: "auto", paddingTop: "0.35rem" }}>
+                    <div className="site-row">
+                      {tpl.components.slice(0, 3).map((c) => (
+                        <Badge key={c} tone="neutral" variant="outline" showGlyph={false}>
+                          {c}
+                        </Badge>
+                      ))}
+                    </div>
+                    <span className="nerv-type-mono" style={{ fontSize: "var(--nerv-text-2xs)", color: "var(--nerv-accent)" }}>
+                      LAUNCH →
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
       )}
 
-      {active === "surveillance" && (
-        <div className="site-stack">
-          <SurveillanceDeckBlock />
-          <div className="site-grid-2">
-            <TargetingReticle height={240} />
-            <TerminalConsole maxHeight={240} />
+      {apps.length > 0 && (
+        <section className="site-stack-sm">
+          <div className="site-catalog-section-head">
+            <div className="site-row">
+              <span className="site-catalog-section-index">02</span>
+              <h2 className="site-catalog-section-title">PRODUCTION SOFTWARE &amp; APP SCREENS</h2>
+              <span className="nerv-chart-jp">実用画面</span>
+            </div>
+            <Badge tone="nominal" variant="outline" showGlyph={false}>
+              {apps.length} FULL PAGES
+            </Badge>
           </div>
-        </div>
-      )}
 
-      {active === "agents" && (
-        <div className="site-stack">
-          <AgentOpsBlock />
-          <div className="site-grid-2">
-            <Gauge label="FLEET UTILIZATION" value={79} unit="%" threshold={90} />
-            <PieChart
-              title="WORKLOAD DISTRIBUTION"
-              variant="donut"
-              unit="%"
-              slices={[
-                { id: "code", label: "SYNTHESIS", value: 46, tone: "accent" },
-                { id: "verify", label: "VERIFICATION", value: 31, tone: "nominal" },
-                { id: "audit", label: "SECURITY", value: 23, tone: "info" },
-              ]}
-            />
+          <div className="site-grid-gallery">
+            {apps.map((tpl) => (
+              <Link key={tpl.slug} href={`/examples/${tpl.slug}/`} className="site-visual-card">
+                <CatalogCardPreview slug={tpl.previewSlug} />
+                <div className="site-visual-card-meta">
+                  <div className="site-row-between">
+                    <span className="nerv-type-mono" style={{ fontSize: "var(--nerv-text-2xs)", color: "var(--nerv-accent)", fontWeight: 700 }}>
+                      {tpl.code} // {tpl.jpLabel}
+                    </span>
+                    <Badge tone="nominal" variant="subtle" showGlyph={false}>
+                      {tpl.recommendedTheme.toUpperCase()}
+                    </Badge>
+                  </div>
+                  <h3 className="site-catalog-title">{tpl.title}</h3>
+                  <p className="site-catalog-desc">{tpl.description}</p>
+                  <div className="site-row-between" style={{ marginTop: "auto", paddingTop: "0.35rem" }}>
+                    <div className="site-row">
+                      {tpl.components.slice(0, 3).map((c) => (
+                        <Badge key={c} tone="neutral" variant="outline" showGlyph={false}>
+                          {c}
+                        </Badge>
+                      ))}
+                    </div>
+                    <span className="nerv-type-mono" style={{ fontSize: "var(--nerv-text-2xs)", color: "var(--nerv-accent)" }}>
+                      LAUNCH →
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            ))}
           </div>
-        </div>
-      )}
-
-      {active === "magi" && (
-        <div className="site-stack">
-          <MagiConsensusBlock />
-          <div className="site-grid-2">
-            <Card title="SEELE AUDIO COUNCIL // SOUND ONLY">
-              <div className="nerv-monolith-row">
-                <SeeleMonolith number={1} speaking />
-                <SeeleMonolith number={2} />
-                <SeeleMonolith number={3} speaking />
-                <SeeleMonolith number={4} />
-              </div>
-            </Card>
-            <UnitDossier
-              code="MAGI-OP-01"
-              name="CHIEF SYSTEMS ARCHITECT"
-              role="QUORUM VERIFICATION LEAD"
-              status="ONLINE"
-              syncRatio={94}
-              fields={[
-                { label: "NODE ACCESS", value: "ALL 3 SLABS" },
-                { label: "INTRUSION", value: "CONTAINED" },
-                { label: "AUDIT LOG", value: "SIGNED" },
-              ]}
-            />
-          </div>
-        </div>
-      )}
-
-      {active === "auth" && (
-        <div className="site-stack">
-          <Card title="CLEARANCE VERIFICATION SEQUENCE">
-            <Stepper
-              steps={[
-                { id: "1", label: "CALLSIGN", description: "OPERATOR ID", status: "completed" },
-                { id: "2", label: "PASSKEY", description: "HARDWARE KEY", status: "active" },
-                { id: "3", label: "DECRYPT", description: "LEVEL 04 DOSSIER", status: "pending" },
-              ]}
-            />
-          </Card>
-          <AuthTerminalBlock />
-        </div>
+        </section>
       )}
     </div>
   );

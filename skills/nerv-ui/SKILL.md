@@ -90,10 +90,14 @@ Read [the recipes](references/recipes.md) before composing dashboards, real-time
 
 ## Skill installation
 
-The canonical skill source is `skills/nerv-ui/` (exposed in-repo via symlinks at `.agents/skills/nerv-ui` and `.claude/skills/nerv-ui`).
+The canonical skill sources live in `skills/` (exposed in-repo via symlinks at `.agents/skills/` and `.claude/skills/`):
 
 ```bash
+# Build new interfaces with NERV-UI v2.0
 npx skills add https://github.com/mdrbx/nerv-ui --skill nerv-ui
+
+# Migrate an existing v1.x codebase to v2.0.0 automatically
+npx skills add https://github.com/mdrbx/nerv-ui --skill nerv-ui-migrate-v2
 ```
 
 ## Verification
