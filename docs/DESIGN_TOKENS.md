@@ -1,6 +1,6 @@
 # NERV-UI v2.0 // Design Tokens & Scoped CSS Architecture
 
-NERV-UI v2.0 ships a **100% standalone, zero-Tailwind, zero-CSS-in-JS** stylesheet (`@mdrbx/nerv-ui/styles.css`) compiled by LightningCSS.
+NERV-UI v2.0 ships a standalone stylesheet (`@mdrbx/nerv-ui/styles.css`) compiled by LightningCSS, with no Tailwind CSS or runtime CSS-in-JS required.
 
 Every selector in the stylesheet is strictly scoped under `.nerv-shell` (enforced by automated tests in `packages/nerv-ui/src/styles/styles.scoping.test.ts`), guaranteeing zero global resets and zero leakage into host application styles.
 
