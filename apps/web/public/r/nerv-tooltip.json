@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nerv-tooltip",
+  "type": "registry:component",
+  "title": "Tooltip",
+  "description": "Accessible hover and keyboard focus tooltip built on Base UI Tooltip.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+  ],
+  "files": [
+    {
+      "path": "components/nerv/components/Tooltip.tsx",
+      "type": "registry:component",
+      "target": "components/nerv/components/Tooltip.tsx",
+      "content": "import { isValidElement, type ReactNode } from \"react\";\nimport { Tooltip as BaseTooltip } from \"@base-ui/react/tooltip\";\nimport { NervPortalScope } from \"../shell\";\nimport { cx } from \"../utils/cx\";\n\nexport interface NervTooltipProviderProps {\n  delay?: number;\n  closeDelay?: number;\n  children: ReactNode;\n}\n\nexport function NervTooltipProvider({\n  delay = 200,\n  closeDelay = 0,\n  children,\n}: NervTooltipProviderProps) {\n  return (\n    <BaseTooltip.Provider delay={delay} closeDelay={closeDelay}>\n      {children}\n    </BaseTooltip.Provider>\n  );\n}\n\nexport interface TooltipProps {\n  content: ReactNode;\n  side?: \"top\" | \"bottom\" | \"left\" | \"right\";\n  align?: \"start\" | \"center\" | \"end\";\n  delay?: number;\n  children: ReactNode;\n  className?: string;\n}\n\nexport function Tooltip({\n  content,\n  side = \"top\",\n  align = \"center\",\n  delay = 200,\n  children,\n  className,\n}: TooltipProps) {\n  return (\n    <BaseTooltip.Root>\n      {isValidElement(children) ? (\n        <BaseTooltip.Trigger delay={delay} render={children} />\n      ) : (\n        <BaseTooltip.Trigger delay={delay} render={<span tabIndex={0} />}>\n          {children}\n        </BaseTooltip.Trigger>\n      )}\n      <BaseTooltip.Portal>\n        <NervPortalScope>\n          <BaseTooltip.Positioner\n            side={side}\n            align={align}\n            sideOffset={6}\n            className=\"nerv-popup-positioner\"\n          >\n            <BaseTooltip.Popup className={cx(\"nerv-tooltip-popup\", className)}>\n              {content}\n            </BaseTooltip.Popup>\n          </BaseTooltip.Positioner>\n        </NervPortalScope>\n      </BaseTooltip.Portal>\n    </BaseTooltip.Root>\n  );\n}\n"
+    }
+  ]
+}

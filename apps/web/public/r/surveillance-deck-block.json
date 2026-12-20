@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "surveillance-deck-block",
+  "type": "registry:block",
+  "title": "Surveillance Deck Block",
+  "description": "Multi-feed SurveillanceWall framed by MonitorOverlay with AlertFlash marquee, Countdown timer, and StatusPlate channels.",
+  "dependencies": [
+    "@mdrbx/nerv-ui"
+  ],
+  "registryDependencies": [
+    "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json",
+    "https://mdrbx.github.io/nerv-ui/r/nerv-surveillance-wall.json",
+    "https://mdrbx.github.io/nerv-ui/r/nerv-monitor-overlay.json",
+    "https://mdrbx.github.io/nerv-ui/r/nerv-alert-flash.json",
+    "https://mdrbx.github.io/nerv-ui/r/nerv-countdown.json",
+    "https://mdrbx.github.io/nerv-ui/r/nerv-status-plate.json"
+  ],
+  "files": [
+    {
+      "path": "components/nerv/blocks/SurveillanceDeckBlock.tsx",
+      "type": "registry:component",
+      "target": "components/nerv/blocks/SurveillanceDeckBlock.tsx",
+      "content": "\"use client\";\n\nimport {\n  AlertFlash,\n  Card,\n  Countdown,\n  MonitorOverlay,\n  StatusPlate,\n  SurveillanceWall,\n} from \"@mdrbx/nerv-ui\";\n\nexport function SurveillanceDeckBlock() {\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"var(--nerv-space-4)\" }}>\n      <AlertFlash word=\"PERIMETER INTERCEPT\" jpPlate=\"監視網作動\" rateHz={1} />\n\n      <div style={{ display: \"grid\", gridTemplateColumns: \"minmax(0, 1.5fr) minmax(0, 1fr)\", gap: \"var(--nerv-space-4)\" }}>\n        <div style={{ position: \"relative\" }}>\n          <SurveillanceWall\n            columns={2}\n            feeds={[\n              { id: \"CAM-01\", label: \"CENTRAL DOGMA\", subLabel: \"SECTOR 01\", status: \"active\" },\n              { id: \"CAM-02\", label: \"PYLON BAY 03\", subLabel: \"THERMAL HIGH\", status: \"warning\" },\n              { id: \"CAM-03\", label: \"GEOFRONT GATE\", subLabel: \"CARRIER LOST\", status: \"signal-lost\" },\n              { id: \"CAM-04\", label: \"TERMINAL SHAFT\", subLabel: \"LOCKED\", status: \"active\" },\n            ]}\n          />\n          <MonitorOverlay label=\"INTERCEPT WALL\" secondaryLabel=\"4 CHANNELS\" opacity={0.35} />\n        </div>\n\n        <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"var(--nerv-space-3)\" }}>\n          <Countdown initialSeconds={300} />\n          <Card title=\"FEED CHANNEL HEALTH\" variant=\"telemetry\">\n            <div style={{ display: \"flex\", flexWrap: \"wrap\", gap: \"var(--nerv-space-2)\" }}>\n              <StatusPlate label=\"CAM-01 LOCK\" jpLabel=\"正常\" tone=\"nominal\" />\n              <StatusPlate label=\"CAM-02 HEAT\" jpLabel=\"高温\" tone=\"warning\" />\n              <StatusPlate label=\"CAM-03 LOSS\" jpLabel=\"喪失\" tone=\"alert\" blink />\n            </div>\n          </Card>\n        </div>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

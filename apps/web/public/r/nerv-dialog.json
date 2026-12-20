@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nerv-dialog",
+  "type": "registry:component",
+  "title": "Dialog",
+  "description": "Accessible modal dialog with focus trap and theme-scoped Portal built on Base UI Dialog.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+  ],
+  "files": [
+    {
+      "path": "components/nerv/components/Dialog.tsx",
+      "type": "registry:component",
+      "target": "components/nerv/components/Dialog.tsx",
+      "content": "import { isValidElement, type ReactNode } from \"react\";\nimport { Dialog as BaseDialog } from \"@base-ui/react/dialog\";\nimport { NervPortalScope } from \"../shell\";\nimport { useNervSfx, type NervTone } from \"../theme\";\nimport { cx } from \"../utils/cx\";\n\nexport interface DialogProps {\n  open?: boolean;\n  defaultOpen?: boolean;\n  onOpenChange?: (open: boolean) => void;\n  trigger?: ReactNode;\n  title: ReactNode;\n  description?: ReactNode;\n  code?: string;\n  tone?: NervTone;\n  hazardStripes?: boolean;\n  showClose?: boolean;\n  footer?: ReactNode;\n  children?: ReactNode;\n  className?: string;\n}\n\nexport function Dialog({\n  open,\n  defaultOpen,\n  onOpenChange,\n  trigger,\n  title,\n  description,\n  code = \"MAGI.SYS\",\n  tone = \"accent\",\n  hazardStripes = false,\n  showClose = true,\n  footer,\n  children,\n  className,\n}: DialogProps) {\n  const { play } = useNervSfx();\n\n  return (\n    <BaseDialog.Root\n      open={open}\n      defaultOpen={defaultOpen}\n      onOpenChange={(next) => {\n        play(next ? \"select\" : \"cut\");\n        onOpenChange?.(next);\n      }}\n    >\n      {trigger &&\n        (isValidElement(trigger) ? (\n          <BaseDialog.Trigger render={trigger} />\n        ) : (\n          <BaseDialog.Trigger className=\"nerv-btn\">{trigger}</BaseDialog.Trigger>\n        ))}\n\n      <BaseDialog.Portal>\n        <NervPortalScope>\n          <BaseDialog.Backdrop className=\"nerv-backdrop\" />\n          <BaseDialog.Popup\n            data-tone={tone}\n            className={cx(\"nerv-dialog-popup\", className)}\n          >\n            {hazardStripes && <div className=\"nerv-hazard-tape nerv-hazard-animated\" aria-hidden=\"true\" />}\n\n            <div className=\"nerv-dialog-header\">\n              <div style={{ display: \"flex\", alignItems: \"center\", gap: \"0.6rem\" }}>\n                <BaseDialog.Title className=\"nerv-dialog-title\">{title}</BaseDialog.Title>\n                {code && (\n                  <span className=\"nerv-type-mono\" style={{ fontSize: \"var(--nerv-text-2xs)\", color: \"var(--nerv-ink-subtle)\" }}>\n                    {code}\n                  </span>\n                )}\n              </div>\n              {showClose && (\n                <BaseDialog.Close className=\"nerv-dialog-close\" aria-label=\"Close dialog\">\n                  ✕\n                </BaseDialog.Close>\n              )}\n            </div>\n\n            <div className=\"nerv-dialog-body\">\n              {description && (\n                <BaseDialog.Description className=\"nerv-dialog-desc\">\n                  {description}\n                </BaseDialog.Description>\n              )}\n              {children}\n            </div>\n\n            {footer && <div className=\"nerv-dialog-footer\">{footer}</div>}\n\n            {hazardStripes && <div className=\"nerv-hazard-tape nerv-hazard-animated\" aria-hidden=\"true\" />}\n          </BaseDialog.Popup>\n        </NervPortalScope>\n      </BaseDialog.Portal>\n    </BaseDialog.Root>\n  );\n}\n"
+    }
+  ]
+}

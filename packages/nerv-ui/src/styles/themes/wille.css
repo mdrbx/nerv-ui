@@ -1,0 +1,72 @@
+/* ==========================================================================
+   Theme: WILLE (Rebuild / AAA Wunder Tactical Deck)
+   Abyssal cobalt-navy hull, optical cyan telemetry, sync-magenta harmonics,
+   tactical amber caution, and razor-sharp high-density vector rails.
+   ========================================================================== */
+
+.nerv-shell[data-theme="wille"] {
+  color-scheme: dark;
+
+  --nerv-bg: #040912;
+  --nerv-bg-elevated: #081120;
+  --nerv-surface: #0b1629;
+  --nerv-surface-2: #10203a;
+  --nerv-surface-hover: rgba(56, 232, 255, 0.1);
+  --nerv-surface-active: rgba(56, 232, 255, 0.19);
+  --nerv-overlay: rgba(4, 9, 18, 0.86);
+
+  --nerv-ink: #e4f2ff;
+  --nerv-ink-strong: #f6fbff;
+  --nerv-ink-muted: rgba(208, 232, 255, 0.66);
+  --nerv-ink-subtle: rgba(160, 206, 245, 0.36);
+
+  --nerv-accent: #38e8ff;
+  --nerv-accent-ink: #031018;
+  --nerv-accent-soft: rgba(56, 232, 255, 0.13);
+
+  --nerv-nominal: #3ef2a5;
+  --nerv-nominal-ink: #031810;
+  --nerv-nominal-soft: rgba(62, 242, 165, 0.13);
+
+  --nerv-warning: #ffb020;
+  --nerv-warning-ink: #120b02;
+  --nerv-warning-soft: rgba(255, 176, 32, 0.16);
+
+  --nerv-alert: #ff3b30;
+  --nerv-alert-text: #ff6259;
+  --nerv-alert-ink: #ffffff;
+  --nerv-alert-soft: rgba(255, 59, 48, 0.22);
+
+  --nerv-info: #6ea8ff;
+  --nerv-info-ink: #040d1c;
+  --nerv-info-soft: rgba(110, 168, 255, 0.16);
+
+  --nerv-harmonic: #ff4da6;
+  --nerv-harmonic-soft: rgba(255, 77, 166, 0.16);
+
+  --nerv-border: rgba(56, 232, 255, 0.36);
+  --nerv-border-strong: rgba(56, 232, 255, 0.78);
+  --nerv-border-soft: rgba(56, 232, 255, 0.15);
+  --nerv-focus-ring: #38e8ff;
+  --nerv-grid-color: rgba(56, 232, 255, 0.055);
+
+  --nerv-font-display: var(--nerv-ff-telop);
+  --nerv-font-label: var(--nerv-ff-wide);
+  --nerv-font-title: var(--nerv-ff-mincho);
+  --nerv-font-body: var(--nerv-ff-geist);
+  --nerv-font-mono: var(--nerv-ff-mono);
+  --nerv-font-wide: var(--nerv-ff-wide);
+
+  --nerv-track-display: 0.05em;
+  --nerv-track-label: 0.15em;
+  --nerv-track-mono: 0.03em;
+  --nerv-heading-weight: 700;
+
+  --nerv-scanline-opacity: 0.025;
+  --nerv-grid-opacity: 0.8;
+
+  --nerv-glow: 0 0 12px rgba(56, 232, 255, 0.36);
+  --nerv-alert-glow: 0 0 14px rgba(255, 59, 48, 0.5);
+  --nerv-nominal-glow: 0 0 12px rgba(62, 242, 165, 0.3);
+  --nerv-text-glow: 0 0 8px rgba(56, 232, 255, 0.3);
+}

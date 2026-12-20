@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "auth-terminal-block",
+  "type": "registry:block",
+  "title": "Auth Clearance Terminal Block",
+  "description": "Zero-trust operator authentication terminal with accessible native labels, validation, Progress handshake, ClassifiedOverlay, and StatusStamp.",
+  "dependencies": [
+    "@mdrbx/nerv-ui"
+  ],
+  "registryDependencies": [
+    "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json",
+    "https://mdrbx.github.io/nerv-ui/r/nerv-input.json",
+    "https://mdrbx.github.io/nerv-ui/r/nerv-checkbox.json",
+    "https://mdrbx.github.io/nerv-ui/r/nerv-button.json",
+    "https://mdrbx.github.io/nerv-ui/r/nerv-progress.json",
+    "https://mdrbx.github.io/nerv-ui/r/nerv-classified-overlay.json",
+    "https://mdrbx.github.io/nerv-ui/r/nerv-status-stamp.json"
+  ],
+  "files": [
+    {
+      "path": "components/nerv/blocks/AuthTerminalBlock.tsx",
+      "type": "registry:component",
+      "target": "components/nerv/blocks/AuthTerminalBlock.tsx",
+      "content": "\"use client\";\n\nimport { useState, type FormEvent } from \"react\";\nimport {\n  Button,\n  Card,\n  Checkbox,\n  ClassifiedOverlay,\n  Input,\n  Progress,\n  StatusStamp,\n} from \"@mdrbx/nerv-ui\";\n\nexport function AuthTerminalBlock() {\n  const [operatorId, setOperatorId] = useState(\"KESTREL-04\");\n  const [passkey, setPasskey] = useState(\"MAGI-CLEARANCE-04\");\n  const [remember, setRemember] = useState(true);\n  const [error, setError] = useState<string | undefined>();\n  const [authorized, setAuthorized] = useState(false);\n\n  const handleSubmit = (e: FormEvent) => {\n    e.preventDefault();\n    if (!operatorId.trim() || passkey.trim().length < 6) {\n      setError(\"Valid Operator ID and >= 6 character clearance key required.\");\n      setAuthorized(false);\n      return;\n    }\n    setError(undefined);\n    setAuthorized(true);\n  };\n\n  return (\n    <div style={{ display: \"grid\", gridTemplateColumns: \"repeat(auto-fit, minmax(300px, 1fr))\", gap: \"var(--nerv-space-4)\" }}>\n      <Card\n        title=\"ZERO-TRUST CLEARANCE GATE // 認証端末\"\n        subtitle=\"Accessible native form labels, keyboard validation, and inert dossier unlock\"\n        bracketed\n      >\n        <form onSubmit={handleSubmit} style={{ display: \"flex\", flexDirection: \"column\", gap: \"var(--nerv-space-3)\" }}>\n          <Input\n            label=\"OPERATOR IDENTIFIER\"\n            value={operatorId}\n            onChange={(e) => setOperatorId(e.target.value)}\n            placeholder=\"KESTREL-04\"\n          />\n          <Input\n            label=\"CLEARANCE KEY\"\n            type=\"password\"\n            value={passkey}\n            onChange={(e) => setPasskey(e.target.value)}\n            error={error}\n          />\n          <Checkbox\n            label=\"BIND HARDWARE TOKEN TO CURRENT SESSION\"\n            checked={remember}\n            onCheckedChange={setRemember}\n          />\n          <Progress\n            label=\"BIOMETRIC HANDSHAKE\"\n            value={authorized ? 100 : 42}\n            tone={authorized ? \"nominal\" : \"accent\"}\n          />\n          <div style={{ display: \"flex\", gap: \"var(--nerv-space-2)\" }}>\n            <Button type=\"submit\" variant=\"primary\">\n              VERIFY CLEARANCE\n            </Button>\n            {authorized && (\n              <Button type=\"button\" variant=\"ghost\" onClick={() => setAuthorized(false)}>\n                RE-LOCK\n              </Button>\n            )}\n          </div>\n        </form>\n      </Card>\n\n      <Card title=\"RESTRICTED OPERATIONS DOSSIER\">\n        <ClassifiedOverlay\n          locked={!authorized}\n          classification=\"TOP SECRET // LEVEL 04\"\n          onUnlock={() => setAuthorized(true)}\n        >\n          <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"var(--nerv-space-3)\" }}>\n            <div style={{ display: \"flex\", justifyContent: \"space-between\", alignItems: \"center\" }}>\n              <strong className=\"nerv-type-title\" style={{ color: \"var(--nerv-accent)\" }}>\n                CLEARANCE GRANTED // {operatorId}\n              </strong>\n              <StatusStamp text=\"AUTHORIZED\" tone=\"nominal\" rotateDeg={-5} />\n            </div>\n            <p style={{ margin: 0, fontSize: \"var(--nerv-text-sm)\" }}>\n              Access unlocked to Terminal Dogma deployment keys, MAGI override console, and\n              sector bulkhead actuators.\n            </p>\n          </div>\n        </ClassifiedOverlay>\n      </Card>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nerv-stepper",
+  "type": "registry:component",
+  "title": "Stepper",
+  "description": "Mission phase progress stepper with non-color state markers.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+  ],
+  "files": [
+    {
+      "path": "components/nerv/components/Stepper.tsx",
+      "type": "registry:component",
+      "target": "components/nerv/components/Stepper.tsx",
+      "content": "import { forwardRef, type HTMLAttributes, type ReactNode } from \"react\";\nimport { cx } from \"../utils/cx\";\n\nexport type StepStatus = \"pending\" | \"active\" | \"completed\" | \"error\";\n\nexport interface StepItem {\n  id: string;\n  label: ReactNode;\n  description?: ReactNode;\n  status: StepStatus;\n}\n\nexport interface StepperProps extends HTMLAttributes<HTMLOListElement> {\n  steps: StepItem[];\n  orientation?: \"horizontal\" | \"vertical\";\n}\n\nfunction stepMarker(status: StepStatus, index: number): string {\n  if (status === \"completed\") return \"✓\";\n  if (status === \"error\") return \"!\";\n  return String(index + 1).padStart(2, \"0\");\n}\n\nexport const Stepper = forwardRef<HTMLOListElement, StepperProps>(function Stepper(\n  { steps, orientation = \"horizontal\", className, ...rest },\n  ref\n) {\n  return (\n    <ol\n      ref={ref}\n      data-orientation={orientation}\n      className={cx(\"nerv-stepper\", className)}\n      {...rest}\n    >\n      {steps.map((step, idx) => (\n        <li\n          key={step.id}\n          data-status={step.status}\n          aria-current={step.status === \"active\" ? \"step\" : undefined}\n          className=\"nerv-step\"\n        >\n          <span className=\"nerv-step-index\" aria-hidden=\"true\">\n            {stepMarker(step.status, idx)}\n          </span>\n          <span className=\"nerv-step-body\">\n            <span className=\"nerv-step-label\">{step.label}</span>\n            {step.description && <span className=\"nerv-step-desc\">{step.description}</span>}\n          </span>\n        </li>\n      ))}\n    </ol>\n  );\n});\n"
+    }
+  ]
+}

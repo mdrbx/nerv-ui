@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nerv-accordion",
+  "type": "registry:component",
+  "title": "Accordion",
+  "description": "Expandable indexed sections built on Base UI Accordion.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+  ],
+  "files": [
+    {
+      "path": "components/nerv/components/Accordion.tsx",
+      "type": "registry:component",
+      "target": "components/nerv/components/Accordion.tsx",
+      "content": "import { type ReactNode } from \"react\";\nimport { Accordion as BaseAccordion } from \"@base-ui/react/accordion\";\nimport { useNervSfx } from \"../theme\";\nimport { cx } from \"../utils/cx\";\n\nexport interface AccordionItemDef {\n  value: string;\n  title: ReactNode;\n  code?: string;\n  content: ReactNode;\n  disabled?: boolean;\n}\n\nexport interface AccordionProps {\n  items: AccordionItemDef[];\n  multiple?: boolean;\n  value?: string[];\n  defaultValue?: string[];\n  onValueChange?: (values: string[]) => void;\n  className?: string;\n}\n\nexport function Accordion({\n  items,\n  multiple = false,\n  value,\n  defaultValue,\n  onValueChange,\n  className,\n}: AccordionProps) {\n  const { play } = useNervSfx();\n\n  return (\n    <BaseAccordion.Root\n      multiple={multiple}\n      value={value}\n      defaultValue={defaultValue}\n      className={cx(\"nerv-accordion\", className)}\n      onValueChange={(next) => {\n        play(\"cut\");\n        onValueChange?.(next.map(String));\n      }}\n    >\n      {items.map((item, idx) => (\n        <BaseAccordion.Item\n          key={item.value}\n          value={item.value}\n          disabled={item.disabled}\n          className=\"nerv-accordion-item\"\n        >\n          <BaseAccordion.Header className=\"nerv-accordion-header\">\n            <BaseAccordion.Trigger className=\"nerv-accordion-trigger nerv-pressable-wide\">\n              <span style={{ display: \"inline-flex\", alignItems: \"center\", gap: \"0.6rem\" }}>\n                <span className=\"nerv-type-mono\" style={{ fontSize: \"var(--nerv-text-2xs)\", color: \"var(--nerv-ink-subtle)\" }}>\n                  {item.code ?? String(idx + 1).padStart(2, \"0\")}\n                </span>\n                <span>{item.title}</span>\n              </span>\n              <span className=\"nerv-accordion-chevron\" aria-hidden=\"true\">\n                ▸\n              </span>\n            </BaseAccordion.Trigger>\n          </BaseAccordion.Header>\n          <BaseAccordion.Panel className=\"nerv-accordion-panel\">\n            <div className=\"nerv-accordion-panel-inner\">{item.content}</div>\n          </BaseAccordion.Panel>\n        </BaseAccordion.Item>\n      ))}\n    </BaseAccordion.Root>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nerv-skeleton",
+  "type": "registry:component",
+  "title": "Skeleton",
+  "description": "Beat-synchronized loading placeholder respecting reduced motion.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+  ],
+  "files": [
+    {
+      "path": "components/nerv/components/Skeleton.tsx",
+      "type": "registry:component",
+      "target": "components/nerv/components/Skeleton.tsx",
+      "content": "import { forwardRef, type HTMLAttributes } from \"react\";\nimport { cx } from \"../utils/cx\";\n\nexport interface SkeletonProps extends HTMLAttributes<HTMLSpanElement> {\n  width?: string | number;\n  height?: string | number;\n}\n\nexport const Skeleton = forwardRef<HTMLSpanElement, SkeletonProps>(function Skeleton(\n  { width = \"100%\", height = \"1rem\", style, className, ...rest },\n  ref\n) {\n  return (\n    <span\n      ref={ref}\n      aria-hidden=\"true\"\n      className={cx(\"nerv-skeleton\", className)}\n      style={{ width, height, ...style }}\n      {...rest}\n    />\n  );\n});\n"
+    }
+  ]
+}

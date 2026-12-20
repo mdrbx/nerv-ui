@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tactical-topo-block",
+  "type": "registry:block",
+  "title": "Tactical 3D Topo Block",
+  "description": "3D Three.js TopoMap radar paired with TargetingReticle, Gauge, StatTile, and perimeter LevelBars.",
+  "dependencies": [
+    "@mdrbx/nerv-ui",
+    "three"
+  ],
+  "registryDependencies": [
+    "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json",
+    "https://mdrbx.github.io/nerv-ui/r/nerv-topo-map.json",
+    "https://mdrbx.github.io/nerv-ui/r/nerv-targeting-reticle.json",
+    "https://mdrbx.github.io/nerv-ui/r/nerv-gauge.json",
+    "https://mdrbx.github.io/nerv-ui/r/nerv-level-bars.json"
+  ],
+  "files": [
+    {
+      "path": "components/nerv/blocks/TacticalTopoBlock.tsx",
+      "type": "registry:component",
+      "target": "components/nerv/blocks/TacticalTopoBlock.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport {\n  Card,\n  Gauge,\n  LevelBars,\n  SegmentedControl,\n  StatTile,\n  TargetingReticle,\n} from \"@mdrbx/nerv-ui\";\nimport { TopoMap, type TopoTerrainPreset } from \"@mdrbx/nerv-ui/3d\";\n\nexport function TacticalTopoBlock() {\n  const [preset, setPreset] = useState<TopoTerrainPreset>(\"geofront\");\n\n  return (\n    <div style={{ display: \"grid\", gridTemplateColumns: \"minmax(0, 1.5fr) minmax(0, 1fr)\", gap: \"var(--nerv-space-4)\" }}>\n      <Card\n        title=\"GEOFRONT 3D TOPOGRAPHIC RADAR // 立体地形図\"\n        subtitle=\"Drag to orbit · Scroll to zoom · Live 5-theme material sync\"\n        headerAction={\n          <SegmentedControl\n            ariaLabel=\"Terrain preset\"\n            value={preset}\n            onValueChange={(v) => setPreset(v as TopoTerrainPreset)}\n            options={[\n              { value: \"geofront\", label: \"GEOFRONT\" },\n              { value: \"caldera\", label: \"CALDERA\" },\n              { value: \"ridge\", label: \"RIDGE\" },\n            ]}\n          />\n        }\n      >\n        <TopoMap preset={preset} height={380} />\n      </Card>\n\n      <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"var(--nerv-space-3)\" }}>\n        <TargetingReticle height={195} />\n        <div style={{ display: \"grid\", gridTemplateColumns: \"1fr 1fr\", gap: \"var(--nerv-space-3)\" }}>\n          <Gauge label=\"BEARING LOCK\" value={88} unit=\"%\" threshold={95} />\n          <StatTile label=\"SLANT RANGE\" jpLabel=\"距離\" value=\"2.48\" unit=\"KM\" delta=\"-0.14\" tone=\"accent\" />\n        </div>\n        <LevelBars\n          title=\"PERIMETER SENSOR ARRAY\"\n          threshold={55}\n          channels={[\n            { id: \"n\", label: \"NORTH\", value: 84 },\n            { id: \"e\", label: \"EAST\", value: 62 },\n            { id: \"s\", label: \"SOUTH\", value: 47 },\n            { id: \"w\", label: \"WEST\", value: 91 },\n          ]}\n        />\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

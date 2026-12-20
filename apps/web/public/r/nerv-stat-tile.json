@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nerv-stat-tile",
+  "type": "registry:component",
+  "title": "Stat Tile",
+  "description": "Labelled telemetry readout with Japanese sublabel, tabular value, unit, delta, and optional sparkline.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+  ],
+  "files": [
+    {
+      "path": "components/nerv/telemetry/StatTile.tsx",
+      "type": "registry:component",
+      "target": "components/nerv/telemetry/StatTile.tsx",
+      "content": "import { forwardRef, type HTMLAttributes, type ReactNode } from \"react\";\nimport type { NervTone } from \"../theme\";\nimport { cx } from \"../utils/cx\";\n\nexport interface StatTileProps extends HTMLAttributes<HTMLDivElement> {\n  label: ReactNode;\n  jpLabel?: string;\n  value: ReactNode;\n  unit?: string;\n  delta?: string;\n  deltaTone?: NervTone;\n  caption?: ReactNode;\n  tone?: NervTone;\n  /** Optional micro sparkline series (rendered as crisp SVG polyline). */\n  sparkline?: number[];\n}\n\nexport const StatTile = forwardRef<HTMLDivElement, StatTileProps>(function StatTile(\n  {\n    label,\n    jpLabel,\n    value,\n    unit,\n    delta,\n    deltaTone,\n    caption,\n    tone = \"accent\",\n    sparkline,\n    className,\n    ...rest\n  },\n  ref\n) {\n  const sparkPath = (() => {\n    if (!sparkline || sparkline.length < 2) return null;\n    const min = Math.min(...sparkline);\n    const max = Math.max(...sparkline);\n    const span = max - min || 1;\n    return sparkline\n      .map((v, i) => {\n        const x = (i / (sparkline.length - 1)) * 72;\n        const y = 20 - ((v - min) / span) * 16 - 2;\n        return `${x.toFixed(1)},${y.toFixed(1)}`;\n      })\n      .join(\" \");\n  })();\n\n  return (\n    <div\n      ref={ref}\n      data-tone={tone}\n      data-bloom={tone === \"alert\" ? \"box text\" : \"text\"}\n      className={cx(\"nerv-stat-tile\", className)}\n      {...rest}\n    >\n      <div className=\"nerv-stat-head\">\n        <span className=\"nerv-stat-key\">{label}</span>\n        {jpLabel && <span className=\"nerv-stat-jp\">{jpLabel}</span>}\n      </div>\n\n      <div className=\"nerv-stat-value-row\">\n        <span className=\"nerv-stat-value\">{value}</span>\n        {unit && <span className=\"nerv-stat-unit\">{unit}</span>}\n      </div>\n\n      {(caption || delta || sparkPath) && (\n        <div className=\"nerv-stat-footer\">\n          <span className=\"nerv-stat-caption\">{caption}</span>\n          <div style={{ display: \"inline-flex\", alignItems: \"center\", gap: \"0.45rem\" }}>\n            {sparkPath && (\n              <svg width=\"72\" height=\"20\" viewBox=\"0 0 72 20\" aria-hidden=\"true\">\n                <polyline\n                  points={sparkPath}\n                  fill=\"none\"\n                  stroke=\"var(--_tone, var(--nerv-accent))\"\n                  strokeWidth=\"1.5\"\n                />\n              </svg>\n            )}\n            {delta && (\n              <span className=\"nerv-stat-delta\" data-tone={deltaTone ?? tone}>\n                {delta}\n              </span>\n            )}\n          </div>\n        </div>\n      )}\n    </div>\n  );\n});\n"
+    }
+  ]
+}

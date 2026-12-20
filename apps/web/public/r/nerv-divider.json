@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nerv-divider",
+  "type": "registry:component",
+  "title": "Divider",
+  "description": "Horizontal or vertical structural separator with optional embedded label.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+  ],
+  "files": [
+    {
+      "path": "components/nerv/components/Divider.tsx",
+      "type": "registry:component",
+      "target": "components/nerv/components/Divider.tsx",
+      "content": "import { forwardRef, type HTMLAttributes, type ReactNode } from \"react\";\nimport { cx } from \"../utils/cx\";\n\nexport interface DividerProps extends HTMLAttributes<HTMLDivElement> {\n  label?: ReactNode;\n  orientation?: \"horizontal\" | \"vertical\";\n  dashed?: boolean;\n}\n\nexport const Divider = forwardRef<HTMLDivElement, DividerProps>(function Divider(\n  { label, orientation = \"horizontal\", dashed = false, className, ...rest },\n  ref\n) {\n  if (orientation === \"vertical\") {\n    return (\n      <div\n        ref={ref}\n        role=\"separator\"\n        aria-orientation=\"vertical\"\n        data-orientation=\"vertical\"\n        className={cx(\"nerv-divider\", className)}\n        {...rest}\n      />\n    );\n  }\n\n  return (\n    <div\n      ref={ref}\n      role=\"separator\"\n      aria-orientation=\"horizontal\"\n      data-orientation=\"horizontal\"\n      data-dashed={dashed ? \"true\" : undefined}\n      className={cx(\"nerv-divider\", className)}\n      {...rest}\n    >\n      <span className=\"nerv-divider-line\" aria-hidden=\"true\" />\n      {label && <span className=\"nerv-divider-label\">{label}</span>}\n      {label && <span className=\"nerv-divider-line\" aria-hidden=\"true\" />}\n    </div>\n  );\n});\n"
+    }
+  ]
+}

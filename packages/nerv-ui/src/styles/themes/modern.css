@@ -1,0 +1,72 @@
+/* ==========================================================================
+   Theme: MODERN (Tactical FUI / Deep Zinc)
+   Crisp Geist typography on deep zinc panels, hairline structural borders,
+   yellow-gold live telemetry, matte crimson alarm, slate-blue secondary.
+   ========================================================================== */
+
+.nerv-shell[data-theme="modern"] {
+  color-scheme: dark;
+
+  --nerv-bg: #09090b;
+  --nerv-bg-elevated: #111114;
+  --nerv-surface: #141417;
+  --nerv-surface-2: #1c1c21;
+  --nerv-surface-hover: rgba(255, 255, 255, 0.055);
+  --nerv-surface-active: rgba(213, 180, 101, 0.14);
+  --nerv-overlay: rgba(9, 9, 11, 0.84);
+
+  --nerv-ink: #f4f4f6;
+  --nerv-ink-strong: #ffffff;
+  --nerv-ink-muted: #9f9fa9;
+  --nerv-ink-subtle: #5c5c66;
+
+  --nerv-accent: #d5b465;
+  --nerv-accent-ink: #09090b;
+  --nerv-accent-soft: rgba(213, 180, 101, 0.14);
+
+  --nerv-nominal: #4ade80;
+  --nerv-nominal-ink: #06140c;
+  --nerv-nominal-soft: rgba(74, 222, 128, 0.12);
+
+  --nerv-warning: #e5a93c;
+  --nerv-warning-ink: #09090b;
+  --nerv-warning-soft: rgba(229, 169, 60, 0.14);
+
+  --nerv-alert: #e0361c;
+  --nerv-alert-text: #f25a44;
+  --nerv-alert-ink: #ffffff;
+  --nerv-alert-soft: rgba(224, 54, 28, 0.18);
+
+  --nerv-info: #6b7ee6;
+  --nerv-info-ink: #ffffff;
+  --nerv-info-soft: rgba(107, 126, 230, 0.15);
+
+  --nerv-harmonic: #a78bfa;
+  --nerv-harmonic-soft: rgba(167, 139, 250, 0.14);
+
+  --nerv-border: rgba(255, 255, 255, 0.14);
+  --nerv-border-strong: rgba(255, 255, 255, 0.28);
+  --nerv-border-soft: rgba(255, 255, 255, 0.08);
+  --nerv-focus-ring: #d5b465;
+  --nerv-grid-color: rgba(255, 255, 255, 0.025);
+
+  --nerv-font-display: var(--nerv-ff-geist);
+  --nerv-font-label: var(--nerv-ff-geist);
+  --nerv-font-title: var(--nerv-ff-geist);
+  --nerv-font-body: var(--nerv-ff-geist);
+  --nerv-font-mono: var(--nerv-ff-geist-mono);
+  --nerv-font-wide: var(--nerv-ff-geist);
+
+  --nerv-track-display: -0.025em;
+  --nerv-track-label: 0.1em;
+  --nerv-track-mono: 0.01em;
+  --nerv-heading-weight: 600;
+
+  --nerv-scanline-opacity: 0;
+  --nerv-grid-opacity: 0.4;
+
+  --nerv-glow: 0 0 10px rgba(213, 180, 101, 0.26);
+  --nerv-alert-glow: 0 0 12px rgba(224, 54, 28, 0.4);
+  --nerv-nominal-glow: 0 0 10px rgba(74, 222, 128, 0.22);
+  --nerv-text-glow: none;
+}

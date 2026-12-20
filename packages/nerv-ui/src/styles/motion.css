@@ -1,0 +1,101 @@
+/* ==========================================================================
+   NERV-UI v2.0 — Unified Motion System
+   One beat (--nerv-beat: 500ms), one ease-out curve, tactile press feedback,
+   strict <= 3 Hz flash safety (WCAG 2.3.1), full reduced-motion support.
+   ========================================================================== */
+
+@keyframes nerv-beat-step {
+  0%,
+  49.9% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0.18;
+  }
+}
+
+@keyframes nerv-beat-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes nerv-hazard-slide {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 32px 0;
+  }
+}
+
+@keyframes nerv-scan-sweep {
+  from {
+    top: -22%;
+  }
+  to {
+    top: 102%;
+  }
+}
+
+/* Synchronized 1 Hz (2-beat) hard blink — safely below 3 Hz threshold */
+.nerv-shell .nerv-blink {
+  animation: nerv-beat-step calc(var(--nerv-beat) * 2) steps(1, end) infinite;
+}
+
+/* Synchronized 2 Hz (1-beat) urgent blink — still safely <= 3 Hz */
+.nerv-shell .nerv-blink-fast {
+  animation: nerv-beat-step var(--nerv-beat) steps(1, end) infinite;
+}
+
+/* Synchronized soft telemetry breath */
+.nerv-shell .nerv-pulse {
+  animation: nerv-beat-pulse calc(var(--nerv-beat) * 4) var(--nerv-ease-out) infinite;
+}
+
+/* Tactile press feedback for interactive controls */
+.nerv-shell .nerv-pressable {
+  transition:
+    transform var(--nerv-dur-fast) var(--nerv-ease-out),
+    background-color var(--nerv-dur-fast) var(--nerv-ease-out),
+    border-color var(--nerv-dur-fast) var(--nerv-ease-out),
+    color var(--nerv-dur-fast) var(--nerv-ease-out),
+    box-shadow var(--nerv-dur-fast) var(--nerv-ease-out);
+}
+
+.nerv-shell .nerv-pressable:not(:disabled):not([aria-disabled="true"]):active {
+  transform: scale(0.97);
+}
+
+.nerv-shell .nerv-pressable-wide {
+  transition:
+    transform var(--nerv-dur-fast) var(--nerv-ease-out),
+    background-color var(--nerv-dur-fast) var(--nerv-ease-out),
+    border-color var(--nerv-dur-fast) var(--nerv-ease-out),
+    color var(--nerv-dur-fast) var(--nerv-ease-out);
+}
+
+.nerv-shell .nerv-pressable-wide:not(:disabled):not([aria-disabled="true"]):active {
+  transform: scale(0.99);
+}
+
+/* Reduced motion: drop motion transforms & blinks while keeping color state */
+@media (prefers-reduced-motion: reduce) {
+  .nerv-shell .nerv-blink,
+  .nerv-shell .nerv-blink-fast,
+  .nerv-shell .nerv-pulse,
+  .nerv-shell .nerv-hazard-animated,
+  .nerv-shell .nerv-monitor-sweep {
+    animation: none !important;
+  }
+
+  .nerv-shell .nerv-pressable:active,
+  .nerv-shell .nerv-pressable-wide:active {
+    transform: none !important;
+  }
+}

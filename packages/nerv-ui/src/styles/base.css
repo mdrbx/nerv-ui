@@ -1,0 +1,141 @@
+/* ==========================================================================
+   NERV-UI v2.0 — Scoped Base Styles (.nerv-shell only)
+   Never touches html, body, or elements outside .nerv-shell.
+   ========================================================================== */
+
+.nerv-shell {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--nerv-bg);
+  color: var(--nerv-ink);
+  font-family: var(--nerv-font-body);
+  font-size: var(--nerv-text-md);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.nerv-shell *,
+.nerv-shell *::before,
+.nerv-shell *::after {
+  box-sizing: border-box;
+  border-radius: var(--nerv-radius);
+}
+
+.nerv-shell ::selection {
+  background-color: var(--nerv-accent);
+  color: var(--nerv-accent-ink);
+}
+
+.nerv-shell button,
+.nerv-shell input,
+.nerv-shell textarea,
+.nerv-shell select {
+  font: inherit;
+  color: inherit;
+}
+
+/* Accessible high-contrast keyboard focus ring */
+.nerv-shell :focus-visible {
+  outline: 2px solid var(--nerv-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Scoped slim industrial scrollbars */
+.nerv-shell,
+.nerv-shell * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--nerv-border) var(--nerv-bg-elevated);
+}
+
+.nerv-shell ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.nerv-shell ::-webkit-scrollbar-track {
+  background: var(--nerv-bg-elevated);
+}
+
+.nerv-shell ::-webkit-scrollbar-thumb {
+  background: var(--nerv-border);
+}
+
+.nerv-shell ::-webkit-scrollbar-thumb:hover {
+  background: var(--nerv-accent);
+}
+
+/* ── Semantic Typography Utility Classes ── */
+.nerv-shell .nerv-type-display {
+  font-family: var(--nerv-font-display);
+  font-weight: var(--nerv-heading-weight);
+  letter-spacing: var(--nerv-track-display);
+  line-height: 0.96;
+  text-transform: uppercase;
+}
+
+.nerv-shell .nerv-type-title {
+  font-family: var(--nerv-font-title);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+
+.nerv-shell .nerv-type-label {
+  font-family: var(--nerv-font-label);
+  font-weight: 700;
+  font-size: var(--nerv-text-xs);
+  letter-spacing: var(--nerv-track-label);
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.nerv-shell .nerv-type-mono {
+  font-family: var(--nerv-font-mono);
+  letter-spacing: var(--nerv-track-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.nerv-shell .nerv-type-numeral {
+  font-family: var(--nerv-font-display);
+  font-variant-numeric: tabular-nums;
+  line-height: 0.9;
+  letter-spacing: 0.04em;
+}
+
+/* Subtle optional backdrop grid + CRT scanlines inside NervShell */
+.nerv-shell[data-grid="on"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--nerv-grid-opacity);
+  background-image:
+    linear-gradient(to right, var(--nerv-grid-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--nerv-grid-color) 1px, transparent 1px);
+  background-size: var(--nerv-grid-size) var(--nerv-grid-size);
+}
+
+.nerv-shell[data-scanlines="on"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 900;
+  opacity: var(--nerv-scanline-opacity);
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 0, 0, 0.72) 2px,
+    rgba(0, 0, 0, 0.72) 4px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nerv-shell[data-scanlines="on"]::after {
+    opacity: 0;
+  }
+}

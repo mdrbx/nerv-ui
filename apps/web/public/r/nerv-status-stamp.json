@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nerv-status-stamp",
+  "type": "registry:component",
+  "title": "Status Stamp",
+  "description": "Angled double-framed tactical approval, refusal, and classification stamp.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+  ],
+  "files": [
+    {
+      "path": "components/nerv/command/StatusStamp.tsx",
+      "type": "registry:component",
+      "target": "components/nerv/command/StatusStamp.tsx",
+      "content": "import { forwardRef, type HTMLAttributes } from \"react\";\nimport type { NervTone } from \"../theme\";\nimport { cx } from \"../utils/cx\";\n\nexport interface StatusStampProps extends HTMLAttributes<HTMLDivElement> {\n  /** Primary stamp text (e.g., \"REFUSED\", \"APPROVED\", \"EMERGENCY\"). */\n  text?: string;\n  /** Alias for `text` for ergonomic usage. */\n  label?: string;\n  /** Optional secondary line printed beneath the primary stamp word. */\n  subtitle?: string;\n  tone?: NervTone;\n  /** Tilt angle in degrees (default: -6). */\n  rotateDeg?: number;\n  /** Render the iconic Evangelion tiled repeating REFUSED / ACCESS DENIED wall. */\n  repeat?: boolean;\n  /** Grid rows when `repeat` is enabled (default: 4). */\n  repeatRows?: number;\n  /** Grid columns when `repeat` is enabled (default: 3). */\n  repeatCols?: number;\n  /** Blink the stamp at WCAG-safe 1 Hz beat. */\n  blink?: boolean;\n  /** Double-frame outline (default: true). */\n  doubleBordered?: boolean;\n}\n\nexport const StatusStamp = forwardRef<HTMLDivElement, StatusStampProps>(\n  function StatusStamp(\n    {\n      text,\n      label,\n      subtitle,\n      tone = \"alert\",\n      rotateDeg = -6,\n      repeat = false,\n      repeatRows = 4,\n      repeatCols = 3,\n      blink = false,\n      doubleBordered = true,\n      className,\n      style,\n      ...rest\n    },\n    ref\n  ) {\n    const content = text ?? label ?? \"REFUSED\";\n\n    if (repeat) {\n      const rows = Math.max(1, Math.min(8, Math.round(repeatRows)));\n      const cols = Math.max(1, Math.min(6, Math.round(repeatCols)));\n      return (\n        <div\n          ref={ref}\n          data-tone={tone}\n          data-repeat=\"true\"\n          className={cx(\"nerv-stamp-wall\", className)}\n          style={style}\n          {...rest}\n        >\n          <div\n            className=\"nerv-stamp-wall-grid\"\n            style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}\n          >\n            {Array.from({ length: rows * cols }, (_, idx) => {\n              const row = Math.floor(idx / cols);\n              const col = idx % cols;\n              const alt = (row + col) % 2 === 1;\n              return (\n                <div\n                  key={idx}\n                  className={cx(\"nerv-stamp-tile\", blink && !alt && \"nerv-blink\")}\n                  data-alt={alt ? \"true\" : \"false\"}\n                >\n                  <span className=\"nerv-stamp-tile-word\">{content}</span>\n                  {subtitle && <span className=\"nerv-stamp-tile-sub\">{subtitle}</span>}\n                </div>\n              );\n            })}\n          </div>\n        </div>\n      );\n    }\n\n    return (\n      <div\n        ref={ref}\n        data-tone={tone}\n        data-double={doubleBordered ? \"true\" : \"false\"}\n        className={cx(\"nerv-stamp\", blink && \"nerv-blink\", className)}\n        style={{ transform: `rotate(${rotateDeg}deg)`, ...style }}\n        {...rest}\n      >\n        <span className=\"nerv-stamp-word\">{content}</span>\n        {subtitle && <span className=\"nerv-stamp-sub\">{subtitle}</span>}\n      </div>\n    );\n  }\n);\n"
+    }
+  ]
+}

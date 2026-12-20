@@ -1,0 +1,835 @@
+/* ==========================================================================
+   NERV-UI v2.0 — Phase 3 Real-Time Instruments & Crisis Overlays (Scoped)
+   ========================================================================== */
+
+/* ── SyncBlock & Shared Sync Instruments ── */
+.nerv-shell .nerv-sync-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nerv-space-3);
+  padding: var(--nerv-space-4);
+  border: var(--nerv-border-width) solid var(--nerv-border);
+  background: var(--nerv-surface);
+}
+
+.nerv-shell .nerv-sync-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nerv-space-3);
+  padding-bottom: var(--nerv-space-3);
+  border-bottom: 1px solid var(--nerv-border-soft);
+}
+
+.nerv-shell .nerv-sync-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: var(--nerv-space-2);
+}
+
+.nerv-shell .nerv-sync-visuals {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: var(--nerv-space-3);
+}
+
+@media (max-width: 860px) {
+  .nerv-shell .nerv-sync-visuals {
+    grid-template-columns: 1fr;
+  }
+}
+
+.nerv-shell .nerv-instrument-frame {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--nerv-border);
+  background: var(--nerv-bg);
+  overflow: hidden;
+}
+
+.nerv-shell .nerv-instrument-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nerv-space-2);
+  padding: 0.4rem var(--nerv-space-3);
+  border-bottom: 1px solid var(--nerv-border-soft);
+  background: var(--nerv-surface-2);
+}
+
+.nerv-shell .nerv-instrument-canvas {
+  display: block;
+  width: 100%;
+}
+
+.nerv-shell .nerv-waveform-frame {
+  border-color: var(--nerv-border);
+  background: var(--nerv-bg);
+}
+
+.nerv-shell .nerv-waveform-head {
+  background: var(--nerv-surface);
+  border-bottom: 1px solid var(--nerv-border-soft);
+}
+
+.nerv-shell .nerv-waveform-title-group {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.nerv-shell .nerv-waveform-sep {
+  font-family: var(--nerv-font-mono);
+  font-size: var(--nerv-text-xs);
+  color: var(--nerv-ink-muted);
+}
+
+.nerv-shell .nerv-waveform-meta {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.nerv-shell .nerv-waveform-canvas {
+  display: block;
+  width: 100%;
+  touch-action: none;
+}
+
+.nerv-shell .nerv-scope-alarm-plate {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  z-index: 4;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.25rem 0.65rem;
+  border: 2px solid var(--nerv-alert);
+  background: var(--nerv-alert);
+  color: var(--nerv-alert-ink);
+  box-shadow: var(--nerv-alert-glow);
+  pointer-events: none;
+  animation: nerv-alert-strobe calc(var(--nerv-beat) * 2) steps(1, end) infinite;
+}
+
+/* ── OffsetStrips ── */
+.nerv-shell .nerv-offset-strips {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: var(--nerv-space-3);
+}
+
+.nerv-shell .nerv-offset-row {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) 3.9rem 4.1rem;
+  align-items: center;
+  gap: var(--nerv-space-2);
+  padding: 0.25rem 0.45rem;
+  border: 1px solid var(--nerv-border-soft);
+  background: var(--nerv-surface);
+}
+
+.nerv-shell .nerv-offset-state-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.12rem 0.3rem;
+  border: 1px solid var(--_tone);
+  background: var(--_tone-soft);
+  color: var(--_tone);
+  font-family: var(--nerv-font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.nerv-shell .nerv-offset-row[data-alert="true"] {
+  border-color: var(--nerv-alert);
+  background: var(--nerv-alert-soft);
+}
+
+/* ── HexField (Interactive High-DPI Canvas A.T. Field Monitor) ── */
+.nerv-shell .nerv-hex-field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--nerv-accent);
+  background: var(--nerv-bg);
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px var(--nerv-border-soft);
+}
+
+.nerv-shell .nerv-hex-field[data-mode="background"] {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+.nerv-shell .nerv-hex-frame-bar {
+  display: flex;
+  align-items: stretch;
+  height: 24px;
+  border-bottom: 1px solid var(--nerv-accent);
+  background: var(--nerv-bg);
+  overflow: hidden;
+}
+
+.nerv-shell .nerv-hex-frame-bottom {
+  height: 18px;
+  border-bottom: 0;
+  border-top: 1px solid var(--nerv-accent);
+}
+
+.nerv-shell .nerv-hex-chevron-strip {
+  flex: 1 1 auto;
+  background-image: repeating-linear-gradient(
+    -58deg,
+    var(--nerv-warning) 0px,
+    var(--nerv-warning) 10px,
+    var(--nerv-bg) 10px,
+    var(--nerv-bg) 20px
+  );
+}
+
+.nerv-shell[data-theme="mono"] .nerv-hex-chevron-strip {
+  background-image: repeating-linear-gradient(
+    -58deg,
+    var(--nerv-ink) 0px,
+    var(--nerv-ink) 10px,
+    var(--nerv-bg) 10px,
+    var(--nerv-bg) 20px
+  );
+}
+
+.nerv-shell .nerv-hex-kanji-plate {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1rem;
+  margin: 0 2px;
+  border-left: 2px solid var(--nerv-accent);
+  border-right: 2px solid var(--nerv-accent);
+  background: var(--nerv-bg);
+  color: var(--nerv-accent);
+  font-family: var(--nerv-font-title);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-shadow: var(--nerv-text-glow);
+}
+
+.nerv-shell .nerv-hex-stage {
+  position: relative;
+  width: 100%;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+
+.nerv-shell .nerv-hex-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Holding / Neutralizing: Centered Double-Framed Amber Placard */
+.nerv-shell .nerv-hex-placard-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 var(--nerv-space-4) 1.35rem;
+  pointer-events: none;
+}
+
+.nerv-shell .nerv-hex-placard {
+  width: min(88%, 22.5rem);
+  padding: 3px;
+  border: 1.5px solid var(--nerv-accent);
+  border-radius: 6px;
+  background: rgba(6, 4, 5, 0.86);
+  box-shadow: var(--nerv-glow);
+}
+
+.nerv-shell[data-theme="blueprint"] .nerv-hex-placard {
+  background: rgba(251, 249, 244, 0.94);
+  box-shadow: none;
+}
+
+.nerv-shell .nerv-hex-placard-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  padding: 0.7rem 1rem 0.65rem;
+  border: 1px solid var(--nerv-accent);
+  border-radius: 4px;
+}
+
+.nerv-shell .nerv-hex-placard-unit {
+  font-family: var(--nerv-font-display);
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: 0.06em;
+  color: var(--nerv-accent);
+  text-shadow: var(--nerv-text-glow);
+}
+
+.nerv-shell .nerv-hex-placard-status {
+  font-family: var(--nerv-font-label);
+  font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--nerv-accent);
+}
+
+.nerv-shell .nerv-hex-placard-rule {
+  height: 1px;
+  margin: 0.25rem 0;
+  background: var(--nerv-accent);
+  opacity: 0.75;
+}
+
+.nerv-shell .nerv-hex-placard-sub {
+  font-family: var(--nerv-font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--nerv-accent);
+  opacity: 0.88;
+}
+
+/* Spreading / Breaching (Berserk 400%): Left Sector Callouts + Right CONTAMINATED AREA / ALERT */
+.nerv-shell .nerv-hex-crisis-hud {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--nerv-space-3);
+  padding: 1.4rem 1.8rem;
+  pointer-events: none;
+}
+
+.nerv-shell .nerv-hex-sector-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.nerv-shell .nerv-hex-sector-plate {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.42rem 0.75rem;
+  border: 1.5px solid var(--nerv-accent);
+  outline: 1px solid var(--nerv-accent);
+  outline-offset: -4px;
+  background: rgba(6, 4, 5, 0.84);
+  box-shadow: var(--nerv-glow);
+}
+
+.nerv-shell[data-theme="blueprint"] .nerv-hex-sector-plate {
+  background: rgba(251, 249, 244, 0.94);
+  box-shadow: none;
+}
+
+.nerv-shell .nerv-hex-sector-code {
+  font-family: var(--nerv-font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  color: var(--nerv-accent);
+  opacity: 0.82;
+}
+
+.nerv-shell .nerv-hex-sector-label {
+  font-family: var(--nerv-font-label);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--nerv-accent);
+}
+
+.nerv-shell .nerv-hex-alert-plate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  min-width: 8.5rem;
+  padding: 0.55rem 0.95rem;
+  border: 2px solid var(--nerv-warning);
+  outline: 1px solid var(--nerv-warning);
+  outline-offset: -5px;
+  background: rgba(6, 4, 5, 0.86);
+  color: var(--nerv-warning);
+  text-align: center;
+  box-shadow: var(--nerv-glow);
+  transition: border-color var(--nerv-dur-fast) var(--nerv-ease-out), color var(--nerv-dur-fast) var(--nerv-ease-out);
+}
+
+.nerv-shell[data-theme="blueprint"] .nerv-hex-alert-plate {
+  background: rgba(251, 249, 244, 0.94);
+  box-shadow: none;
+}
+
+.nerv-shell .nerv-hex-alert-plate[data-pulse="on"] {
+  border-color: var(--nerv-alert);
+  outline-color: var(--nerv-alert);
+  color: var(--nerv-alert);
+  box-shadow: var(--nerv-alert-glow);
+}
+
+.nerv-shell .nerv-hex-alert-head {
+  font-family: var(--nerv-font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid currentColor;
+  width: 100%;
+}
+
+.nerv-shell .nerv-hex-alert-word {
+  font-family: var(--nerv-font-display);
+  font-size: clamp(1.8rem, 3.6vw, 2.4rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: 0.08em;
+  text-shadow: var(--nerv-text-glow);
+}
+
+.nerv-shell .nerv-hex-alert-meta {
+  font-family: var(--nerv-font-mono);
+  font-size: 0.625rem;
+  opacity: 0.8;
+}
+
+/* ── Connectors (Synapse Chevron Bus Wall) ── */
+.nerv-shell .nerv-connectors {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--nerv-border);
+  background: var(--nerv-bg);
+}
+
+@keyframes nerv-connector-drift {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-28px);
+  }
+}
+
+.nerv-shell .nerv-connectors-wall {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: var(--nerv-border-soft);
+}
+
+.nerv-shell .nerv-connectors-viewport {
+  overflow-x: auto;
+  background: var(--nerv-bg);
+}
+
+.nerv-shell .nerv-connectors-rail {
+  display: flex;
+  gap: 3px;
+  padding: var(--nerv-space-2) var(--nerv-space-3);
+  background: var(--nerv-bg);
+  width: max-content;
+  min-width: 100%;
+}
+
+.nerv-shell .nerv-connectors-viewport[data-scrolling="true"] .nerv-connectors-rail {
+  animation: nerv-connector-drift 9s ease-in-out infinite;
+}
+
+.nerv-shell .nerv-connectors-viewport[data-scrolling="true"][data-dir="reverse"] .nerv-connectors-rail {
+  animation-direction: reverse;
+}
+
+.nerv-shell .nerv-connectors-viewport:hover .nerv-connectors-rail,
+.nerv-shell .nerv-connectors-viewport:focus-within .nerv-connectors-rail {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nerv-shell .nerv-connectors-viewport[data-scrolling="true"] .nerv-connectors-rail {
+    animation: none;
+  }
+}
+
+.nerv-shell .nerv-connector-jaw-top,
+.nerv-shell .nerv-connector-jaw-bot {
+  transition: transform var(--nerv-dur-med) var(--nerv-ease-out), fill-opacity var(--nerv-dur-med) var(--nerv-ease-out);
+}
+
+.nerv-shell .nerv-connector-col[data-state="open"] .nerv-connector-jaw-top {
+  transform: translateY(-4px);
+}
+
+.nerv-shell .nerv-connector-col[data-state="open"] .nerv-connector-jaw-bot {
+  transform: translateY(4px);
+}
+
+.nerv-shell .nerv-connector-col[data-state="severed"] .nerv-connector-jaw-top {
+  transform: translateY(-6px);
+}
+
+.nerv-shell .nerv-connector-col[data-state="severed"] .nerv-connector-jaw-bot {
+  transform: translateY(6px);
+}
+
+.nerv-shell .nerv-connector-col {
+  flex: 0 0 3.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.4rem 0.25rem;
+  border: 1px solid var(--nerv-border-soft);
+  background: var(--nerv-surface);
+  color: var(--nerv-ink-muted);
+  cursor: pointer;
+  transition:
+    border-color var(--nerv-dur-fast) var(--nerv-ease-out),
+    background-color var(--nerv-dur-fast) var(--nerv-ease-out),
+    transform var(--nerv-dur-fast) var(--nerv-ease-out);
+}
+
+.nerv-shell .nerv-connector-col[data-state="seated"] {
+  border-color: var(--nerv-accent);
+  background: var(--nerv-accent-soft);
+  color: var(--nerv-accent);
+}
+
+.nerv-shell .nerv-connector-col[data-state="locked"] {
+  border-color: var(--nerv-nominal);
+  background: var(--nerv-nominal-soft);
+  color: var(--nerv-nominal);
+}
+
+.nerv-shell .nerv-connector-col[data-state="severed"] {
+  border-color: var(--nerv-alert);
+  background: var(--nerv-alert-soft);
+  color: var(--nerv-alert-text);
+}
+
+.nerv-shell .nerv-connector-col:active {
+  transform: scale(0.96);
+}
+
+.nerv-shell .nerv-connector-bus-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.25rem var(--nerv-space-3);
+  border-top: 1px solid var(--nerv-border-soft);
+  background: var(--nerv-surface-2);
+  font-family: var(--nerv-font-mono);
+  font-size: var(--nerv-text-2xs);
+  color: var(--nerv-ink-muted);
+}
+
+/* ── EmergencyHex & EmergencyTakeover (Interlocking Honeycomb Wall) ── */
+.nerv-shell .nerv-emergency-hex {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    opacity var(--nerv-dur-fast) var(--nerv-ease-out),
+    transform var(--nerv-dur-fast) var(--nerv-ease-out);
+}
+
+.nerv-shell .nerv-emergency-hex[data-lit="false"] {
+  opacity: 0.1;
+  transform: scale(0.92);
+}
+
+.nerv-shell .nerv-emergency-hex[data-lit="true"] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.nerv-shell .nerv-emergency-takeover {
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--nerv-bg);
+  pointer-events: auto;
+}
+
+.nerv-shell .nerv-emergency-takeover[data-contained="true"] {
+  position: relative;
+  inset: auto;
+  z-index: 1;
+  min-height: 23rem;
+  border: 2px solid var(--_tone, var(--nerv-alert));
+}
+
+.nerv-shell .nerv-emergency-honeycomb {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.nerv-shell .nerv-emergency-lattice {
+  position: relative;
+  flex: none;
+}
+
+.nerv-shell .nerv-emergency-cell {
+  position: absolute;
+}
+
+.nerv-shell .nerv-emergency-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 24%,
+    rgba(6, 4, 5, 0.55) 100%
+  );
+}
+
+.nerv-shell[data-theme="blueprint"] .nerv-emergency-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 35%,
+    rgba(24, 22, 18, 0.22) 100%
+  );
+}
+
+.nerv-shell .nerv-emergency-overlay-bar {
+  position: relative;
+  z-index: 3;
+  width: min(92%, 680px);
+  display: flex;
+  flex-direction: column;
+  border: 2px solid var(--_tone, var(--nerv-alert));
+  background: var(--nerv-overlay);
+  box-shadow: var(--_tone-glow, var(--nerv-alert-glow));
+}
+
+.nerv-shell .nerv-emergency-bar-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--nerv-space-2);
+  padding: var(--nerv-space-4) var(--nerv-space-5);
+  text-align: center;
+}
+
+.nerv-shell .nerv-emergency-bar-meta {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nerv-space-2);
+  padding-bottom: var(--nerv-space-2);
+  border-bottom: 1px solid var(--nerv-border-soft);
+  font-size: var(--nerv-text-2xs);
+  color: var(--nerv-ink-muted);
+}
+
+.nerv-shell .nerv-emergency-headline {
+  line-height: 0.92;
+  letter-spacing: 0.08em;
+  color: var(--nerv-ink-strong);
+  text-shadow: var(--nerv-text-glow);
+}
+
+.nerv-shell .nerv-emergency-sub {
+  margin: 0;
+  font-size: var(--nerv-text-xs);
+  color: var(--nerv-ink);
+  letter-spacing: 0.06em;
+}
+
+.nerv-shell .nerv-hazard-reverse {
+  animation-direction: reverse;
+}
+
+/* ── AlertFlash (3 Broadcast Looks + Counter-Scrolling Chevron Tapes) ── */
+@keyframes nerv-alert-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes nerv-alert-strobe {
+  0%,
+  49.9% {
+    background-color: var(--_tone, var(--nerv-alert));
+    color: var(--_tone-ink, var(--nerv-alert-ink));
+  }
+  50%,
+  100% {
+    background-color: var(--nerv-bg);
+    color: var(--_tone, var(--nerv-alert));
+  }
+}
+
+.nerv-shell .nerv-alert-flash {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 2px solid var(--_tone, var(--nerv-alert));
+  background: var(--nerv-bg);
+  color: var(--_tone, var(--nerv-alert));
+  overflow: hidden;
+}
+
+.nerv-shell .nerv-alert-flash[data-fullscreen="true"] {
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+.nerv-shell .nerv-alert-plates {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.nerv-shell .nerv-alert-kanji-plate {
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--_tone, var(--nerv-alert));
+  background: var(--_tone, var(--nerv-alert));
+  color: var(--_tone-ink, var(--nerv-alert-ink));
+  font-family: var(--nerv-font-title);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.nerv-shell .nerv-alert-tag {
+  padding: 0.15rem 0.45rem;
+  border: 1px solid var(--_tone, var(--nerv-alert));
+  color: var(--_tone, var(--nerv-alert));
+  font-family: var(--nerv-font-mono);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.nerv-shell .nerv-alert-flash-band {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: stretch;
+  overflow: hidden;
+  border-top: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  background: var(--_tone, var(--nerv-alert));
+  color: var(--_tone-ink, var(--nerv-alert-ink));
+}
+
+.nerv-shell .nerv-alert-side-stamp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 0.55rem;
+  border-right: 2px solid currentColor;
+  font-family: var(--nerv-font-title);
+  font-size: 0.9rem;
+  font-weight: 800;
+  writing-mode: vertical-rl;
+  letter-spacing: 0.2em;
+}
+
+.nerv-shell .nerv-alert-side-stamp:last-of-type {
+  border-right: 0;
+  border-left: 2px solid currentColor;
+}
+
+.nerv-shell .nerv-alert-marquee-viewport {
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: var(--nerv-space-3) 0;
+}
+
+.nerv-shell .nerv-alert-flash[data-strobe="true"] .nerv-alert-flash-band {
+  animation-name: nerv-alert-strobe;
+  animation-duration: var(--_flash-period, 1000ms);
+  animation-timing-function: steps(1, end);
+  animation-iteration-count: infinite;
+}
+
+.nerv-shell .nerv-alert-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 2.5rem;
+  animation: nerv-alert-marquee 10s linear infinite;
+}
+
+.nerv-shell .nerv-alert-word {
+  font-family: var(--nerv-font-display);
+  font-size: clamp(2.6rem, 7vw, 5.8rem);
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.nerv-shell .nerv-alert-tri {
+  font-size: 0.68em;
+  vertical-align: 0.12em;
+}
+
+.nerv-shell .nerv-alert-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nerv-space-3);
+  padding: var(--nerv-space-2) var(--nerv-space-3);
+  background: var(--nerv-bg);
+  color: var(--nerv-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nerv-shell .nerv-alert-marquee-track,
+  .nerv-shell .nerv-alert-flash[data-strobe="true"] .nerv-alert-flash-band,
+  .nerv-shell .nerv-scope-alarm-plate {
+    animation: none !important;
+  }
+
+  .nerv-shell .nerv-connector-col:active,
+  .nerv-shell .nerv-emergency-hex {
+    transform: none !important;
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nerv-breadcrumb",
+  "type": "registry:component",
+  "title": "Breadcrumb",
+  "description": "Semantic hierarchical sector navigation trail.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+  ],
+  "files": [
+    {
+      "path": "components/nerv/components/Breadcrumb.tsx",
+      "type": "registry:component",
+      "target": "components/nerv/components/Breadcrumb.tsx",
+      "content": "import { forwardRef, type HTMLAttributes, type ReactNode } from \"react\";\nimport { cx } from \"../utils/cx\";\n\nexport interface BreadcrumbItem {\n  label: ReactNode;\n  href?: string;\n  onClick?: () => void;\n}\n\nexport interface BreadcrumbProps extends HTMLAttributes<HTMLElement> {\n  items: BreadcrumbItem[];\n  separator?: ReactNode;\n}\n\nexport const Breadcrumb = forwardRef<HTMLElement, BreadcrumbProps>(function Breadcrumb(\n  { items, separator = \"//\", className, ...rest },\n  ref\n) {\n  return (\n    <nav ref={ref} aria-label=\"Breadcrumb\" className={className} {...rest}>\n      <ol className=\"nerv-breadcrumb-list\">\n        {items.map((item, idx) => {\n          const isLast = idx === items.length - 1;\n          return (\n            <li key={idx} className=\"nerv-breadcrumb-item\">\n              {isLast ? (\n                <span className=\"nerv-breadcrumb-current\" aria-current=\"page\">\n                  {item.label}\n                </span>\n              ) : item.href ? (\n                <a\n                  href={item.href}\n                  className=\"nerv-breadcrumb-link\"\n                  onClick={item.onClick}\n                >\n                  {item.label}\n                </a>\n              ) : (\n                <button\n                  type=\"button\"\n                  className=\"nerv-breadcrumb-link\"\n                  style={{ border: 0, background: \"transparent\", padding: 0, cursor: \"pointer\" }}\n                  onClick={item.onClick}\n                >\n                  {item.label}\n                </button>\n              )}\n              {!isLast && (\n                <span className=\"nerv-breadcrumb-sep\" aria-hidden=\"true\">\n                  {separator}\n                </span>\n              )}\n            </li>\n          );\n        })}\n      </ol>\n    </nav>\n  );\n});\n"
+    }
+  ]
+}

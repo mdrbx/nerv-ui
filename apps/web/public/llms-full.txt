@@ -1,0 +1,251 @@
+# NERV-UI v2.0.0
+
+> Multi-theme, zero-Tailwind React FUI & command-room design system in 5 visual worlds (Original, Modern, Mono, Wille, Blueprint), built on @base-ui/react with 100% .nerv-shell CSS scoping, a unified 500 ms clock, procedural Web Audio SFX, Three.js 3D terrain, React Flow topology, and zero-plugin WebGPU/WebGL2 post-processing.
+
+## Quick Install
+- npm: `npm install @mdrbx/nerv-ui` (zero Tailwind, zero Framer Motion)
+- Optional peers: `npm install three` (for `@mdrbx/nerv-ui/3d`), `npm install @xyflow/react` (for `@mdrbx/nerv-ui/flow`)
+- Stylesheet: `import "@mdrbx/nerv-ui/styles.css";`
+- shadcn Registry (all items): `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-all.json`
+- Agent Skill: `npx skills add https://github.com/mdrbx/nerv-ui --skill nerv-ui`
+
+## Key Documentation & Pages
+- [Control Room Overview](https://mdrbx.github.io/nerv-ui/): Living multi-scenario command center
+- [Component Catalog](https://mdrbx.github.io/nerv-ui/components/): 71 interactive multi-theme component stages
+- [Copyable Blocks](https://mdrbx.github.io/nerv-ui/blocks/): 7 drop-in composite blocks
+- [Typeset & TitleScreen Studio](https://mdrbx.github.io/nerv-ui/typeset/): Interactive 9-font typography & 4:3 title card studio
+- [Application Examples](https://mdrbx.github.io/nerv-ui/examples/): 5 full-page templates across 5 themes
+- [Documentation](https://mdrbx.github.io/nerv-ui/docs/): Quick start & subpath architecture
+- [Installation Guide](https://mdrbx.github.io/nerv-ui/docs/installation/): Vite, Next.js SSR zero-FOUC, shadcn CLI
+- [Theming (5 Worlds)](https://mdrbx.github.io/nerv-ui/docs/theming/): Original, Modern, Mono, Wille, Blueprint & custom themes
+- [Motion & Web Audio](https://mdrbx.github.io/nerv-ui/docs/motion-and-sound/): Shared 500 ms clock, WCAG <= 3 Hz clamp, 8 synth cues
+- [GPU Post-Processing](https://mdrbx.github.io/nerv-ui/docs/post-processing/): WebGPU -> WebGL2 -> Canvas 2D selective bloom & CRT
+- [Migration Guide v1 -> v2](https://mdrbx.github.io/nerv-ui/docs/migration-v2/): Complete v1.0.8 to v2.0.0 upgrade table
+- [Full LLM Reference](https://mdrbx.github.io/nerv-ui/llms-full.txt): Complete API, tokens, and registry manifest
+
+## Subpath Entry Points
+- `@mdrbx/nerv-ui`: NervShell, 32 Base UI primitives, 15 telemetry & chart components, 11 real-time/crisis instruments, 9 signature exclusives, SystemMap
+- `@mdrbx/nerv-ui/styles.css`: Standalone scoped stylesheet (.nerv-shell)
+- `@mdrbx/nerv-ui/server`: SSR-safe `getNervThemeInitScript()` (Next.js Server Component safe)
+- `@mdrbx/nerv-ui/post`: `NervPostLayer` & `POST_THEME_PROFILES` (WebGPU -> WebGL2 -> Canvas 2D, 0 deps)
+- `@mdrbx/nerv-ui/3d`: `TopoMap` (Three.js wireframe + marching-squares contour isolines)
+- `@mdrbx/nerv-ui/flow`: `LogicFlow` (@xyflow/react intrusion diagram) & `SystemMap`
+- `@mdrbx/nerv-ui/telemetry`: Telemetry & theme-morphing charts subpath
+- `@mdrbx/nerv-ui/clock`, `@mdrbx/nerv-ui/sfx`, `@mdrbx/nerv-ui/skins`: Low-level engine subpaths
+
+## Registry Manifest (88 items)
+- Registry JSON: https://mdrbx.github.io/nerv-ui/r/registry.json
+
+---
+
+## Five Built-In Themes (`<NervShell defaultTheme="...">`)
+1. `original` (壱九九五): 1995 broadcast obsidian, phosphor amber (#ff9100), vermilion (#ff3b1f), cel-mint (#42ffa8).
+2. `modern` (現代戦術): Deep zinc tactical FUI, Geist Sans/Mono, crisp gold telemetry, photographic GPU bloom.
+3. `mono` (単色記録): Zero-chroma archival grayscale where deterministic shapes and labels carry all state.
+4. `wille` (戦艦仕様): Rebuild tactical navy with optical cyan and sync-magenta instrumentation.
+5. `blueprint` (設計図面): Daylight archival drafting paper light theme with carbon ink and vermilion stamps.
+
+## Minimal Next.js App Router Setup
+```tsx
+// app/layout.tsx (Server Component)
+import Script from "next/script";
+import { getNervThemeInitScript } from "@mdrbx/nerv-ui/server";
+import "@mdrbx/nerv-ui/styles.css";
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <body>
+        <Script id="nerv-theme-init" strategy="beforeInteractive">
+          {getNervThemeInitScript({ storageKey: "nerv-app", defaultTheme: "original" })}
+        </Script>
+        {children}
+      </body>
+    </html>
+  );
+}
+```
+
+## Selective GPU Bloom Attributes (`@mdrbx/nerv-ui/post`)
+- `data-bloom="box" | "text" | "box text"`: Marks an element or live `<canvas>` as a selective bloom emitter.
+- `data-bloom-skip`: Punches an inner text block out of the bloom mask.
+- `data-bloom-occlude`: Prevents background bloom from bleeding behind sticky headers/footers.
+- `data-bloom-cover`: Isolates bloom exclusively to a full-viewport takeover (e.g., `EmergencyTakeover`).
+
+## Complete shadcn Registry Catalog (88 items)
+- **nerv-ui** (registry:lib): NervShell, NervPortalScope, 5-theme scoped CSS token system (Original, Modern, Mono, Wille, Blueprint), unified clock, Web Audio SFX engine, and Canvas/3D theme skins.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-ui.json`
+- **nerv-button** (registry:component): Tactile command button with 6 variants, loading state, and Web Audio feedback.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-button.json`
+- **nerv-input** (registry:component): Accessible monospace input field with prefix/suffix addons, clear button, and validation alerts.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-input.json`
+- **nerv-textarea** (registry:component): Multiline telemetry textarea with live character count and accessible error announcements.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-textarea.json`
+- **nerv-checkbox** (registry:component): Accessible Base UI checkbox with indeterminate support and tactile audio cue.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-checkbox.json`
+- **nerv-switch** (registry:component): Industrial binary toggle switch on Base UI with ON/OFF state readout.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-switch.json`
+- **nerv-radio-group** (registry:component): Single-choice Base UI radio group with horizontal and vertical layouts.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-radio-group.json`
+- **nerv-slider** (registry:component): Precision Base UI range slider with live tabular value readout and optional threshold rail.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-slider.json`
+- **nerv-segmented-control** (registry:component): Single-selection mode switcher built on Base UI ToggleGroup.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-segmented-control.json`
+- **nerv-toggle-group** (registry:component): Multi-select circuit toggle bank built on Base UI ToggleGroup.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-toggle-group.json`
+- **nerv-select** (registry:component): Portal-backed accessible dropdown select built on Base UI Select.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-select.json`
+- **nerv-combobox** (registry:component): Searchable single or multi-select combobox with tag chips built on Base UI Combobox.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-combobox.json`
+- **nerv-file-upload** (registry:component): Accessible drag-and-drop payload dropzone with file manifest list.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-file-upload.json`
+- **nerv-card** (registry:component): Structural FUI panel supporting chassis, telemetry, monolith, vote, and episode variants.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-card.json`
+- **nerv-badge** (registry:component): Multi-tone status badge with non-color geometric signifiers for Mono and Blueprint themes.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-badge.json`
+- **nerv-accordion** (registry:component): Expandable indexed sections built on Base UI Accordion.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-accordion.json`
+- **nerv-collapsible** (registry:component): Toggleable classified disclosure panel built on Base UI Collapsible.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-collapsible.json`
+- **nerv-tabs** (registry:component): Horizontal or vertical view switcher with animated rail built on Base UI Tabs.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-tabs.json`
+- **nerv-breadcrumb** (registry:component): Semantic hierarchical sector navigation trail.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-breadcrumb.json`
+- **nerv-pagination** (registry:component): Accessible tabular page stepper with compact ellipsis.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-pagination.json`
+- **nerv-stepper** (registry:component): Mission phase progress stepper with non-color state markers.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-stepper.json`
+- **nerv-divider** (registry:component): Horizontal or vertical structural separator with optional embedded label.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-divider.json`
+- **nerv-skeleton** (registry:component): Beat-synchronized loading placeholder respecting reduced motion.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-skeleton.json`
+- **nerv-emergency-banner** (registry:component): Theme-aware inline/sticky alert banner with synchronized hazard chevron tapes.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-emergency-banner.json`
+- **nerv-dialog** (registry:component): Accessible modal dialog with focus trap and theme-scoped Portal built on Base UI Dialog.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-dialog.json`
+- **nerv-alert-dialog** (registry:component): Destructive confirmation modal with hazard tapes built on Base UI AlertDialog.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-alert-dialog.json`
+- **nerv-drawer** (registry:component): Slide-in tactical side or bottom bay with full modal focus management.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-drawer.json`
+- **nerv-popover** (registry:component): Anchored floating panel built on Base UI Popover.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-popover.json`
+- **nerv-tooltip** (registry:component): Accessible hover and keyboard focus tooltip built on Base UI Tooltip.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-tooltip.json`
+- **nerv-dropdown-menu** (registry:component): Anchored keyboard-navigable action menu built on Base UI Menu.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-dropdown-menu.json`
+- **nerv-toast** (registry:component): Live-region toast notification system built on Base UI Toast.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-toast.json`
+- **nerv-command-palette** (registry:component): Keyboard-driven Cmd+K command launcher with live filtering and grouped actions.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-command-palette.json`
+- **nerv-classified-overlay** (registry:component): Tactical redaction and clearance lock veil with inert focus isolation.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-classified-overlay.json`
+- **nerv-stat-tile** (registry:component): Labelled telemetry readout with Japanese sublabel, tabular value, unit, delta, and optional sparkline.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-stat-tile.json`
+- **nerv-status-plate** (registry:component): Live-region telemetry state plate that fills on alert and announces updates politely.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-status-plate.json`
+- **nerv-progress** (registry:component): Determinate or indeterminate segmented progress bar built on Base UI Progress.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-progress.json`
+- **nerv-meter** (registry:component): Scalar meter built on Base UI Meter with semantic low/high/optimum zone coloring.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-meter.json`
+- **nerv-level-bars** (registry:component): Side-by-side segmented telemetry columns with horizontal threshold alert line.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-level-bars.json`
+- **nerv-phase-status-stack** (registry:component): Horizontal segmented phase monitor rows with centerline and status readouts.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-phase-status-stack.json`
+- **nerv-gradient-status-bar** (registry:component): Multi-zone tactical spectrum bar with live pointer indicator.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-gradient-status-bar.json`
+- **nerv-bar-chart** (registry:component): Theme-morphing bar chart: broadcast green energy plate in Original, hairline FUI in Modern/Mono/Wille/Blueprint.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-bar-chart.json`
+- **nerv-line-chart** (registry:component): Theme-morphing multi-series line chart with signed rulers and threshold alarm boxes.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-line-chart.json`
+- **nerv-area-chart** (registry:component): Interactive stacked or overlapping area chart with curve modes, crosshair, and range switcher.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-area-chart.json`
+- **nerv-gauge** (registry:component): Token-driven needle or arc instrument gauge with radial ticks and threshold alarm band.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-gauge.json`
+- **nerv-pie-chart** (registry:component): Interactive donut or pie telemetry readout with keyboard-focusable slices.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-pie-chart.json`
+- **nerv-seven-segment** (registry:component): Vector SVG 7-segment display with ghost unlit segments and halation glow.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-seven-segment.json`
+- **nerv-countdown** (registry:component): Shared-clock rAF 7-segment countdown with INTERNAL/EXTERNAL power source and tempo controls.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-countdown.json`
+- **nerv-data-grid** (registry:component): Accessible sortable, searchable, selectable, and virtualized telemetry DataGrid with row status rails.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-data-grid.json`
+- **nerv-sync-model** (registry:lib): Shared real-time phase-synchronization physics engine and React context driving PhasePlot, Scope, OffsetStrips, and SyncBlock.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-sync-model.json`
+- **nerv-phase-plot** (registry:component): Phase convergence diagram plotting channel leads bending onto their signed phase offset against limit bands.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-phase-plot.json`
+- **nerv-scope** (registry:component): Reference-triggered 60 fps Canvas oscilloscope visualizing phase lock and channel drift.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-scope.json`
+- **nerv-offset-strips** (registry:component): Per-channel trailing phase-offset history strips against tolerance corridors.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-offset-strips.json`
+- **nerv-waveform** (registry:component): Dual-phase live Canvas waveform with harmonic sum envelope, axis graticule, and phase convergence readout.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-waveform.json`
+- **nerv-sync-block** (registry:block): Complete multi-channel synchronization dashboard combining SyncModel, StatTile, StatusPlate, PhasePlot, Scope, and OffsetStrips.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-sync-block.json`
+- **nerv-hex-field** (registry:component): Interactive high-DPI Canvas A.T. Field monitor supporting holding, neutralizing, breaching, spreading, and background modes.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-hex-field.json`
+- **nerv-connectors** (registry:component): Horizontally scrollable chevron connector bus wall that seats and severs in step with the NERV clock.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-connectors.json`
+- **nerv-emergency-hex** (registry:component): Flat-top hexagonal emergency tile with ▲, bold label, Japanese subtitle, and ▼.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-emergency-hex.json`
+- **nerv-emergency-takeover** (registry:block): Full-screen honeycomb takeover of EmergencyHex tiles sweeping on in geometric waves with Escape dismissal.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-emergency-takeover.json`
+- **nerv-alert-flash** (registry:component): Kinetic alarm marquee band with opposing hazard chevron tapes and WCAG 2.3.1 hard 3 Hz strobe clamp.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-alert-flash.json`
+- **nerv-topo-map** (registry:block): Interactive 3D topographic wireframe and marching-squares contour map built on Three.js with orbit/zoom and 5-theme skins.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-topo-map.json`
+- **nerv-system-map** (registry:block): Dual-mode MAGI Triad consensus slab screen and multi-group cluster / AI agent fleet topology map.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-system-map.json`
+- **nerv-logic-flow** (registry:block): Pannable register-stack graph built on @xyflow/react with stepped red intrusion cascade.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-logic-flow.json`
+- **nerv-surveillance-wall** (registry:component): Multi-camera intercept wall with procedural Canvas signal/noise synthesis, video/image support, and feed focus.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-surveillance-wall.json`
+- **nerv-monitor-overlay** (registry:component): Token-driven optical framing rails, corner brackets, and scan sweep overlay.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-monitor-overlay.json`
+- **nerv-targeting-reticle** (registry:component): Interactive optical crosshair computing azimuth, elevation, range, and click-to-lock state.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-targeting-reticle.json`
+- **nerv-terminal-console** (registry:component): Interactive REPL command terminal and streaming log console with keyboard history.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-terminal-console.json`
+- **nerv-title-screen** (registry:component): Ceremonial 4:3 typographic episode/finale title-card stage with cqw scaling across all 5 themes.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-title-screen.json`
+- **nerv-seele-monolith** (registry:component): SOUND ONLY council monolith with beat-synchronized acoustic equalizer bars.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-seele-monolith.json`
+- **nerv-status-stamp** (registry:component): Angled double-framed tactical approval, refusal, and classification stamp.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-status-stamp.json`
+- **nerv-unit-dossier** (registry:component): Structured operator and unit dossier card with code plate, sync meter, and key-value telemetry.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-unit-dossier.json`
+- **nerv-wireframe-loader** (registry:component): Zero-dependency 3D perspective-projected Canvas wireframe loader (octahedron, cube, prism).
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-wireframe-loader.json`
+- **nerv-pattern-spectrum** (registry:component): Blood Type spectral wavelength analyzer (PATTERN: BLUE/ORANGE/RED/GREEN) with human baseline trace and LIVE camera plaque.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-pattern-spectrum.json`
+- **nerv-plug-depth-gauge** (registry:component): Entry plug vertical depth ladder (+20 to -∞), destabilizing Ego Border harmonic monitor, and vertical scrolling lifelines ECG.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-plug-depth-gauge.json`
+- **nerv-dummy-override** (registry:component): Dual-mode Dummy System cascading takeover matrix (Ep. 18-19) and End of Evangelion MAGI Type-666 5-node firewall defense.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-dummy-override.json`
+- **nerv-helix-monitor** (registry:component): 3D perspective-projected rotating A10 nerve / DNA double helix monitor with depth-shaded base pairs and contamination highlights.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-helix-monitor.json`
+- **nerv-launch-sequence** (registry:component): Vertical linked-rail catapult launch checklist with sequential lock releases and segmented battery-cell reserve strips.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-launch-sequence.json`
+- **nerv-sealing-glyphs** (registry:component): Rebuild Angel-Sealing Hex Glyphs generator supporting warding strip, monolithic Hex Pillars, and holographic DSS Choker ring.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-sealing-glyphs.json`
+- **nerv-anti-l-barrier** (registry:component): Rebuild 3.0+1.01 Paris Operation hexagonal purification radar converting Core-ized crimson terrain into WILLE safe space.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-anti-l-barrier.json`
+- **nerv-limiter-release** (registry:component): Rebuild 2.22/3.33 Beast Mode & Code 777 articulated inhibitor rod ejection deck with overload escalation toward 400%.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-limiter-release.json`
+- **nerv-wunder-hud** (registry:component): Rebuild 3.33/3.0+1.01 AAA Wunder spherical AR bridge HUD with pitch/roll artificial horizon, altitude/Mach ladders, and NHG fleet strip.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-wunder-hud.json`
+- **nerv-post** (registry:lib): Zero-plugin WebGPU (WGSL) -> WebGL2 (GLSL ES 3.00) -> Canvas 2D selective bloom, film grain, optical vignette, and CRT fringe post-processing overlay.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-post.json`
+- **magi-consensus-block** (registry:block): Interactive MAGI Triad consensus slabs paired with LogicFlow intrusion cascade, REPL TerminalConsole, and StatusStamp.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/magi-consensus-block.json`
+- **tactical-topo-block** (registry:block): 3D Three.js TopoMap radar paired with TargetingReticle, Gauge, StatTile, and perimeter LevelBars.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/tactical-topo-block.json`
+- **surveillance-deck-block** (registry:block): Multi-feed SurveillanceWall framed by MonitorOverlay with AlertFlash marquee, Countdown timer, and StatusPlate channels.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/surveillance-deck-block.json`
+- **agent-ops-block** (registry:block): Autonomous AI agent fleet monitor combining SystemMap fleet topology, token AreaChart, KPI StatTiles, and sortable DataGrid v2.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/agent-ops-block.json`
+- **auth-terminal-block** (registry:block): Zero-trust operator authentication terminal with accessible native labels, validation, Progress handshake, ClassifiedOverlay, and StatusStamp.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/auth-terminal-block.json`
+- **incident-warroom-block** (registry:block): Crisis response block uniting EmergencyBanner, interactive HexField, PhaseStatusStack, LevelBars, Connectors, and EmergencyTakeover.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/incident-warroom-block.json`
+- **nerv-all** (registry:block): Meta-item installing the entire NERV-UI v2.0 foundation, all 70+ components, GPU post-processing layer, and 7 composite blocks.
+  Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-all.json`

@@ -1,54 +1,31 @@
-# dependencies
-/node_modules
-/.pnp
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
 
-# testing
-/coverage
-
-# next.js
-/.next/
-/out/
-/output/
-
-# production
-/build
-/dist
-
-# misc
-.DS_Store
-*.pem
-
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-
-# env files
-.env*.local
-.env
-
-# vercel
-.vercel
-
-# typescript
+# Build outputs
+dist/
+.next/
+out/
+build/
+coverage/
 *.tsbuildinfo
-next-env.d.ts
 
-# claude — keep local state ignored, except the repository skill discovery link
-.claude/*
-!.claude/skills/
-.claude/skills/*
-!.claude/skills/nerv-ui
-.playwright-mcp/
-.playwright-cli/
+# Environment
+.env
+.env*.local
 
-# local visual audit artifacts
-/apollo-*.png
-/docs-*.png
+# OS & editor
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+
+# Playwright & test artifacts
+playwright-report/
+test-results/
+
+# Local debug/audit artifacts
+apollo-*.png
+docs-*.png
+output/

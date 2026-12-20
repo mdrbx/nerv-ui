@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nerv-phase-status-stack",
+  "type": "registry:component",
+  "title": "Phase Status Stack",
+  "description": "Horizontal segmented phase monitor rows with centerline and status readouts.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+  ],
+  "files": [
+    {
+      "path": "components/nerv/telemetry/PhaseStatusStack.tsx",
+      "type": "registry:component",
+      "target": "components/nerv/telemetry/PhaseStatusStack.tsx",
+      "content": "import { forwardRef, type HTMLAttributes } from \"react\";\nimport type { NervTone } from \"../theme\";\nimport { cx } from \"../utils/cx\";\n\nexport interface PhaseStatusItem {\n  id: string;\n  label: string;\n  /** Fill percentage (0-100); defaults from status when omitted. */\n  value?: number;\n  status: \"nominal\" | \"warning\" | \"alert\" | \"inactive\";\n  readout?: string;\n}\n\nexport interface PhaseStatusStackProps extends HTMLAttributes<HTMLDivElement> {\n  title?: string;\n  phases: PhaseStatusItem[];\n  showCenterline?: boolean;\n}\n\nconst STATUS_TONE: Record<PhaseStatusItem[\"status\"], NervTone> = {\n  nominal: \"nominal\",\n  warning: \"warning\",\n  alert: \"alert\",\n  inactive: \"neutral\",\n};\n\nconst DEFAULT_PCT: Record<PhaseStatusItem[\"status\"], number> = {\n  nominal: 92,\n  warning: 64,\n  alert: 38,\n  inactive: 18,\n};\n\nexport const PhaseStatusStack = forwardRef<HTMLDivElement, PhaseStatusStackProps>(\n  function PhaseStatusStack(\n    { title, phases, showCenterline = true, className, ...rest },\n    ref\n  ) {\n    return (\n      <div ref={ref} className={cx(\"nerv-phase-stack\", className)} {...rest}>\n        {title && (\n          <div className=\"nerv-stat-head\" style={{ marginBottom: \"0.2rem\" }}>\n            <span className=\"nerv-chart-title\">{title}</span>\n            <span className=\"nerv-chart-sub\">{phases.length} PHASES</span>\n          </div>\n        )}\n\n        {phases.map((phase) => {\n          const pct = Math.max(0, Math.min(100, phase.value ?? DEFAULT_PCT[phase.status]));\n          const tone = STATUS_TONE[phase.status];\n          return (\n            <div\n              key={phase.id}\n              data-tone={tone}\n              className=\"nerv-phase-row\"\n              role=\"meter\"\n              aria-label={phase.label}\n              aria-valuemin={0}\n              aria-valuemax={100}\n              aria-valuenow={pct}\n            >\n              <span className=\"nerv-type-mono\" style={{ fontSize: \"var(--nerv-text-2xs)\", color: \"var(--nerv-ink-muted)\" }}>\n                {phase.label}\n              </span>\n              <div className=\"nerv-phase-bar-wrap\">\n                {showCenterline && <span className=\"nerv-phase-centerline\" aria-hidden=\"true\" />}\n                <div className=\"nerv-phase-bar-fill\" style={{ width: `${pct}%` }} />\n              </div>\n              <span\n                className=\"nerv-type-mono\"\n                style={{\n                  textAlign: \"right\",\n                  fontSize: \"var(--nerv-text-2xs)\",\n                  fontWeight: 700,\n                  color: \"var(--_tone)\",\n                }}\n              >\n                {phase.readout ?? phase.status.toUpperCase()}\n              </span>\n            </div>\n          );\n        })}\n      </div>\n    );\n  }\n);\n"
+    }
+  ]
+}

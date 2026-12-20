@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nerv-toast",
+  "type": "registry:component",
+  "title": "Toast",
+  "description": "Live-region toast notification system built on Base UI Toast.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+  ],
+  "files": [
+    {
+      "path": "components/nerv/components/Toast.tsx",
+      "type": "registry:component",
+      "target": "components/nerv/components/Toast.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { Toast as BaseToast } from \"@base-ui/react/toast\";\nimport { NervPortalScope } from \"../shell\";\nimport { useNervSfx, type NervTone } from \"../theme\";\n\nexport type NervToastTone = Extract<NervTone, \"accent\" | \"nominal\" | \"warning\" | \"alert\" | \"info\">;\n\nexport interface AddNervToastInput {\n  title: string;\n  description?: string;\n  tone?: NervToastTone;\n  timeout?: number;\n}\n\nexport interface NervToastProviderProps {\n  timeout?: number;\n  limit?: number;\n  children: ReactNode;\n}\n\nfunction NervToastList() {\n  const { toasts } = BaseToast.useToastManager();\n\n  return (\n    <BaseToast.Portal>\n      <NervPortalScope>\n        <BaseToast.Viewport className=\"nerv-toast-viewport\" aria-label=\"Notifications\">\n          {toasts.map((toast) => {\n            const tone = (toast.type as NervToastTone | undefined) ?? \"accent\";\n            return (\n              <BaseToast.Root\n                key={toast.id}\n                toast={toast}\n                data-tone={tone}\n                className=\"nerv-toast-root\"\n              >\n                <div className=\"nerv-toast-head\">\n                  <BaseToast.Title className=\"nerv-toast-title\" />\n                  <BaseToast.Close className=\"nerv-dialog-close\" aria-label=\"Dismiss notification\">\n                    ✕\n                  </BaseToast.Close>\n                </div>\n                {toast.description && (\n                  <BaseToast.Description className=\"nerv-toast-desc\" />\n                )}\n              </BaseToast.Root>\n            );\n          })}\n        </BaseToast.Viewport>\n      </NervPortalScope>\n    </BaseToast.Portal>\n  );\n}\n\nexport function NervToastProvider({\n  timeout = 4500,\n  limit = 5,\n  children,\n}: NervToastProviderProps) {\n  return (\n    <BaseToast.Provider timeout={timeout} limit={limit}>\n      {children}\n      <NervToastList />\n    </BaseToast.Provider>\n  );\n}\n\nexport function useNervToast() {\n  const manager = BaseToast.useToastManager();\n  const { play } = useNervSfx();\n\n  return {\n    add: (input: AddNervToastInput) => {\n      const tone = input.tone ?? \"accent\";\n      play(tone === \"alert\" ? \"alert\" : tone === \"nominal\" ? \"confirm\" : \"select\");\n      return manager.add({\n        title: input.title,\n        description: input.description,\n        type: tone,\n        timeout: input.timeout,\n        priority: tone === \"alert\" ? \"high\" : \"low\",\n      });\n    },\n    close: (id: string) => manager.close(id),\n    toasts: manager.toasts,\n  };\n}\n"
+    }
+  ]
+}

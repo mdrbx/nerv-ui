@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nerv-toggle-group",
+  "type": "registry:component",
+  "title": "Toggle Group",
+  "description": "Multi-select circuit toggle bank built on Base UI ToggleGroup.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+  ],
+  "files": [
+    {
+      "path": "components/nerv/components/ToggleGroup.tsx",
+      "type": "registry:component",
+      "target": "components/nerv/components/ToggleGroup.tsx",
+      "content": "import { forwardRef, type ReactNode } from \"react\";\nimport { ToggleGroup as BaseToggleGroup } from \"@base-ui/react/toggle-group\";\nimport { Toggle as BaseToggle } from \"@base-ui/react/toggle\";\nimport { useNervSfx } from \"../theme\";\nimport { cx } from \"../utils/cx\";\n\nexport interface ToggleGroupOption {\n  value: string;\n  label: ReactNode;\n  disabled?: boolean;\n}\n\nexport interface ToggleGroupProps {\n  options: ToggleGroupOption[];\n  value?: string[];\n  defaultValue?: string[];\n  multiple?: boolean;\n  fullWidth?: boolean;\n  disabled?: boolean;\n  ariaLabel?: string;\n  onValueChange?: (values: string[]) => void;\n  className?: string;\n}\n\nexport const ToggleGroup = forwardRef<HTMLDivElement, ToggleGroupProps>(function ToggleGroup(\n  {\n    options,\n    value,\n    defaultValue,\n    multiple = true,\n    fullWidth = false,\n    disabled = false,\n    ariaLabel,\n    onValueChange,\n    className,\n  },\n  ref\n) {\n  const { play } = useNervSfx();\n\n  return (\n    <BaseToggleGroup\n      ref={ref}\n      value={value}\n      defaultValue={defaultValue}\n      multiple={multiple}\n      disabled={disabled}\n      aria-label={ariaLabel}\n      data-full-width={fullWidth ? \"true\" : undefined}\n      className={cx(\"nerv-toggle-group\", className)}\n      onValueChange={(next) => {\n        play(\"cut\");\n        onValueChange?.(next.map(String));\n      }}\n    >\n      {options.map((opt) => (\n        <BaseToggle\n          key={opt.value}\n          value={opt.value}\n          disabled={disabled || opt.disabled}\n          className=\"nerv-toggle-item nerv-pressable\"\n        >\n          {opt.label}\n        </BaseToggle>\n      ))}\n    </BaseToggleGroup>\n  );\n});\n"
+    }
+  ]
+}

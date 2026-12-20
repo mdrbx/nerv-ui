@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nerv-badge",
+  "type": "registry:component",
+  "title": "Badge",
+  "description": "Multi-tone status badge with non-color geometric signifiers for Mono and Blueprint themes.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+  ],
+  "files": [
+    {
+      "path": "components/nerv/components/Badge.tsx",
+      "type": "registry:component",
+      "target": "components/nerv/components/Badge.tsx",
+      "content": "import { forwardRef, type HTMLAttributes } from \"react\";\nimport type { NervTone } from \"../theme\";\nimport { cx } from \"../utils/cx\";\n\nexport type BadgeVariant = \"outline\" | \"solid\" | \"subtle\";\n\nexport interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {\n  tone?: NervTone;\n  variant?: BadgeVariant;\n  /** Show non-color geometric signifier (critical for Mono & color-blind accessibility). */\n  showGlyph?: boolean;\n  /** Pulse on the shared NERV clock beat. */\n  pulse?: boolean;\n}\n\nconst TONE_GLYPH: Record<NervTone, string> = {\n  accent: \"■\",\n  nominal: \"●\",\n  warning: \"◆\",\n  alert: \"▲\",\n  info: \"◇\",\n  harmonic: \"◈\",\n  neutral: \"▪\",\n};\n\nexport const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(\n  {\n    tone = \"accent\",\n    variant = \"outline\",\n    showGlyph = true,\n    pulse = false,\n    className,\n    children,\n    ...rest\n  },\n  ref\n) {\n  return (\n    <span\n      ref={ref}\n      data-tone={tone}\n      data-variant={variant}\n      data-bloom={variant === \"solid\" && tone === \"alert\" ? \"box\" : undefined}\n      className={cx(\"nerv-badge\", pulse && \"nerv-pulse\", className)}\n      {...rest}\n    >\n      {showGlyph && (\n        <span className=\"nerv-badge-glyph\" aria-hidden=\"true\">\n          {TONE_GLYPH[tone]}\n        </span>\n      )}\n      {children}\n    </span>\n  );\n});\n"
+    }
+  ]
+}

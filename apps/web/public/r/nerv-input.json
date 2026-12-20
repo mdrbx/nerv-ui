@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nerv-input",
+  "type": "registry:component",
+  "title": "Input",
+  "description": "Accessible monospace input field with prefix/suffix addons, clear button, and validation alerts.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+  ],
+  "files": [
+    {
+      "path": "components/nerv/components/Input.tsx",
+      "type": "registry:component",
+      "target": "components/nerv/components/Input.tsx",
+      "content": "import {\n  forwardRef,\n  useId,\n  useState,\n  type InputHTMLAttributes,\n  type ReactNode,\n} from \"react\";\nimport { useNervSfx } from \"../theme\";\nimport { cx } from \"../utils/cx\";\n\nexport type InputSize = \"sm\" | \"md\" | \"lg\";\n\nexport interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, \"size\" | \"prefix\"> {\n  label?: string;\n  hint?: string;\n  error?: string;\n  size?: InputSize;\n  prefix?: ReactNode;\n  suffix?: ReactNode;\n  clearable?: boolean;\n  onClear?: () => void;\n  wrapperClassName?: string;\n}\n\nexport const Input = forwardRef<HTMLInputElement, InputProps>(function Input(\n  {\n    id,\n    label,\n    hint,\n    error,\n    size = \"md\",\n    prefix,\n    suffix,\n    clearable = false,\n    onClear,\n    value,\n    defaultValue,\n    onChange,\n    disabled,\n    className,\n    wrapperClassName,\n    ...rest\n  },\n  ref\n) {\n  const autoId = useId();\n  const inputId = id ?? autoId;\n  const descId = error || hint ? `${inputId}-desc` : undefined;\n  const { play } = useNervSfx();\n\n  const isControlled = value !== undefined;\n  const [uncontrolledValue, setUncontrolledValue] = useState(\n    defaultValue !== undefined ? String(defaultValue) : \"\"\n  );\n  const currentValue = isControlled ? String(value ?? \"\") : uncontrolledValue;\n  const showClear = clearable && !disabled && currentValue.length > 0;\n\n  return (\n    <div className={cx(\"nerv-field\", wrapperClassName)}>\n      {label && (\n        <label htmlFor={inputId} className=\"nerv-field-label\">\n          {label}\n        </label>\n      )}\n      <div\n        className=\"nerv-input-frame\"\n        data-invalid={error ? \"true\" : undefined}\n        data-disabled={disabled ? \"true\" : undefined}\n      >\n        {prefix && <span className=\"nerv-input-addon\">{prefix}</span>}\n        <input\n          ref={ref}\n          id={inputId}\n          disabled={disabled}\n          aria-invalid={error ? true : undefined}\n          aria-describedby={descId}\n          data-size={size}\n          className={cx(\"nerv-input\", className)}\n          value={isControlled ? value : uncontrolledValue}\n          onChange={(event) => {\n            if (!isControlled) setUncontrolledValue(event.target.value);\n            onChange?.(event);\n          }}\n          {...rest}\n        />\n        {showClear && (\n          <button\n            type=\"button\"\n            className=\"nerv-input-clear\"\n            aria-label={label ? `Clear ${label}` : \"Clear input\"}\n            onClick={() => {\n              play(\"cut\");\n              if (!isControlled) setUncontrolledValue(\"\");\n              onClear?.();\n            }}\n          >\n            ✕\n          </button>\n        )}\n        {suffix && <span className=\"nerv-input-addon\">{suffix}</span>}\n      </div>\n      {error ? (\n        <span id={descId} className=\"nerv-field-error\" role=\"alert\">\n          <span aria-hidden=\"true\">▲</span>\n          {error}\n        </span>\n      ) : hint ? (\n        <span id={descId} className=\"nerv-field-hint\">\n          {hint}\n        </span>\n      ) : null}\n    </div>\n  );\n});\n"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+/* ==========================================================================
+   Theme: BLUEPRINT (Light Technical Dossier / Drafting Sheet)
+   Warm archival drafting paper, carbon ink, blueprint cobalt technical accent,
+   vermilion stamp alerts, forest nominal, zero glow — built for daylight use.
+   ========================================================================== */
+
+.nerv-shell[data-theme="blueprint"] {
+  color-scheme: light;
+
+  --nerv-bg: #f3efe6;
+  --nerv-bg-elevated: #eae4d8;
+  --nerv-surface: #fbf9f4;
+  --nerv-surface-2: #ede8dc;
+  --nerv-surface-hover: rgba(19, 74, 142, 0.07);
+  --nerv-surface-active: rgba(19, 74, 142, 0.14);
+  --nerv-overlay: rgba(20, 19, 17, 0.55);
+
+  --nerv-ink: #1a1917;
+  --nerv-ink-strong: #0c0b0a;
+  --nerv-ink-muted: #544f47;
+  --nerv-ink-subtle: #837c70;
+
+  --nerv-accent: #134a8e;
+  --nerv-accent-ink: #fbf9f4;
+  --nerv-accent-soft: rgba(19, 74, 142, 0.1);
+
+  --nerv-nominal: #146c43;
+  --nerv-nominal-ink: #fbf9f4;
+  --nerv-nominal-soft: rgba(20, 108, 67, 0.11);
+
+  --nerv-warning: #a85000;
+  --nerv-warning-ink: #fbf9f4;
+  --nerv-warning-soft: rgba(168, 80, 0, 0.11);
+
+  --nerv-alert: #c42318;
+  --nerv-alert-text: #b41d13;
+  --nerv-alert-ink: #fbf9f4;
+  --nerv-alert-soft: rgba(196, 35, 24, 0.11);
+
+  --nerv-info: #215ea8;
+  --nerv-info-ink: #fbf9f4;
+  --nerv-info-soft: rgba(33, 94, 168, 0.1);
+
+  --nerv-harmonic: #7d2c8d;
+  --nerv-harmonic-soft: rgba(125, 44, 141, 0.1);
+
+  --nerv-border: rgba(20, 19, 17, 0.28);
+  --nerv-border-strong: rgba(20, 19, 17, 0.72);
+  --nerv-border-soft: rgba(20, 19, 17, 0.13);
+  --nerv-focus-ring: #134a8e;
+  --nerv-grid-color: rgba(19, 74, 142, 0.065);
+
+  --nerv-font-display: var(--nerv-ff-telop);
+  --nerv-font-label: var(--nerv-ff-telop);
+  --nerv-font-title: var(--nerv-ff-mincho);
+  --nerv-font-body: var(--nerv-ff-serif);
+  --nerv-font-mono: var(--nerv-ff-type);
+  --nerv-font-wide: var(--nerv-ff-wide);
+
+  --nerv-track-display: 0.04em;
+  --nerv-track-label: 0.13em;
+  --nerv-track-mono: 0.01em;
+  --nerv-heading-weight: 700;
+
+  --nerv-scanline-opacity: 0;
+  --nerv-grid-opacity: 0.85;
+  --nerv-halation: 0;
+
+  --nerv-glow: none;
+  --nerv-alert-glow: none;
+  --nerv-nominal-glow: none;
+  --nerv-text-glow: none;
+}

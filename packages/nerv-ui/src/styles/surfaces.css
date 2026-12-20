@@ -1,0 +1,175 @@
+/* ==========================================================================
+   NERV-UI v2.0 — Structural Surface Primitives & Semantic Tone Helpers
+   ========================================================================== */
+
+.nerv-shell .nerv-chassis {
+  position: relative;
+  border: var(--nerv-border-width) solid var(--nerv-border);
+  background-color: var(--nerv-surface);
+  color: var(--nerv-ink);
+}
+
+.nerv-shell .nerv-chassis-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nerv-space-2);
+  padding: var(--nerv-space-2) var(--nerv-space-3);
+  border-bottom: var(--nerv-border-width) solid var(--nerv-border-soft);
+  background-color: var(--nerv-surface-2);
+}
+
+.nerv-shell .nerv-chassis-body {
+  padding: var(--nerv-space-4);
+}
+
+.nerv-shell .nerv-chassis-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nerv-space-2);
+  padding: var(--nerv-space-1) var(--nerv-space-3);
+  border-top: var(--nerv-border-width) solid var(--nerv-border-soft);
+  background-color: var(--nerv-surface-2);
+  color: var(--nerv-ink-muted);
+  font-family: var(--nerv-font-mono);
+  font-size: var(--nerv-text-2xs);
+}
+
+/* Structural bracket corners (pure CSS, zero extra DOM) */
+.nerv-shell .nerv-bracketed {
+  position: relative;
+}
+
+.nerv-shell .nerv-bracketed::before,
+.nerv-shell .nerv-bracketed::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  border-color: var(--nerv-accent);
+  border-style: solid;
+}
+
+.nerv-shell .nerv-bracketed::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+}
+
+.nerv-shell .nerv-bracketed::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+}
+
+/* Hazard chevron tape — adapts cleanly to every theme (including Mono & Blueprint) */
+.nerv-shell .nerv-hazard-tape {
+  height: 10px;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--nerv-alert) 0px,
+    var(--nerv-alert) 8px,
+    var(--nerv-bg) 8px,
+    var(--nerv-bg) 16px
+  );
+  background-size: 32px 32px;
+}
+
+.nerv-shell .nerv-hazard-tape[data-tone="warning"] {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--nerv-warning) 0px,
+    var(--nerv-warning) 8px,
+    var(--nerv-bg) 8px,
+    var(--nerv-bg) 16px
+  );
+}
+
+.nerv-shell .nerv-hazard-animated {
+  animation: nerv-hazard-slide calc(var(--nerv-beat) * 2) linear infinite;
+}
+
+/* Semantic Tone Variables — allow any child component to set data-tone="..." */
+.nerv-shell [data-tone="accent"] {
+  --_tone: var(--nerv-accent);
+  --_tone-ink: var(--nerv-accent-ink);
+  --_tone-soft: var(--nerv-accent-soft);
+  --_tone-glow: var(--nerv-glow);
+}
+
+.nerv-shell [data-tone="nominal"] {
+  --_tone: var(--nerv-nominal);
+  --_tone-ink: var(--nerv-nominal-ink);
+  --_tone-soft: var(--nerv-nominal-soft);
+  --_tone-glow: var(--nerv-nominal-glow);
+}
+
+.nerv-shell [data-tone="warning"] {
+  --_tone: var(--nerv-warning);
+  --_tone-ink: var(--nerv-warning-ink);
+  --_tone-soft: var(--nerv-warning-soft);
+  --_tone-glow: var(--nerv-glow);
+}
+
+.nerv-shell [data-tone="alert"] {
+  --_tone: var(--nerv-alert);
+  --_tone-ink: var(--nerv-alert-ink);
+  --_tone-soft: var(--nerv-alert-soft);
+  --_tone-glow: var(--nerv-alert-glow);
+}
+
+.nerv-shell [data-tone="info"] {
+  --_tone: var(--nerv-info);
+  --_tone-ink: var(--nerv-info-ink);
+  --_tone-soft: var(--nerv-info-soft);
+  --_tone-glow: var(--nerv-glow);
+}
+
+.nerv-shell [data-tone="harmonic"] {
+  --_tone: var(--nerv-harmonic);
+  --_tone-ink: var(--nerv-accent-ink);
+  --_tone-soft: var(--nerv-harmonic-soft);
+  --_tone-glow: var(--nerv-glow);
+}
+
+.nerv-shell [data-tone="neutral"] {
+  --_tone: var(--nerv-ink);
+  --_tone-ink: var(--nerv-bg);
+  --_tone-soft: var(--nerv-surface-2);
+  --_tone-glow: none;
+}
+
+/* Theme-specific structural polish */
+.nerv-shell[data-theme="modern"] .nerv-chassis {
+  border-color: var(--nerv-border);
+  background-color: var(--nerv-surface);
+}
+
+.nerv-shell[data-theme="blueprint"] .nerv-chassis {
+  box-shadow: 2px 2px 0 rgba(20, 19, 17, 0.08);
+}
+
+/* Halation accent glow helper */
+.nerv-shell .nerv-glow-accent {
+  box-shadow: var(--nerv-glow);
+}
+
+.nerv-shell .nerv-glow-alert {
+  box-shadow: var(--nerv-alert-glow);
+}
+
+.nerv-shell .nerv-glow-text {
+  text-shadow: var(--nerv-text-glow);
+}
+
+/* Optional GPU post-processing viewport canvas (@mdrbx/nerv-ui/post) */
+.nerv-shell .nerv-post-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 950;
+}

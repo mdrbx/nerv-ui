@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nerv-drawer",
+  "type": "registry:component",
+  "title": "Drawer",
+  "description": "Slide-in tactical side or bottom bay with full modal focus management.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+  ],
+  "files": [
+    {
+      "path": "components/nerv/components/Drawer.tsx",
+      "type": "registry:component",
+      "target": "components/nerv/components/Drawer.tsx",
+      "content": "import { isValidElement, type ReactNode } from \"react\";\nimport { Dialog as BaseDialog } from \"@base-ui/react/dialog\";\nimport { NervPortalScope } from \"../shell\";\nimport { useNervSfx } from \"../theme\";\nimport { cx } from \"../utils/cx\";\n\nexport type DrawerSide = \"right\" | \"left\" | \"bottom\";\n\nexport interface DrawerProps {\n  open?: boolean;\n  defaultOpen?: boolean;\n  onOpenChange?: (open: boolean) => void;\n  trigger?: ReactNode;\n  side?: DrawerSide;\n  title: ReactNode;\n  description?: ReactNode;\n  footer?: ReactNode;\n  children?: ReactNode;\n  className?: string;\n}\n\nexport function Drawer({\n  open,\n  defaultOpen,\n  onOpenChange,\n  trigger,\n  side = \"right\",\n  title,\n  description,\n  footer,\n  children,\n  className,\n}: DrawerProps) {\n  const { play } = useNervSfx();\n\n  return (\n    <BaseDialog.Root\n      open={open}\n      defaultOpen={defaultOpen}\n      onOpenChange={(next) => {\n        play(next ? \"select\" : \"cut\");\n        onOpenChange?.(next);\n      }}\n    >\n      {trigger &&\n        (isValidElement(trigger) ? (\n          <BaseDialog.Trigger render={trigger} />\n        ) : (\n          <BaseDialog.Trigger className=\"nerv-btn\">{trigger}</BaseDialog.Trigger>\n        ))}\n\n      <BaseDialog.Portal>\n        <NervPortalScope>\n          <BaseDialog.Backdrop className=\"nerv-backdrop\" />\n          <BaseDialog.Popup\n            data-side={side}\n            className={cx(\"nerv-drawer-popup\", className)}\n          >\n            <div className=\"nerv-dialog-header\">\n              <BaseDialog.Title className=\"nerv-dialog-title\">{title}</BaseDialog.Title>\n              <BaseDialog.Close className=\"nerv-dialog-close\" aria-label=\"Close drawer\">\n                ✕\n              </BaseDialog.Close>\n            </div>\n\n            <div className=\"nerv-drawer-body\">\n              {description && (\n                <BaseDialog.Description className=\"nerv-dialog-desc\">\n                  {description}\n                </BaseDialog.Description>\n              )}\n              {children}\n            </div>\n\n            {footer && <div className=\"nerv-dialog-footer\">{footer}</div>}\n          </BaseDialog.Popup>\n        </NervPortalScope>\n      </BaseDialog.Portal>\n    </BaseDialog.Root>\n  );\n}\n"
+    }
+  ]
+}

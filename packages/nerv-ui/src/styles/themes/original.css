@@ -1,0 +1,72 @@
+/* ==========================================================================
+   Theme: ORIGINAL (1995 Broadcast / NERV HQ Command Room)
+   Warm obsidian void, broadcast amber, vermilion alarm, cel-mint nominal,
+   condensed telop labels, Mincho kanji, and subtle CRT phosphor halation.
+   ========================================================================== */
+
+.nerv-shell[data-theme="original"] {
+  color-scheme: dark;
+
+  --nerv-bg: #060405;
+  --nerv-bg-elevated: #0b0607;
+  --nerv-surface: #0d0708;
+  --nerv-surface-2: #160b0c;
+  --nerv-surface-hover: rgba(240, 135, 36, 0.11);
+  --nerv-surface-active: rgba(240, 135, 36, 0.2);
+  --nerv-overlay: rgba(6, 4, 5, 0.86);
+
+  --nerv-ink: #f4e8dc;
+  --nerv-ink-strong: #fff8f0;
+  --nerv-ink-muted: rgba(244, 232, 220, 0.64);
+  --nerv-ink-subtle: rgba(244, 232, 220, 0.36);
+
+  --nerv-accent: #f08724;
+  --nerv-accent-ink: #060405;
+  --nerv-accent-soft: rgba(240, 135, 36, 0.14);
+
+  --nerv-nominal: #5ee39b;
+  --nerv-nominal-ink: #04150c;
+  --nerv-nominal-soft: rgba(94, 227, 155, 0.14);
+
+  --nerv-warning: #f5b731;
+  --nerv-warning-ink: #090602;
+  --nerv-warning-soft: rgba(245, 183, 49, 0.16);
+
+  --nerv-alert: #e31c18;
+  --nerv-alert-text: #ff564a;
+  --nerv-alert-ink: #fff6f5;
+  --nerv-alert-soft: #4a0700;
+
+  --nerv-info: #4c96ff;
+  --nerv-info-ink: #040c18;
+  --nerv-info-soft: rgba(76, 150, 255, 0.15);
+
+  --nerv-harmonic: #e056fd;
+  --nerv-harmonic-soft: rgba(224, 86, 253, 0.14);
+
+  --nerv-border: rgba(240, 135, 36, 0.5);
+  --nerv-border-strong: rgba(240, 135, 36, 0.88);
+  --nerv-border-soft: rgba(240, 135, 36, 0.22);
+  --nerv-focus-ring: #f08724;
+  --nerv-grid-color: rgba(240, 135, 36, 0.055);
+
+  --nerv-font-display: var(--nerv-ff-display);
+  --nerv-font-label: var(--nerv-ff-telop);
+  --nerv-font-title: var(--nerv-ff-mincho);
+  --nerv-font-body: var(--nerv-ff-serif);
+  --nerv-font-mono: var(--nerv-ff-mono);
+  --nerv-font-wide: var(--nerv-ff-wide);
+
+  --nerv-track-display: 0.06em;
+  --nerv-track-label: 0.14em;
+  --nerv-track-mono: 0.04em;
+  --nerv-heading-weight: 700;
+
+  --nerv-scanline-opacity: 0.055;
+  --nerv-grid-opacity: 0.7;
+
+  --nerv-glow: 0 0 12px rgba(240, 135, 36, 0.42);
+  --nerv-alert-glow: 0 0 14px rgba(227, 28, 24, 0.56);
+  --nerv-nominal-glow: 0 0 12px rgba(94, 227, 155, 0.36);
+  --nerv-text-glow: 0 0 10px rgba(240, 135, 36, 0.36);
+}

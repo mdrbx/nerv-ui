@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nerv-tabs",
+  "type": "registry:component",
+  "title": "Tabs",
+  "description": "Horizontal or vertical view switcher with animated rail built on Base UI Tabs.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+  ],
+  "files": [
+    {
+      "path": "components/nerv/components/Tabs.tsx",
+      "type": "registry:component",
+      "target": "components/nerv/components/Tabs.tsx",
+      "content": "import { type ReactNode } from \"react\";\nimport { Tabs as BaseTabs } from \"@base-ui/react/tabs\";\nimport { useNervSfx } from \"../theme\";\nimport { cx } from \"../utils/cx\";\n\nexport interface TabItem {\n  value: string;\n  label: ReactNode;\n  badge?: ReactNode;\n  content: ReactNode;\n  disabled?: boolean;\n}\n\nexport interface TabsProps {\n  items: TabItem[];\n  value?: string;\n  defaultValue?: string;\n  orientation?: \"horizontal\" | \"vertical\";\n  onValueChange?: (value: string) => void;\n  className?: string;\n}\n\nexport function Tabs({\n  items,\n  value,\n  defaultValue,\n  orientation = \"horizontal\",\n  onValueChange,\n  className,\n}: TabsProps) {\n  const { play } = useNervSfx();\n  const initial = defaultValue ?? items[0]?.value;\n\n  return (\n    <BaseTabs.Root\n      value={value}\n      defaultValue={value === undefined ? initial : undefined}\n      orientation={orientation}\n      className={cx(\"nerv-tabs\", className)}\n      onValueChange={(next) => {\n        play(\"select\");\n        onValueChange?.(String(next));\n      }}\n    >\n      <BaseTabs.List className=\"nerv-tabs-list\">\n        {items.map((item) => (\n          <BaseTabs.Tab\n            key={item.value}\n            value={item.value}\n            disabled={item.disabled}\n            className=\"nerv-tab\"\n          >\n            <span>{item.label}</span>\n            {item.badge}\n          </BaseTabs.Tab>\n        ))}\n        <BaseTabs.Indicator className=\"nerv-tabs-indicator\" />\n      </BaseTabs.List>\n\n      {items.map((item) => (\n        <BaseTabs.Panel key={item.value} value={item.value} className=\"nerv-tab-panel\">\n          {item.content}\n        </BaseTabs.Panel>\n      ))}\n    </BaseTabs.Root>\n  );\n}\n"
+    }
+  ]
+}
