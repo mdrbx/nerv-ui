@@ -128,7 +128,7 @@ export function CatalogPreview({ slug }: { slug: string }) {
           </Card>
           <div className="site-host-proof">
             <strong>Outside .nerv-shell verification:</strong>
-            <span>Host application chrome remains 100% untouched by NERV-UI CSS.</span>
+            <span>Host application chrome remains isolated from NERV-UI CSS.</span>
           </div>
         </div>
       );
@@ -156,7 +156,7 @@ export function CatalogPreview({ slug }: { slug: string }) {
                 fontFamily: "var(--nerv-font-mono)",
               }}
             >
-              [data-bloom=&quot;box text&quot;] — SELECTIVE PHOSPHOR EMITTER
+              [data-bloom=&quot;box text&quot;] // SELECTIVE PHOSPHOR EMITTER
             </div>
             <div
               data-bloom-skip=""
@@ -167,7 +167,7 @@ export function CatalogPreview({ slug }: { slug: string }) {
                 fontFamily: "var(--nerv-font-mono)",
               }}
             >
-              [data-bloom-skip] — PUNCHED OUT FOR SHARP LEGIBILITY
+              [data-bloom-skip] // PUNCHED OUT FOR SHARP LEGIBILITY
             </div>
           </div>
         </div>
@@ -792,7 +792,7 @@ export function CatalogPreview({ slug }: { slug: string }) {
           sound={false}
           rows={4}
           cols={6}
-          subtitle="CONTAINED PREVIEW — CLICK TRIGGER IN TOP PALETTE FOR FULLSCREEN"
+          subtitle="CONTAINED PREVIEW // CLICK TRIGGER IN TOP PALETTE FOR FULLSCREEN"
         />
       );
 

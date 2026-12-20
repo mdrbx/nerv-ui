@@ -48,7 +48,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     importPath: "@mdrbx/nerv-ui",
     badges: ["Core", "5 Themes", "Scoped CSS"],
     description:
-      "Root theme, density, FX, SFX, and CSS scoping boundary (.nerv-shell). Guarantees zero style leakage outside its subtree.",
+      "Root theme, density, FX, SFX, and CSS scoping boundary (.nerv-shell). Isolates all component styles inside its subtree.",
     usage: `import { NervShell, Button } from "@mdrbx/nerv-ui";
 import "@mdrbx/nerv-ui/styles.css";
 
@@ -74,7 +74,7 @@ export function App() {
     registryName: "nerv-post",
     category: "foundation",
     importPath: "@mdrbx/nerv-ui/post",
-    badges: ["WebGPU", "WebGL2", "Zero-Plugin"],
+    badges: ["WebGPU", "WebGL2", "Bloom"],
     description:
       "Automatic WebGPU (WGSL) -> WebGL2 (GLSL ES 3.00) -> Canvas 2D selective bloom, film grain, optical vignette, and CRT fringe overlay.",
     usage: `import { NervShell } from "@mdrbx/nerv-ui";
@@ -1201,8 +1201,8 @@ toast.add({ title: "SYNC LOCKED", description: "Phase error < 2.0°", tone: "nom
     registryName: "nerv-wireframe-loader",
     category: "command",
     importPath: "@mdrbx/nerv-ui",
-    badges: ["3D Canvas", "Zero-Dep"],
-    description: "Zero-dependency 3D perspective-projected Canvas rotating wireframe polyhedron (octahedron, cube, or triangular prism).",
+    badges: ["3D Canvas", "Wireframe"],
+    description: "Perspective-projected 3D Canvas rotating wireframe polyhedron (octahedron, cube, or triangular prism).",
     usage: `<WireframeLoader shape="octahedron" size={88} label="RAMIEL-3D" tone="accent" />`,
     props: [
       { name: "shape", type: '"octahedron" | "cube" | "prism"', defaultVal: '"octahedron"', description: "3D geometric wireframe." },

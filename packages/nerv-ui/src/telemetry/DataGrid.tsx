@@ -330,7 +330,7 @@ function DataGridInner<T extends Record<string, unknown>>(
                       >
                         {col.render
                           ? col.render(row[col.key], row, realIdx)
-                          : String(row[col.key] ?? "—")}
+                          : String(row[col.key] ?? "--")}
                       </td>
                     ))}
                   </tr>

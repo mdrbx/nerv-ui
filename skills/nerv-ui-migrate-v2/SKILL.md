@@ -17,7 +17,7 @@ Read [the exhaustive symbol & prop map](references/symbol-map.md) and [before/af
 
 ---
 
-## Step 1 — Preflight inventory
+## Step 1: Preflight inventory
 
 Before changing code, scan the repository for every v1 touchpoint:
 
@@ -31,7 +31,7 @@ Confirm whether the host app uses `framer-motion` or Tailwind CSS for its **own*
 
 ---
 
-## Step 2 — Upgrade packages & remove v1 build glue
+## Step 2: Upgrade packages & remove v1 build glue
 
 ```bash
 npm install @mdrbx/nerv-ui@^2.0.0
@@ -51,7 +51,7 @@ npm install @mdrbx/nerv-ui@^2.0.0
 
 ---
 
-## Step 3 — Replace `ThemeProvider` with `NervShell` (+ Zero-FOUC SSR)
+## Step 3: Replace `ThemeProvider` with `NervShell` (+ Zero-FOUC SSR)
 
 1. Replace `<ThemeProvider>` with `<NervShell defaultTheme="original" persistKey="app-nerv" grid scanlines>`.
    - If v1 passed runtime token overrides via `<ThemeProvider theme={{ ... }}>`, pass them via `<NervShell tokens={{ "--nerv-accent": "..." }}>` (renaming `--color-nerv-*` keys to `--nerv-*`).
@@ -71,7 +71,7 @@ import "@mdrbx/nerv-ui/styles.css";
 
 ---
 
-## Step 4 — Apply component renames & watch high-risk prop traps
+## Step 4: Apply component renames & watch high-risk prop traps
 
 Consult [references/symbol-map.md](references/symbol-map.md) for every single symbol. Pay special attention to these **breaking prop inversions and schema changes** (silent logic bugs if missed):
 
@@ -112,7 +112,7 @@ Consult [references/symbol-map.md](references/symbol-map.md) for every single sy
 
 ---
 
-## Step 5 — Migrate v1 CSS utilities & tokens
+## Step 5: Migrate v1 CSS utilities & tokens
 
 Replace legacy v1 global classes and tokens with `.nerv-shell`-scoped equivalents:
 
@@ -131,7 +131,7 @@ Because v2 scopes every rule under `.nerv-shell`, verify that every migrated NER
 
 ---
 
-## Step 6 — Verification gate (mandatory before finishing)
+## Step 6: Verification gate (mandatory before finishing)
 
 Run and confirm every check passes cleanly:
 

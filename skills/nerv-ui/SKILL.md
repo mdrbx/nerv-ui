@@ -73,9 +73,9 @@ Choose `defaultTheme` to fit the user's operational context:
 
 ## Design rules
 
-- Wrap NERV-UI subtrees in `<NervShell>` — every CSS selector is scoped under `.nerv-shell` so host chrome stays untouched, and portaled overlays inherit theme tokens automatically via `<NervPortalScope>`.
+- Wrap NERV-UI subtrees in `<NervShell>`. Every CSS selector is scoped under `.nerv-shell` so host chrome stays untouched, and portaled overlays inherit theme tokens automatically via `<NervPortalScope>`.
 - Use semantic `tone` props (`"accent" | "nominal" | "warning" | "alert" | "info" | "harmonic" | "neutral"`) instead of hardcoded hex colors so every screen switches cleanly across all 5 themes (including daylight `blueprint` and zero-chroma `mono`).
-- Never flash or strobe faster than 3 Hz (WCAG 2.3.1); prefer the shared `subscribeNervClock` / `useNervBeat` clock and `AlertFlash` / `EmergencyTakeover` which clamp rates automatically.
+- Never flash or strobe faster than 3 Hz (WCAG 2.3.1). Prefer the shared `subscribeNervClock` / `useNervBeat` clock and `AlertFlash` / `EmergencyTakeover`, which clamp rates automatically.
 - Respect `prefers-reduced-motion`, preserve visible keyboard focus, native labels (`useId`), and non-color status cues (`Badge` glyphs).
 - Keep Web Audio SFX (`sfx` prop) OFF by default unless the user opts in.
 - Optionally mount `<NervPostLayer />` from `@mdrbx/nerv-ui/post` (zero external deps, automatic WebGPU → WebGL2 → Canvas 2D cascade) and annotate sticky headers with `data-bloom-occlude=""` and selective glow emitters with `data-bloom="box"`.

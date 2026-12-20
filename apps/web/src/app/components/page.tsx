@@ -67,7 +67,7 @@ export default function ComponentsIndexPage() {
         <div className="site-row-between">
           <div className="site-stack-sm">
             <span className="site-page-kicker">
-              VISUAL COMPONENT DIRECTORY // {CATALOG_ITEMS.length} PRODUCTION MODULES · 5 THEMES · ZERO TAILWIND
+              COMPONENT DIRECTORY // {CATALOG_ITEMS.length} MODULES · 5 VISUAL WORLDS
             </span>
             <h1 className="site-page-title">COMPONENT CATALOG</h1>
             <p className="site-page-desc">

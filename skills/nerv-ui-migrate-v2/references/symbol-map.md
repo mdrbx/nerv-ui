@@ -11,16 +11,16 @@ Use this reference to translate every v1 symbol, prop, hook, and CSS utility int
 | `SelectMenu` | `Select` | `@mdrbx/nerv-ui` | Base UI Select + `NervPortalScope`. `options: { value, label, disabled? }[]`, `onValueChange`. |
 | `Toggle` | `Switch` | `@mdrbx/nerv-ui` | Base UI Switch. `checked`/`defaultChecked`, `onCheckedChange`. |
 | `NavigationTabs` | `Tabs` | `@mdrbx/nerv-ui` | Base UI Tabs. `items: { value, label, content, disabled? }[]`, `defaultValue`/`value`. |
-| `AccordionItem` | `Accordion` (`items`) | `@mdrbx/nerv-ui` | Remove `<AccordionItem>` JSX children; pass `items: { value, title, content, disabled? }[]`. |
-| `SystemDialog` | `Dialog` / `AlertDialog` | `@mdrbx/nerv-ui` | General modals use `Dialog`; destructive confirmations use `AlertDialog` (`onConfirm`, `onCancel`). |
-| `ToastContainer` / `useToast` | `NervToastProvider` / `useNervToast` | `@mdrbx/nerv-ui` | Wrap app in `<NervToastProvider>`; trigger with `toast.add({ title, description, tone })`. |
-| `SyncProgressBar` | `Progress` / `Meter` | `@mdrbx/nerv-ui` | Indeterminate/task progress → `Progress`; scalar range with `low`/`high`/`optimum` → `Meter`. |
+| `AccordionItem` | `Accordion` (`items`) | `@mdrbx/nerv-ui` | Remove `<AccordionItem>` JSX children and pass `items: { value, title, content, disabled? }[]`. |
+| `SystemDialog` | `Dialog` / `AlertDialog` | `@mdrbx/nerv-ui` | General modals use `Dialog`. Destructive confirmations use `AlertDialog` (`onConfirm`, `onCancel`). |
+| `ToastContainer` / `useToast` | `NervToastProvider` / `useNervToast` | `@mdrbx/nerv-ui` | Wrap app in `<NervToastProvider>`, then trigger with `toast.add({ title, description, tone })`. |
+| `SyncProgressBar` | `Progress` / `Meter` | `@mdrbx/nerv-ui` | Indeterminate/task progress → `Progress`. Scalar range with `low`/`high`/`optimum` → `Meter`. |
 | `SegmentDisplay` | `SevenSegment` | `@mdrbx/nerv-ui` | `value: string`, `height?: number`, `tone?: NervTone`. |
 | `CountdownTimer` | `Countdown` | `@mdrbx/nerv-ui` | `initialSeconds`, `powerSource`/`defaultPowerSource` (`internal\|external`), `tempo`/`defaultTempo`, `digitHeight`. |
 | `SyncRatioChart` | `SyncBlock` / `Waveform` / `LineChart` | `@mdrbx/nerv-ui` | Full multi-channel sync suite (`SyncBlock`), 3D harmonic ribbon (`Waveform`), or signed chart (`LineChart`). |
 | `HexGridBackground` | `HexField` | `@mdrbx/nerv-ui` | `mode="background"` for decorative backdrop, or `holding\|neutralizing\|breaching\|spreading` for interactive monitor. |
 | `PatternAlert` / `CameraOverlayPlate` | `PatternSpectrum` / `AlertFlash` / `EmergencyTakeover` | `@mdrbx/nerv-ui` | Blood Type spectral analyzer + `LIVE` plaque (`PatternSpectrum`), `<= 3 Hz` ribbon (`AlertFlash`), honeycomb takeover (`EmergencyTakeover`). |
-| `MagiSystemPanel` | `SystemMap` + `LogicFlow` | `@mdrbx/nerv-ui` / `/flow` | `SystemMap mode="triad"` for 3-brain consensus slabs (`BALTHASAR-2`, `MELCHIOR-1`, `CASPER-3`); `LogicFlow` for register graphs. |
+| `MagiSystemPanel` | `SystemMap` + `LogicFlow` | `@mdrbx/nerv-ui` / `/flow` | `SystemMap mode="triad"` for 3-brain consensus slabs (`BALTHASAR-2`, `MELCHIOR-1`, `CASPER-3`), and `LogicFlow` for register graphs. |
 | `SurveillanceGrid` | `SurveillanceWall` | `@mdrbx/nerv-ui` | `feeds: SurveillanceFeed[]` with optional `visualMode` (`radar\|thermal\|lidar\|wireframe`), `columns`, click-to-expand. |
 | `TerminalDisplay` | `TerminalConsole` | `@mdrbx/nerv-ui` | `lines: TerminalLine[]` (`{ id, text, timestamp?, tone? }`), `interactive`, `typewriter`, `showLineNumbers`, `showCursor`, `onCommand`. |
 | `PilotCard` | `UnitDossier` | `@mdrbx/nerv-ui` | `code`, `name`, `role`, `status`, `plugNumber`, `clearance`, `imageUrl`, `syncRatio`, `fields: { label, value, tone? }[]`. |
@@ -35,15 +35,15 @@ Use this reference to translate every v1 symbol, prop, hook, and CSS utility int
 | `Card` | `variant="hud\|video\|alert"`, `eyebrow`, `rounded` | `variant="chassis\|telemetry\|monolith\|vote\|episode"`, `subtitle`, `bracketed`, `tone` | Always sharp `0px` corners. |
 | `EmergencyBanner` | `severity`, `text`, `subtext`, `visible` | `tone` (`alert\|warning\|info\|nominal`), `title`, `subtitle`, `code`, `action`, `onDismiss` | Conditionally render instead of `visible` prop. |
 | `DataGrid` | `data`, `type="int\|float\|datetime"` | `rows`, `type="number\|date"`, `searchable`, `selectable`, `virtualized`, `getRowStatus` | Full `aria-sort` keyboard table. |
-| `PhaseStatusStack` | `items`, `status="ok\|danger"` | `phases`, `status="nominal\|warning\|alert\|inactive"`, numeric `value` + `readout` | — |
-| `GradientStatusBar` | `zones: { start, end, color }[]`, `min`, `max` | `zones: { id, label, weight, tone }[]`, `value` (0–100) | — |
+| `PhaseStatusStack` | `items`, `status="ok\|danger"` | `phases`, `status="nominal\|warning\|alert\|inactive"`, numeric `value` + `readout` | -- |
+| `GradientStatusBar` | `zones: { start, end, color }[]`, `min`, `max` | `zones: { id, label, weight, tone }[]`, `value` (0–100) | -- |
 | `SeeleMonolith` | `id`, `isSpeaking` | `number`, `speaking` | Smooth 60 fps Canvas voice-cadence equalizer. |
 | `StatusStamp` | `rotation` | `rotateDeg`, `text`/`label`, `subtitle`, `repeat`, `repeatRows`, `repeatCols`, `blink` | Full tiled `REFUSED` wall restored via `repeat`. |
 | `TargetingReticle` | `mode` | `mode="tracking\|shoot"`, `targetLabel`, `readouts`, `onLockChange` | Circular 1:1 vernier rings + Operation Yashima `shoot` mode. |
 | `MonitorOverlay` | `density` | `density="sparse\|normal\|dense"`, `showCrosshairs`, `variant="monitor\|alert"` | Full-height optical scan sweep. |
 | `Gauge` | `color` | `tone`, `variant="needle\|arc"`, `threshold`, `alertWhen="above\|below"` | Use `alertWhen="below"` for charge/battery gauges. |
 | `FileUpload` | `maxSize` | `maxSizeBytes`, `sublabel`, `accept`, `onFilesChange`, `onReject` | Built-in rejection alerts. |
-| `Divider` | `variant="dashed\|dotted"` | `dashed?: boolean`, `label`, `orientation` | — |
+| `Divider` | `variant="dashed\|dotted"` | `dashed?: boolean`, `label`, `orientation` | -- |
 | `Skeleton` | `variant`, `lines` | `width`, `height` | Compose multiple `<Skeleton />` lines in a flex column. |
 | `TitleScreen` | `blocks` | `template` (`finale\|episode\|stacked\|eyecatch\|freeform`), `aspect` (`4/3\|16/9\|21/9\|1/1`), `palette`, `appearance` | Authentic Matisse-EB `scaleX(0.78)` compression across all aspect ratios. |
 

@@ -295,13 +295,13 @@ function SiteChromeInner({ children }: { children: ReactNode }) {
       <footer className="site-footer" data-bloom-occlude="">
         <div className="site-footer-inner">
           <div className="site-row">
-            <span>@mdrbx/nerv-ui v2.0.0 · MIT</span>
-            <span>·</span>
+            <span>@mdrbx/nerv-ui v2.0</span>
+            <span>//</span>
             <span>
-              PROFILE: {meta.label.toUpperCase()} ({activeProfile.lightMode ? "DAYLIGHT PAPER" : "EMISSIVE"})
+              {meta.jpLabel} · {meta.label.toUpperCase()}
             </span>
-            <span>·</span>
-            <span>ZERO TAILWIND · ZERO FRAMER MOTION · 100% SCOPED</span>
+            <span>//</span>
+            <span>MIT</span>
           </div>
           <div className="site-row">
             <Link href="/docs/migration-v2/">Migration v1→v2</Link>

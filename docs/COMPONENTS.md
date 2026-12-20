@@ -15,11 +15,11 @@ For live interactive multi-theme stages, copyable code, and props tables, browse
 
 ## 7 Copyable Composite Blocks (`apps/web/public/r/`)
 
-- `nerv-sync-block` — Multi-Channel Synchronization Suite
-- `magi-consensus-block` — MAGI Triad Voting + LogicFlow Intrusion + REPL
-- `tactical-topo-block` — 3D Topographic Radar + Reticle + Perimeter Sensors
-- `surveillance-deck-block` — Multi-Feed Intercept Wall + Countdown + AlertFlash
-- `agent-ops-block` — Autonomous AI Agent Fleet Monitor + DataGrid v2
-- `auth-terminal-block` — Zero-Trust Clearance Terminal + ClassifiedOverlay
-- `incident-warroom-block` — Crisis War-Room + HexField + Connectors + Takeover
-- `nerv-all` — Meta-item automatically installing the entire v2.0 ecosystem (88 items)
+- `nerv-sync-block`: Multi-Channel Synchronization Suite
+- `magi-consensus-block`: MAGI Triad Voting + LogicFlow Intrusion + REPL
+- `tactical-topo-block`: 3D Topographic Radar + Reticle + Perimeter Sensors
+- `surveillance-deck-block`: Multi-Feed Intercept Wall + Countdown + AlertFlash
+- `agent-ops-block`: Autonomous AI Agent Fleet Monitor + DataGrid v2
+- `auth-terminal-block`: Zero-Trust Clearance Terminal + ClassifiedOverlay
+- `incident-warroom-block`: Crisis War-Room + HexField + Connectors + Takeover
+- `nerv-all`: Meta-item automatically installing the entire v2.0 ecosystem (88 items)

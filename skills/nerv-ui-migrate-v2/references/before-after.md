@@ -22,7 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 }
 ```
 
-### After (v2.0.0 — Zero Tailwind, Zero FOUC)
+### After (v2.0.0: Standalone CSS, SSR Hydration)
 ```tsx
 // app/layout.tsx (Server Component)
 import Script from "next/script";

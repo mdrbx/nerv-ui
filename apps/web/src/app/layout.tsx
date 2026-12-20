@@ -98,11 +98,11 @@ export const fontVariableClasses = [
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "NERV-UI v2.0 — Multi-Theme FUI & Command Room Design System",
+    default: "NERV-UI v2.0 // Multi-Theme FUI & Command Room Design System",
     template: "%s · NERV-UI v2.0",
   },
   description:
-    "Multi-theme, zero-Tailwind React FUI & telemetry design system in 5 visual worlds (Original, Modern, Mono, Wille, Blueprint) with Base UI primitives, unified clock, Web Audio SFX, Three.js 3D terrain, React Flow topology, and WebGPU/WebGL2 post-processing.",
+    "Multi-theme React FUI & telemetry design system in 5 visual worlds (Original, Modern, Mono, Wille, Blueprint) with Base UI primitives, unified clock, Web Audio SFX, Three.js 3D terrain, React Flow topology, and WebGPU/WebGL2 post-processing.",
   keywords: [
     "NERV-UI",
     "Evangelion UI",
@@ -124,9 +124,9 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE_URL,
     siteName: "NERV-UI v2.0",
-    title: "NERV-UI v2.0 — One System. Five Worlds.",
+    title: "NERV-UI v2.0 // One System. Five Worlds.",
     description:
-      "80+ accessible React FUI, telemetry, oscilloscope, 3D terrain, and crisis command components in 5 visual worlds. Zero Tailwind, zero Framer Motion, shadcn CLI ready.",
+      "80+ accessible React FUI, telemetry, oscilloscope, 3D terrain, and crisis command components in 5 visual worlds. Standalone CSS, shadcn CLI ready.",
     images: [
       {
         url: `${SITE_URL}/social-preview.png`,
@@ -138,9 +138,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "NERV-UI v2.0 — Multi-Theme FUI & Command Room Design System",
+    title: "NERV-UI v2.0 // Multi-Theme FUI & Command Room Design System",
     description:
-      "Zero-Tailwind React FUI design system in 5 worlds (Original, Modern, Mono, Wille, Blueprint) with Base UI, Web Audio SFX, Three.js, React Flow, and WebGPU post-processing.",
+      "Multi-theme React FUI design system in 5 worlds (Original, Modern, Mono, Wille, Blueprint) with Base UI, Web Audio SFX, Three.js, React Flow, and WebGPU post-processing.",
     images: [`${SITE_URL}/social-preview.png`],
   },
 };
@@ -164,7 +164,7 @@ const JSON_LD = {
   license: "https://opensource.org/licenses/MIT",
   url: SITE_URL,
   description:
-    "Multi-theme, zero-Tailwind React FUI & command-room design system with 5 themes, unified clock, procedural Web Audio SFX, Three.js 3D terrain, React Flow topology, and WebGPU/WebGL2 post-processing.",
+    "Multi-theme React FUI & command-room design system with 5 themes, unified clock, procedural Web Audio SFX, Three.js 3D terrain, React Flow topology, and WebGPU/WebGL2 post-processing.",
 };
 
 export default function RootLayout({

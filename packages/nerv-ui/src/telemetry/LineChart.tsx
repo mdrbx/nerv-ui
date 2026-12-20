@@ -125,7 +125,7 @@ export const LineChart = forwardRef<HTMLDivElement, LineChartProps>(function Lin
               const t = s.tone ?? DEFAULT_SERIES_TONES[si % DEFAULT_SERIES_TONES.length] ?? "accent";
               const val = s.values[hoverIdx];
               const signedStr =
-                val !== undefined && isSigned && val > 0 ? `+${val}` : String(val ?? "—");
+                val !== undefined && isSigned && val > 0 ? `+${val}` : String(val ?? "--");
               return (
                 <span key={s.id} style={{ color: TONE_VAR[t] }}>
                   {s.label}: {signedStr}

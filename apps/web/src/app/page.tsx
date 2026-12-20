@@ -125,7 +125,7 @@ const EPISODE_ACTS: EpisodeAct[] = [
     actCode: "ACT II",
     label: "PATTERN BLUE",
     jpLabel: "弐・使徒襲来",
-    headline: "BLOOD TYPE: BLUE CONFIRMED — 14TH ANGEL APPROACHING",
+    headline: "BLOOD TYPE: BLUE CONFIRMED // 14TH ANGEL APPROACHING",
     briefing: "Spectral analyzer confirms 99.84% hostile Angel signature above GeoFront perimeter.",
     tone: "warning",
     syncScenario: "drift",
@@ -158,7 +158,7 @@ const EPISODE_ACTS: EpisodeAct[] = [
     actCode: "ACT III",
     label: "SHOOT MODE",
     jpLabel: "参・ヤシマ射撃",
-    headline: "POSITRON OPTICS ARMED — 180 GW CAPACITOR SURGE",
+    headline: "POSITRON OPTICS ARMED // 180 GW CAPACITOR SURGE",
     briefing: "All-Japan grid routed into Futago-yama optics. Optical reticle locked in SHOOT MODE.",
     tone: "accent",
     syncScenario: "drift",
@@ -191,8 +191,8 @@ const EPISODE_ACTS: EpisodeAct[] = [
     actCode: "ACT IV",
     label: "CODE 666",
     jpLabel: "肆・防壁六六六",
-    headline: "MAGI INTRUSION DETECTED — TYPE-666 FIREWALL ENGAGED",
-    briefing: "External MAGI nodes assaulting Tokyo-3. A.T. Field integrity collapsing; phase channels tangling.",
+    headline: "MAGI INTRUSION DETECTED // TYPE-666 FIREWALL ENGAGED",
+    briefing: "External MAGI nodes assaulting Tokyo-3. A.T. Field integrity collapsing. Phase channels tangling.",
     tone: "alert",
     syncScenario: "perturbation",
     hexMode: "breaching",
@@ -224,7 +224,7 @@ const EPISODE_ACTS: EpisodeAct[] = [
     actCode: "ACT V",
     label: "BERSERK 400%",
     jpLabel: "伍・暴走四百%",
-    headline: "UNIT-01 AWAKENED — ALL LIMITERS SEVERED (SYNC 400.0%)",
+    headline: "UNIT-01 AWAKENED // ALL LIMITERS SEVERED (SYNC 400.0%)",
     briefing: "Internal battery exhausted. Ego border dissolving past -168m as organic Berserk contamination spreads.",
     tone: "alert",
     syncScenario: "berserk",
@@ -355,7 +355,7 @@ export default function ControlRoomOverviewPage() {
                 CLOCK #{String(beatIndex).padStart(4, "0")}
               </Badge>
               <span className="site-page-kicker" style={{ margin: 0 }}>
-                EPISODE 19 // NERV-UI v2.0 · 80+ INSTRUMENTS · 5 WORLDS · ZERO TAILWIND
+                EPISODE 19 // CENTRAL DOGMA · 80+ INSTRUMENTS · 5 VISUAL WORLDS
               </span>
             </div>
             <h1 className="site-episode-headline">{act.headline}</h1>
@@ -802,7 +802,7 @@ export default function ControlRoomOverviewPage() {
             ]}
           />
           <CodeTabs
-            title="START IN 10 SECONDS — ZERO TAILWIND, ZERO FRAMER MOTION"
+            title="QUICK INSTALL // @MDRBX/NERV-UI"
             tabs={[
               { id: "npm", label: "npm", code: "npm install @mdrbx/nerv-ui" },
               { id: "shadcn", label: "shadcn CLI (88 items)", code: "npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-all.json" },
@@ -816,7 +816,7 @@ export default function ControlRoomOverviewPage() {
       <div className="site-grid-2">
         <Card
           title="GPU POST-PROCESSING // @mdrbx/nerv-ui/post"
-          subtitle="Zero-plugin WebGPU → WebGL2 → Canvas 2D selective bloom, grain, vignette & CRT"
+          subtitle="WebGPU → WebGL2 → Canvas 2D selective bloom, grain, vignette & CRT"
           headerAction={
             <div className="site-row">
               <Badge tone={fx === "gpu" ? "nominal" : "neutral"} variant={fx === "gpu" ? "solid" : "outline"}>

@@ -12,17 +12,17 @@ export default function DocsIntroPage() {
         <span className="site-page-kicker">DOCUMENTATION // @MDRBX/NERV-UI v2.0.0</span>
         <h1 className="site-page-title">INTRODUCTION</h1>
         <p className="site-page-desc">
-          NERV-UI v2.0 is a multi-theme, zero-Tailwind React FUI &amp; command-center design system.
-          Every primitive is backed by <code>@base-ui/react</code>, every stylesheet rule is strictly
-          scoped under <code>.nerv-shell</code>, and all 71+ components adapt instantaneously across
-          five complete visual worlds.
+          NERV-UI v2.0 is a multi-theme React FUI &amp; command-center design system.
+          Every interactive primitive is backed by <code>@base-ui/react</code>, every stylesheet rule
+          is scoped under <code>.nerv-shell</code>, and all 80+ components adapt across five visual
+          worlds.
         </p>
       </header>
 
       <div className="site-grid-3">
-        <Card title="ZERO RUNTIME BLOAT" tone="nominal">
-          Zero Tailwind CSS dependency, zero Framer Motion runtime, zero CSS-in-JS. One standalone
-          minified stylesheet (~88 KB) + tree-shakable ESM/CJS entry points.
+        <Card title="STANDALONE CSS & RUNTIME" tone="nominal">
+          No Tailwind CSS, Framer Motion, or CSS-in-JS required. One standalone minified stylesheet
+          (~17 KB gzip) plus tree-shakable ESM/CJS entry points.
         </Card>
         <Card title="FIVE VISUAL WORLDS" tone="accent">
           Original (1995 broadcast), Modern (tactical deep zinc), Mono (zero-chroma archival), Wille

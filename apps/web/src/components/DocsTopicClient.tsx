@@ -32,7 +32,7 @@ const V1_TO_V2_ROWS = [
   ["Card (eyebrow / hud / video)", "Card (variant: chassis|telemetry|monolith|vote|episode)", "Five structural variants plus `bracketed` corner rails across all 5 themes."],
   ["EmergencyBanner (severity / text)", "EmergencyBanner (tone / title / subtitle)", "Unified semantic tones (`alert|warning|info|nominal`) with animated hazard bands."],
   ["SyncProgressBar", "Progress / Meter", "Split into Base UI Progress (determinate/indeterminate) and semantic Meter."],
-  ["GradientStatusBar / PhaseStatusStack", "GradientStatusBar / PhaseStatusStack v2", "Zones use `{ id, weight, tone }`; Phase items use `{ id, label, value, status, readout }`."],
+  ["GradientStatusBar / PhaseStatusStack", "GradientStatusBar / PhaseStatusStack v2", "Zones use `{ id, label, weight, tone }`. Phase items use `{ id, label, value, status, readout }`."],
   ["DataGrid (data / int / float)", "DataGrid (rows / number / date)", "Upgraded with `searchable`, `selectable`, `virtualized`, `getRowStatus`, and `aria-sort`."],
   ["SegmentDisplay", "SevenSegment", "Pure beveled SVG 7-segment digits with ghost segments & halation."],
   ["CountdownTimer", "Countdown", "Shared-clock rAF 7-segment timer with INTERNAL/EXTERNAL power plates & tempo controls."],
@@ -69,7 +69,7 @@ const SWATCH_TOKENS = [
 export function DocsTopicClient({ slug }: { slug: string }) {
   const { theme, setTheme, sfxEnabled, setSfxEnabled, playSfx } = useNervShell();
   const { beatIndex, beatHigh } = useNervBeat(true);
-  const [lastCue, setLastCue] = useState("—");
+  const [lastCue, setLastCue] = useState("--");
 
   const fireCue = (cue: NervSfxCue) => {
     if (!sfxEnabled) setSfxEnabled(true);
@@ -84,8 +84,8 @@ export function DocsTopicClient({ slug }: { slug: string }) {
           <span className="site-page-kicker">DOCS 01 // SETUP &amp; INTEGRATIONS</span>
           <h1 className="site-page-title">INSTALLATION</h1>
           <p className="site-page-desc">
-            Zero Tailwind CSS configuration, zero Framer Motion, and zero custom shader plugins.
-            Install the npm package or pull source directly via the shadcn CLI.
+            No Tailwind CSS configuration, Framer Motion dependency, or custom shader loader
+            required. Install the npm package or pull source directly via the shadcn CLI.
           </p>
         </header>
 
@@ -341,7 +341,7 @@ play("confirm"); // click | select | confirm | cut | tick | alert | breach | loc
                       <td>{(p.grainIntensity * 1000).toFixed(0)}‰</td>
                       <td>{Math.round(p.vignetteIntensity * 100)}%</td>
                       <td>{Math.round(p.crtStrength * 100)}%</td>
-                      <td>{p.lightMode ? "DAYLIGHT PAPER" : "EMISSIVE"}</td>
+                      <td>{p.lightMode ? "LIGHT" : "DARK"}</td>
                     </tr>
                   );
                 })}

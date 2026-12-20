@@ -120,8 +120,8 @@ export const LimiterRelease = forwardRef<HTMLDivElement, LimiterReleaseProps>(
             <strong>
               {fullyInverted
                 ? protocol === "code-777"
-                  ? "▲ CODE 777 ENGAGED — ALL LIMITERS SEVERED"
-                  : "▲ BEAST FORM 2ND PHASE — LIMITERS EJECTED"
+                  ? "▲ CODE 777 ENGAGED // ALL LIMITERS SEVERED"
+                  : "▲ BEAST FORM 2ND PHASE // LIMITERS EJECTED"
                 : `${released} OF ${total} RESTRAINT RODS RELEASED`}
             </strong>
             <span>

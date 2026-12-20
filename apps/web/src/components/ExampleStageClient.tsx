@@ -542,8 +542,8 @@ function ExampleTemplateBody({ slug }: { slug: string }) {
                 items={[
                   {
                     value: "q1",
-                    title: "01 // HOW DOES ZERO-TAILWIND SCOPING WORK?",
-                    content: "Every selector in @mdrbx/nerv-ui/styles.css is prefixed with .nerv-shell and verified by automated Vitest scoping suites.",
+                    title: "01 // HOW DOES .NERV-SHELL SCOPING WORK?",
+                    content: "Every selector in @mdrbx/nerv-ui/styles.css is prefixed with .nerv-shell so host styles stay untouched.",
                   },
                   {
                     value: "q2",
@@ -585,18 +585,18 @@ function ExampleTemplateBody({ slug }: { slug: string }) {
               { role: "masthead", text: ["NERV-UI", "VERSION 2.0"] },
               { role: "hero", text: "FIVE WORLDS." },
               { role: "label", text: "EPISODE : 26" },
-              { role: "quote", text: "One zero-Tailwind command architecture." },
+              { role: "quote", text: "One command architecture. Five visual worlds." },
             ]}
           />
           <div className="site-grid-3">
-            <Card variant="monolith" title="01 // ZERO TAILWIND" subtitle="100% SCOPED CSS">
-              <p className="site-catalog-desc">Drop into any React 18/19, Vite, or Next.js app with zero CSS reset collisions.</p>
+            <Card variant="monolith" title="01 // FIVE WORLDS" subtitle="INSTANT RESKINNING">
+              <p className="site-catalog-desc">Switch live between Original, Modern, Mono, Wille, and Blueprint across DOM, Canvas, and 3D.</p>
             </Card>
             <Card variant="monolith" title="02 // 80+ INSTRUMENTS" subtitle="BASE UI + CANVAS + 3D">
               <p className="site-catalog-desc">From accessible forms to 60 fps oscilloscopes, Three.js terrain, and WebGPU bloom.</p>
             </Card>
-            <Card variant="monolith" title="03 // SHADCN + SKILL" subtitle="AI-NATIVE DISTRIBUTION">
-              <p className="site-catalog-desc">Install via npm, pull source via shadcn CLI (88 items), or pair with our Agent Skill.</p>
+            <Card variant="monolith" title="03 // SHADCN + SKILLS" subtitle="DUAL DISTRIBUTION">
+              <p className="site-catalog-desc">Install via npm, copy source via shadcn CLI (88 items), or pair with the Agent Skills.</p>
             </Card>
           </div>
           <LaunchSequence title="DEPLOYMENT ONBOARDING SEQUENCE" jpLabel="導入手順" routeCode="NPM → SHELL → LAUNCH" />

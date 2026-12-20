@@ -110,7 +110,7 @@ const TITLE_PRESETS: TitlePreset[] = [
       label: "DIRECTIVE : 02",
       lead: "",
       hero: "FIVE WORLDS,\nONE SYSTEM.",
-      quote: "Zero leakage. Pure signal.",
+      quote: "Central Dogma // Signal locked.",
       footer: "",
     },
   },
@@ -292,7 +292,7 @@ const techMono = Share_Tech_Mono({ variable: "--nerv-font-mono-src", subsets: ["
               Faithful ceremonial Evangelion Matisse-EB title cards adapted cleanly across{" "}
               <strong>4:3 TV</strong>, <strong>16:9 Rebuild Cinema</strong>,{" "}
               <strong>21:9 Scope</strong>, and <strong>1:1 Square</strong> without clipping or
-              collisions — paired with a live editorial document typesetter.
+              collisions, paired with a live editorial document typesetter.
             </p>
           </div>
 
@@ -421,7 +421,7 @@ const techMono = Share_Tech_Mono({ variable: "--nerv-font-mono-src", subsets: ["
           <div className="site-stack">
             <Card
               title={`CEREMONIAL STAGE // ${template.toUpperCase()} · ${aspect}`}
-              subtitle={`Matisse-EB mechanical squeeze ${compression}%X · Zero overlay clutter`}
+              subtitle={`Matisse-EB horizontal squeeze ${compression}%X · ${aspect} frame`}
               headerAction={
                 <div className="site-row">
                   <Badge tone="accent" variant="subtle" showGlyph={false}>

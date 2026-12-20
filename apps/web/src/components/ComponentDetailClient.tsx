@@ -131,7 +131,7 @@ export function ComponentDetailClient({ slug }: { slug: string }) {
                 <tr key={p.name}>
                   <td style={{ color: "var(--nerv-accent)", fontWeight: 700 }}>{p.name}</td>
                   <td>{p.type}</td>
-                  <td style={{ color: "var(--nerv-ink-muted)" }}>{p.defaultVal ?? "—"}</td>
+                  <td style={{ color: "var(--nerv-ink-muted)" }}>{p.defaultVal ?? "--"}</td>
                   <td>{p.description}</td>
                 </tr>
               ))}

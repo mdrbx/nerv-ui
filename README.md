@@ -2,14 +2,14 @@
   <ul align="center" style="list-style: none;">
     <summary>
       <h1>NERV-UI v2.0</h1><br>
-      <h2>One System. Five Worlds. 80+ Zero-Tailwind React FUI &amp; Command-Room Components, plus Portable Agent Skills.</h2>
-      <p>Build original, high-contrast operational consoles, real-time oscilloscopes, 3D topographic perimeters, AI agent monitors, and crisis dashboards in React without Tailwind CSS or Framer Motion.</p>
+      <h2>One System. Five Worlds. 80+ React FUI &amp; Command-Room Components, plus Portable Agent Skills.</h2>
+      <p>Build original, high-contrast operational consoles, real-time oscilloscopes, 3D topographic perimeters, AI agent monitors, and crisis dashboards in React.</p>
     </summary>
   </ul>
 </div>
 
 <p align="center">
-  <img src="banner.png" alt="NERV-UI v2.0 — Multi-Theme Neon Genesis Evangelion Inspired Design System" width="100%" />
+  <img src="banner.png" alt="NERV-UI v2.0: Multi-Theme Neon Genesis Evangelion Inspired Design System" width="100%" />
 </p>
 
 <p align="center">
@@ -21,8 +21,6 @@
   <img src="https://img.shields.io/badge/components-80%2B-42FFA8?style=flat-square&labelColor=060405" alt="80+ components" />
   <img src="https://img.shields.io/badge/themes-5_worlds-FF9100?style=flat-square&labelColor=060405" alt="5 themes" />
   <img src="https://img.shields.io/badge/examples-15_pages-00D4FF?style=flat-square&labelColor=060405" alt="15 example pages" />
-  <img src="https://img.shields.io/badge/tailwind-0_deps-00D4FF?style=flat-square&labelColor=060405" alt="Zero Tailwind" />
-  <img src="https://img.shields.io/badge/framer--motion-0_deps-FF3B1F?style=flat-square&labelColor=060405" alt="Zero Framer Motion" />
   <img src="https://img.shields.io/badge/border--radius-0px-FF3B1F?style=flat-square&labelColor=060405" alt="0px border radius" />
   <img src="https://img.shields.io/badge/license-MIT-FF9100?style=flat-square&labelColor=060405" alt="MIT license" />
 </p>
@@ -43,7 +41,7 @@
 
 ## `> START_IN_30_SECONDS`
 
-**NERV-UI v2.0 is a production React/TypeScript FUI design system: a zero-Tailwind npm package, an 88-item shadcn CLI registry, 80+ documented visual components, 7 copyable composite blocks, 15 full-page application examples, and two portable coding-agent skills (`nerv-ui` & `nerv-ui-migrate-v2`).**
+**NERV-UI v2.0 is a React/TypeScript FUI design system: a standalone npm package, an 88-item shadcn CLI registry, 80+ documented visual components, 7 copyable composite blocks, 15 full-page application examples, and two portable coding-agent skills (`nerv-ui` & `nerv-ui-migrate-v2`).**
 
 - **Want an AI coding agent to build with it?** Install [`nerv-ui`](#use_with_an_ai_coding_agent) in one command.
 - **Upgrading an existing v1.x app to v2.0?** Install [`nerv-ui-migrate-v2`](#migrating_from_v1_to_v2) or read the [Migration Guide](https://mdrbx.github.io/nerv-ui/docs/migration-v2/).
@@ -66,7 +64,7 @@ npx skills add https://github.com/mdrbx/nerv-ui --skill nerv-ui-migrate-v2
 
 You can also point any LLM directly at [`https://mdrbx.github.io/nerv-ui/llms.txt`](https://mdrbx.github.io/nerv-ui/llms.txt) and [`llms-full.txt`](https://mdrbx.github.io/nerv-ui/llms-full.txt).
 
-> **Try this prompt (new app):** “Install `@mdrbx/nerv-ui` and build a multi-theme operations command center with `NervShell`, `HexField`, `Waveform`, `SystemMap`, `Countdown`, and `DataGrid`; support both `original` and `blueprint` themes and respect reduced motion.”
+> **Try this prompt (new app):** “Install `@mdrbx/nerv-ui` and build a multi-theme operations command center with `NervShell`, `HexField`, `Waveform`, `SystemMap`, `Countdown`, and `DataGrid`. Support both `original` and `blueprint` themes and respect reduced motion.”
 
 > **Try this prompt (v1 → v2 upgrade):** “Use the `nerv-ui-migrate-v2` skill to migrate this repo from `@mdrbx/nerv-ui` v1 to v2.0.0, remove `framer-motion` and the Tailwind preset, and verify with `tsc --noEmit` and a production build.”
 
@@ -97,7 +95,7 @@ Inside this repository, compatible agents auto-discover both skills through [`.a
 
 ### `> INSTALL_IN_A_REACT_PROJECT`
 
-#### Option A — npm Package (Zero Tailwind, Zero Framer Motion)
+#### Option A: npm Package
 
 ```bash
 npm install @mdrbx/nerv-ui
@@ -145,7 +143,7 @@ export default function App() {
 ```
 
 <details>
-<summary>Next.js App Router — Zero-FOUC SSR Theme Hydration</summary>
+<summary>Next.js App Router: SSR Theme Hydration</summary>
 
 Import `getNervThemeInitScript` from the Server-Component-safe `@mdrbx/nerv-ui/server` subpath inside `app/layout.tsx`:
 
@@ -170,7 +168,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 </details>
 
-#### Option B — shadcn CLI Registry (88 Copy-Paste Items)
+#### Option B: shadcn CLI Registry (88 Copy-Paste Items)
 
 Pull individual components, composite blocks, or the entire suite straight into your codebase with full source ownership (all transitive `registryDependencies` resolve automatically via canonical URLs):
 
@@ -192,11 +190,11 @@ npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-all.json
 
 ## `> WHY_NERV_UI_V2`
 
-- **Strictly scoped CSS (`100% .nerv-shell`)**: One standalone minified stylesheet (`121.5 KB` raw / **`17.35 KB` gzip**), verified by automated scoping & token-definition tests. Drop it inside any existing app with zero global resets and zero host style collisions — even across `document.body` portals via `<NervPortalScope>`.
-- **Zero Tailwind & Zero Framer Motion**: No Tailwind preset, no PostCSS setup, no motion runtime bloat. Driven by pure CSS transitions and one shared 500 ms `requestAnimationFrame` clock (`NervClock`).
+- **Strictly scoped CSS (`100% .nerv-shell`)**: One standalone minified stylesheet (`121.5 KB` raw / **`17.35 KB` gzip**), verified by automated scoping & token-definition tests. Drop it inside any existing app with no global resets and no host style collisions, including across `document.body` portals via `<NervPortalScope>`.
+- **Standalone CSS & Motion**: No Tailwind preset, PostCSS setup, or external motion runtime required. Driven by CSS transitions and a single shared 500 ms `requestAnimationFrame` clock (`NervClock`).
 - **Accessible by construction**: All 32 interactive primitives are built on `@base-ui/react` with keyboard focus trapping, `useId` label wiring, `inert` redaction veils, `aria-sort` tables, non-color status glyphs (`● ▲ ■ ◆`), `prefers-reduced-motion` support, and a hard **WCAG 2.3.1 `<= 3 Hz`** strobe clamp. Zero `axe-core` violations.
 - **True cross-medium theming**: Switching themes re-skins React DOM, SVG charts, 60 fps Canvas oscilloscopes, Three.js 3D terrain meshes, React Flow diagrams, and WebGPU/WebGL2 bloom shaders simultaneously.
-- **Zero-plugin GPU Post-Processing**: `@mdrbx/nerv-ui/post` cascades automatically through **WebGPU (WGSL) → WebGL2 (GLSL ES 3.00) → Canvas 2D** with zero dependencies and zero Turbopack/Webpack shader loader configuration.
+- **Built-in GPU Post-Processing**: `@mdrbx/nerv-ui/post` cascades automatically through **WebGPU (WGSL) → WebGL2 (GLSL ES 3.00) → Canvas 2D** with embedded shaders and no bundler plugin setup.
 
 ---
 
@@ -208,11 +206,11 @@ Pass `theme` or `defaultTheme` to `<NervShell>` (or override individual tokens i
 | --- | --- | --- | --- | --- |
 | **`original`** | 壱九九五 | 1995 broadcast obsidian, phosphor amber `#f08724`, broadcast vermilion `#f03824`, cel-mint energy plates `#5ee39b` | Dark | `css` |
 | **`modern`** | 現代戦術 | Deep zinc FUI `#09090b`, Geist Sans/Mono, crisp architectural gold `#d5b465`, photographic GPU bloom | Dark | `css` |
-| **`mono`** | 単色記録 | Zero-chroma archival monochrome `#060606` / `#f4f4f6`; deterministic shapes & text carry 100% of state | Dark | `off` |
+| **`mono`** | 単色記録 | Zero-chroma archival monochrome `#060606` / `#f4f4f6`, where deterministic shapes & text carry all state | Dark | `off` |
 | **`wille`** | 戦艦仕様 | Rebuild tactical navy `#040a14`, optical cyan `#22d3ee`, sync-magenta `#f43f8e`, signal emerald `#34d399` | Dark | `css` |
 | **`blueprint`** | 設計図面 | Daylight archival drafting paper `#f5f1e6`, Prussian navy carbon ink `#0e2240`, ochre & vermilion ink | Light | `off` |
 
-> Need a 6th world? Author `.nerv-shell[data-theme="arctic"] { ... }` in 15 lines of CSS — see [`docs/DESIGN_TOKENS.md`](docs/DESIGN_TOKENS.md).
+> Need a 6th world? Author `.nerv-shell[data-theme="arctic"] { ... }` in 15 lines of CSS. See [`docs/DESIGN_TOKENS.md`](docs/DESIGN_TOKENS.md).
 
 ---
 
@@ -224,7 +222,7 @@ Pass `theme` or `defaultTheme` to `<NervShell>` (or override individual tokens i
 | --- | :---: | --- |
 | **Canon TV 1995, EoE & Rebuild** | 9 | `PatternSpectrum` (*Blood Type: Blue*), `PlugDepthGauge` (+ *Ego Border* & vertical ECG), `DummyOverride` (*Dummy System* & *Code 666*), `HelixMonitor` (3D A10 DNA), `LaunchSequence` (catapult rail), `SealingGlyphs` (*Hex Pillars* & *DSS Choker*), `AntiLBarrier` (Paris 720s radar), `LimiterRelease` (*The Beast / Code 777*), `WunderHud` (*AAA Wunder* AR bridge) |
 | **Real-Time Sync & Crisis** | 11 | `SyncBlock`, `SyncProvider`, `PhasePlot`, `Scope` (tangled phase loss), `OffsetStrips` (limit-split ink + state tags), `Waveform` (multi-strand 3D ribbon + ellipses), `HexField` (hover trails + Berserk spread), `Connectors` (multi-row scrolling bus), `EmergencyHex`, `EmergencyTakeover`, `AlertFlash` (`<= 3 Hz`) |
-| **3D, Flow & Signature Exclusives** | 12 | `TopoMap` (`@mdrbx/nerv-ui/3d` — matrices, spikes, zones, strata), `LogicFlow` (`@mdrbx/nerv-ui/flow`), `SystemMap` (MAGI Triad + Fleet SVG buses), `SurveillanceWall` (4 sensor modes), `MonitorOverlay`, `TargetingReticle` (`SHOOT MODE` Yashima), `TerminalConsole` (REPL + typewriter), `TitleScreen` (Matisse-EB 4-aspect stage), `SeeleMonolith` (60 fps Canvas EQ), `StatusStamp` (single + `REFUSED` wall), `UnitDossier`, `WireframeLoader` |
+| **3D, Flow & Signature Exclusives** | 12 | `TopoMap` (`@mdrbx/nerv-ui/3d`: matrices, spikes, zones, strata), `LogicFlow` (`@mdrbx/nerv-ui/flow`), `SystemMap` (MAGI Triad + Fleet SVG buses), `SurveillanceWall` (4 sensor modes), `MonitorOverlay`, `TargetingReticle` (`SHOOT MODE` Yashima), `TerminalConsole` (REPL + typewriter), `TitleScreen` (Matisse-EB 4-aspect stage), `SeeleMonolith` (60 fps Canvas EQ), `StatusStamp` (single + `REFUSED` wall), `UnitDossier`, `WireframeLoader` |
 | **Telemetry & Morphing Charts** | 15 | `StatTile`, `StatusPlate`, `Progress`, `Meter`, `LevelBars`, `PhaseStatusStack`, `GradientStatusBar`, `BarChart` (morphs cel-mint ↔ FUI), `LineChart`, `AreaChart`, `Gauge` (`above`/`below` alerts), `PieChart` (azimuth bezel), `SevenSegment`, `Countdown` (dual-scale `MM:SS:CS` + power plates), `DataGrid` v2 (`aria-sort`, virtualized) |
 | **Overlays & Portals** | 9 | `Dialog`, `AlertDialog`, `Drawer`, `Popover`, `Tooltip` (`NervTooltipProvider`), `DropdownMenu`, `NervToastProvider` / `useNervToast`, `CommandPalette` (`⌘K`), `ClassifiedOverlay` (native `inert`) |
 | **Display & Navigation** | 11 | `Card` (5 variants + `bracketed`), `Badge` (non-color glyphs), `Accordion`, `Collapsible`, `Tabs`, `Breadcrumb`, `Pagination`, `Stepper`, `Divider`, `Skeleton`, `EmergencyBanner` |
@@ -235,7 +233,7 @@ Pass `theme` or `defaultTheme` to `<NervShell>` (or override individual tokens i
 
 ## `> EXAMPLE_PAGES`
 
-**15 full-page responsive application templates** across NERV/WILLE operations and real-world software interfaces — all live-switchable across all 5 themes.
+**15 full-page responsive application templates** across NERV/WILLE operations and real-world software interfaces, all live-switchable across all 5 themes.
 
 | Code | Page | Recommended Theme | Description |
 | --- | --- | --- | --- |
@@ -329,7 +327,7 @@ Upgrading from `@mdrbx/nerv-ui@1.0.x`? Choose either path:
 | TypeScript | 5.9 | Strict typing (`noUncheckedIndexedAccess`), full `.d.ts` / `.d.cts` bundles |
 | `@base-ui/react` | 1.9 | Headless WAI-ARIA interactive primitives & scoped portals |
 | LightningCSS | 1.33 | Standalone `.nerv-shell`-scoped CSS compilation & minification (`17.35 KB` gzip) |
-| WebGPU / WebGL2 | Native | Zero-dependency WGSL + GLSL ES 3.00 selective bloom, grain, vignette & CRT |
+| WebGPU / WebGL2 | Native | Embedded WGSL + GLSL ES 3.00 selective bloom, grain, vignette & CRT |
 | Three.js *(optional)* | 0.175+ | 3D topographic terrain mesh & marching-squares isolines (`/3d`) |
 | `@xyflow/react` *(optional)* | 12 | Interactive register-stack intrusion graphs (`/flow`) |
 | Vitest + `axe-core` | 5.1 | Unit, CSS scoping, token integrity, and accessibility verification |
