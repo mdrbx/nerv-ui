@@ -962,12 +962,17 @@ toast.add({ title: "SYNC LOCKED", description: "Phase error < 2.0°", tone: "nom
     registryName: "nerv-connectors",
     category: "realtime",
     importPath: "@mdrbx/nerv-ui",
-    badges: ["Beat-Synced", "Bus Wall"],
-    description: "Scrollable horizontal chevron connector wall seating and severing in step with the 500 ms NERV clock.",
-    usage: `<Connectors count={16} sequence="seating" />`,
+    badges: ["95 Plates", "BORDER-LINE", "Beat-Synced"],
+    description:
+      "Full Evangelion A10 neural synapse schematic (95 interactive slanted plates across E, F, K, KS, G/H banks, double herringbone spine, 2x2 relay blocks, binary bus addresses, and ABSOLUTE-LINE / BORDER-LINE barrier) with optional compact strip layout.",
+    usage: `<Connectors sequence="seating" />`,
     props: [
-      { name: "count", type: "number", defaultVal: "12", description: "Number of connector pins." },
-      { name: "sequence", type: '"seating" | "locked" | "severing" | "idle"', defaultVal: '"seating"', description: "Animation sequence." },
+      { name: "layout", type: '"schematic" | "strip"', defaultVal: '"schematic"', description: "Full 95-plate A10 neural schematic or compact horizontal chevron strip." },
+      { name: "sequence", type: '"seating" | "locked" | "severing" | "idle"', defaultVal: '"seating"', description: "Beat-synchronized seating or severing sequence." },
+      { name: "seatedCount", type: "number", description: "Controlled number of seated connectors (0..95 in schematic mode)." },
+      { name: "scrolling", type: "boolean", defaultVal: "true", description: "Animate frontier cascade and bus signal pulses." },
+      { name: "height", type: "number | string", description: "Optional explicit viewport height (defaults to responsive 2:1 aspect)." },
+      { name: "onColumnToggle", type: "(index: number, nextState: ConnectorCellState) => void", description: "Callback fired when any connector plate is clicked or toggled via keyboard." },
     ],
   },
   {

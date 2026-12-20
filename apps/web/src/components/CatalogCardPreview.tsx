@@ -134,7 +134,7 @@ function renderMiniature(slug: string) {
         </SyncProvider>
       );
     case "connectors":
-      return <Connectors count={8} rows={1} sequence="seating" scrolling={false} />;
+      return <Connectors sequence="seating" scrolling={false} height={156} />;
     case "emergency-hex":
       return (
         <div style={{ display: "flex", justifyContent: "center", gap: 10, padding: "0.75rem" }}>

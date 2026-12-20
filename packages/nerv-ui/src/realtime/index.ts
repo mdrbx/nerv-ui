@@ -8,6 +8,7 @@ export type {
   ConnectorsProps,
   ConnectorSequence,
   ConnectorCellState,
+  ConnectorLayout,
 } from "./Connectors";
 
 export { EmergencyHex } from "./EmergencyHex";

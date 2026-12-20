@@ -76,8 +76,8 @@ export function IncidentWarRoomBlock() {
         </div>
       </div>
 
-      <Card title="UMBILICAL BUS SEVERANCE RAIL">
-        <Connectors count={16} sequence={seq} />
+      <Card title="SYNAPSE CONNECTORS // A10 BUS">
+        <Connectors sequence={seq} />
       </Card>
     </div>
   );

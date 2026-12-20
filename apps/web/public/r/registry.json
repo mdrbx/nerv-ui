@@ -574,7 +574,7 @@
       "name": "nerv-connectors",
       "type": "registry:component",
       "title": "Synapse Connectors",
-      "description": "Horizontally scrollable chevron connector bus wall that seats and severs in step with the NERV clock.",
+      "description": "Full 95-plate Evangelion A10 neural synapse schematic with slanted herringbone banks, binary K-bus addresses, ABSOLUTE-LINE / BORDER-LINE barrier, and optional strip layout.",
       "dependencies": [],
       "registryDependencies": [
         "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"

@@ -721,18 +721,16 @@ export default function ControlRoomOverviewPage() {
                 height={250}
               />
             </div>
+            <Connectors sequence={act.connectorSeq} />
             <div className="site-grid-2">
               <LaunchSequence />
-              <div className="site-stack">
-                <Connectors count={14} rows={2} sequence={act.connectorSeq} />
-                <Card title="SEELE AUDIO COUNCIL // SOUND ONLY">
-                  <div className="nerv-monolith-row">
-                    <SeeleMonolith number={1} speaking />
-                    <SeeleMonolith number={2} />
-                    <SeeleMonolith number={3} speaking={act.tone === "alert"} />
-                  </div>
-                </Card>
-              </div>
+              <Card title="SEELE AUDIO COUNCIL // SOUND ONLY">
+                <div className="nerv-monolith-row">
+                  <SeeleMonolith number={1} speaking />
+                  <SeeleMonolith number={2} />
+                  <SeeleMonolith number={3} speaking={act.tone === "alert"} />
+                </div>
+              </Card>
             </div>
           </div>
         ) : (

@@ -416,12 +416,285 @@
   opacity: 0.8;
 }
 
-/* ── Connectors (Synapse Chevron Bus Wall) ── */
+/* ── Connectors (Evangelion A10 Synapse Schematic & Strip) ── */
 .nerv-shell .nerv-connectors {
   display: flex;
   flex-direction: column;
   border: 1px solid var(--nerv-border);
   background: var(--nerv-bg);
+}
+
+.nerv-shell .nerv-connectors-head {
+  background: var(--nerv-surface);
+}
+
+.nerv-shell .nerv-connectors-title-row {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.nerv-shell .nerv-connectors-sep {
+  font-family: var(--nerv-font-mono);
+  font-size: var(--nerv-text-2xs);
+  color: var(--nerv-accent);
+  opacity: 0.7;
+}
+
+.nerv-shell .nerv-connectors-jp {
+  font-size: var(--nerv-text-2xs);
+  color: var(--nerv-accent);
+  opacity: 0.92;
+}
+
+.nerv-shell .nerv-connectors-ratio {
+  font-family: var(--nerv-font-mono);
+  font-size: var(--nerv-text-xs);
+  font-weight: 700;
+  color: var(--nerv-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.nerv-shell .nerv-connectors-head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Full-bleed A10 Neural Schematic Stage */
+.nerv-shell .nerv-connectors-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1120 / 540;
+  min-height: 220px;
+  background: var(--nerv-bg);
+  overflow: hidden;
+}
+
+.nerv-shell .nerv-connectors-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+
+/* Typography inside the schematic SVG */
+.nerv-shell .nerv-conn-code,
+.nerv-shell .nerv-conn-code-sm,
+.nerv-shell .nerv-conn-num-lg,
+.nerv-shell .nerv-conn-bin,
+.nerv-shell .nerv-conn-micro,
+.nerv-shell .nerv-conn-micro-vert,
+.nerv-shell .nerv-conn-subhead {
+  fill: var(--nerv-accent);
+  paint-order: stroke;
+  stroke: var(--nerv-bg);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.nerv-shell .nerv-conn-code {
+  font-family: var(--nerv-font-label);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.nerv-shell .nerv-conn-code-sm {
+  font-family: var(--nerv-font-label);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.nerv-shell .nerv-conn-num-lg {
+  font-family: var(--nerv-font-display);
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.nerv-shell .nerv-conn-bin {
+  font-family: var(--nerv-font-mono);
+  font-size: 9px;
+  letter-spacing: 0.05em;
+  opacity: 0.9;
+}
+
+.nerv-shell .nerv-conn-micro {
+  font-family: var(--nerv-font-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.nerv-shell .nerv-conn-micro-vert {
+  font-family: var(--nerv-font-label);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  fill: var(--nerv-accent);
+  stroke-width: 2.5px;
+}
+
+.nerv-shell .nerv-conn-subhead {
+  font-family: var(--nerv-font-display);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.nerv-shell .nerv-conn-border-text {
+  font-family: var(--nerv-font-display);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  fill: var(--nerv-accent);
+  pointer-events: none;
+}
+
+.nerv-shell[data-theme="blueprint"] .nerv-conn-border-text {
+  fill: var(--nerv-alert-ink);
+}
+
+.nerv-shell .nerv-conn-absolute[data-alert="true"] .nerv-conn-border-slab {
+  animation: nerv-alert-strobe calc(var(--nerv-beat) * 2) steps(1, end) infinite;
+}
+
+/* Interactive Synapse Plate Nodes */
+.nerv-shell .nerv-conn-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.nerv-shell .nerv-conn-bar {
+  transition:
+    fill var(--nerv-dur-med) var(--nerv-ease-out),
+    fill-opacity var(--nerv-dur-med) var(--nerv-ease-out),
+    stroke var(--nerv-dur-fast) var(--nerv-ease-out),
+    transform var(--nerv-dur-fast) var(--nerv-ease-out);
+}
+
+.nerv-shell .nerv-conn-bar-hatch {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.nerv-shell[data-theme="mono"] .nerv-conn-bar-hatch {
+  opacity: 0.55;
+}
+
+.nerv-shell .nerv-conn-lug {
+  fill: var(--nerv-accent);
+  stroke: var(--nerv-bg);
+  stroke-width: 1px;
+  transition:
+    transform var(--nerv-dur-fast) var(--nerv-ease-out),
+    opacity var(--nerv-dur-fast) var(--nerv-ease-out);
+}
+
+.nerv-shell .nerv-conn-node[data-state="locked"] .nerv-conn-bar {
+  fill: var(--nerv-nominal);
+  fill-opacity: 0.96;
+  stroke: var(--nerv-nominal);
+  stroke-width: 0.8px;
+}
+
+.nerv-shell .nerv-conn-node[data-state="seated"] .nerv-conn-bar {
+  fill: var(--nerv-warning);
+  fill-opacity: 0.96;
+  stroke: var(--nerv-accent);
+  stroke-width: 1.2px;
+}
+
+.nerv-shell .nerv-conn-node[data-state="severed"] .nerv-conn-bar {
+  fill: var(--nerv-alert);
+  fill-opacity: 0.86;
+  stroke: var(--nerv-alert);
+  stroke-width: 0.8px;
+}
+
+.nerv-shell .nerv-conn-node[data-state="open"] .nerv-conn-bar {
+  fill: var(--nerv-surface);
+  fill-opacity: 0.65;
+  stroke: var(--nerv-border);
+  stroke-width: 1.1px;
+}
+
+.nerv-shell .nerv-conn-node[data-state="open"] .nerv-conn-lug {
+  opacity: 0.5;
+}
+
+/* Phosphor outer bloom strictly on emissive dark worlds (zero glow on Blueprint & Mono) */
+.nerv-shell:not([data-theme="blueprint"]):not([data-theme="mono"]) .nerv-conn-node[data-state="locked"] .nerv-conn-bar {
+  filter: drop-shadow(0 0 5px var(--nerv-nominal-soft));
+}
+
+.nerv-shell:not([data-theme="blueprint"]):not([data-theme="mono"]) .nerv-conn-node[data-state="severed"] .nerv-conn-bar {
+  filter: drop-shadow(0 0 4px var(--nerv-alert-soft));
+}
+
+.nerv-shell:not([data-theme="blueprint"]):not([data-theme="mono"]) .nerv-conn-node[data-state="seated"] .nerv-conn-bar {
+  filter: drop-shadow(0 0 6px var(--nerv-accent-soft));
+}
+
+.nerv-shell .nerv-conn-node:hover .nerv-conn-bar,
+.nerv-shell .nerv-conn-node:focus-visible .nerv-conn-bar {
+  stroke: var(--nerv-ink);
+  stroke-width: 2px;
+}
+
+.nerv-shell .nerv-conn-node:hover .nerv-conn-lug,
+.nerv-shell .nerv-conn-node:focus-visible .nerv-conn-lug {
+  transform: translateY(-2.5px);
+}
+
+/* Signal packets traveling vertically along bus rails */
+@keyframes nerv-conn-signal-travel {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.95;
+  }
+  90% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(480px);
+    opacity: 0;
+  }
+}
+
+.nerv-shell .nerv-conn-pulse {
+  fill: var(--nerv-nominal);
+  animation: nerv-conn-signal-travel 3.4s linear infinite;
+}
+
+.nerv-shell .nerv-conn-pulse-b {
+  fill: var(--nerv-accent);
+  animation-duration: 4.1s;
+  animation-delay: -1.4s;
+}
+
+.nerv-shell .nerv-conn-pulse-c {
+  fill: var(--nerv-nominal);
+  animation-duration: 3.8s;
+  animation-delay: -2.2s;
+}
+
+.nerv-shell .nerv-connectors-schematic[data-sequence="severing"] .nerv-conn-pulse {
+  fill: var(--nerv-alert);
+  animation-duration: 2.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nerv-shell .nerv-conn-pulse,
+  .nerv-shell .nerv-conn-absolute[data-alert="true"] .nerv-conn-border-slab {
+    animation: none;
+  }
 }
 
 @keyframes nerv-connector-drift {
@@ -538,6 +811,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: var(--nerv-space-2);
   padding: 0.25rem var(--nerv-space-3);
   border-top: 1px solid var(--nerv-border-soft);
   background: var(--nerv-surface-2);

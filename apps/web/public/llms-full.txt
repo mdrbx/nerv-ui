@@ -184,7 +184,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-sync-block.json`
 - **nerv-hex-field** (registry:component): Interactive high-DPI Canvas A.T. Field monitor supporting holding, neutralizing, breaching, spreading, and background modes.
   Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-hex-field.json`
-- **nerv-connectors** (registry:component): Horizontally scrollable chevron connector bus wall that seats and severs in step with the NERV clock.
+- **nerv-connectors** (registry:component): Full 95-plate Evangelion A10 neural synapse schematic with slanted herringbone banks, binary K-bus addresses, ABSOLUTE-LINE / BORDER-LINE barrier, and optional strip layout.
   Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-connectors.json`
 - **nerv-emergency-hex** (registry:component): Flat-top hexagonal emergency tile with ▲, bold label, Japanese subtitle, and ▼.
   Install: `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-emergency-hex.json`

@@ -286,7 +286,7 @@ function ExampleTemplateBody({ slug }: { slug: string }) {
             <Waveform phaseOffsetDeg={28} height={280} />
             <PatternSpectrum pattern={bloodPattern} onPatternChange={setBloodPattern} height={280} />
           </div>
-          <Connectors count={16} rows={2} sequence="seating" />
+          <Connectors sequence="seating" />
         </div>
       );
 

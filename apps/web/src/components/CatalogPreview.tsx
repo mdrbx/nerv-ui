@@ -81,6 +81,7 @@ import {
   useNervShell,
   useNervToast,
   type BloodTypePattern,
+  type ConnectorLayout,
   type ConnectorSequence,
   type DummyOverrideMode,
   type HexFieldMode,
@@ -102,6 +103,7 @@ export function CatalogPreview({ slug }: { slug: string }) {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [hexMode, setHexMode] = useState<HexFieldMode>("holding");
   const [connSeq, setConnSeq] = useState<ConnectorSequence>("seating");
+  const [connLayout, setConnLayout] = useState<ConnectorLayout>("schematic");
   const [topoPreset, setTopoPreset] = useState<TopoTerrainPreset>("geofront");
   const [sysMode, setSysMode] = useState<"triad" | "fleet">("triad");
   const [wavePhase, setWavePhase] = useState(18);
@@ -760,18 +762,29 @@ export function CatalogPreview({ slug }: { slug: string }) {
     case "connectors":
       return (
         <div className="site-stack-sm">
-          <SegmentedControl
-            ariaLabel="Connector sequence"
-            value={connSeq}
-            onValueChange={(v) => setConnSeq(v as ConnectorSequence)}
-            options={[
-              { value: "seating", label: "SEATING" },
-              { value: "locked", label: "LOCKED" },
-              { value: "severing", label: "SEVERING" },
-              { value: "idle", label: "IDLE" },
-            ]}
-          />
-          <Connectors count={14} sequence={connSeq} />
+          <div className="site-row-between">
+            <SegmentedControl
+              ariaLabel="Connector sequence"
+              value={connSeq}
+              onValueChange={(v) => setConnSeq(v as ConnectorSequence)}
+              options={[
+                { value: "seating", label: "SEATING" },
+                { value: "locked", label: "LOCKED" },
+                { value: "severing", label: "SEVERING" },
+                { value: "idle", label: "IDLE" },
+              ]}
+            />
+            <SegmentedControl
+              ariaLabel="Connector layout"
+              value={connLayout}
+              onValueChange={(v) => setConnLayout(v as ConnectorLayout)}
+              options={[
+                { value: "schematic", label: "A10 SCHEMATIC (95)" },
+                { value: "strip", label: "COMPACT STRIP" },
+              ]}
+            />
+          </div>
+          <Connectors layout={connLayout} count={14} sequence={connSeq} />
         </div>
       );
 
