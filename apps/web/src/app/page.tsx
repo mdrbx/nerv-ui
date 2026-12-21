@@ -578,7 +578,7 @@ export default function ControlRoomOverviewPage() {
             />
           </Card>
 
-          <PlugDepthGauge depth={act.plugDepth} bpm={act.bpm} height={250} />
+          <PlugDepthGauge depth={act.plugDepth} bpm={act.bpm} height={285} />
 
           <div className="site-grid-2">
             <BarChart
@@ -626,7 +626,7 @@ export default function ControlRoomOverviewPage() {
           </div>
         </div>
 
-        {/* RIGHT COLUMN: Countdown, MAGI Triad, Shoot Mode Reticle, Surveillance, StatusStamp / Gauges */}
+        {/* RIGHT COLUMN: Countdown, MAGI Triad, Shoot Mode Reticle, Surveillance */}
         <div className="site-stack">
           <Countdown
             key={act.id}
@@ -653,7 +653,7 @@ export default function ControlRoomOverviewPage() {
 
           <TargetingReticle
             mode={act.reticleMode}
-            height={235}
+            height={250}
             targetLabel={act.reticleMode === "shoot" ? "POSITRON CORE LOCK" : "SECTOR 07 SCAN"}
             readouts={[
               { label: "OUTPUT", value: `${act.coreOutput} GW` },
@@ -670,28 +670,31 @@ export default function ControlRoomOverviewPage() {
               { id: "CAM-04", label: "TERMINAL SHAFT", status: "active", visualMode: "lidar" },
             ]}
           />
-
-          {act.id === "code-666" || act.id === "berserk" ? (
-            <StatusStamp
-              text="REFUSED"
-              subtitle={act.id === "berserk" ? "PILOT CONTROL LOST // 400%" : "MAGI OVERRIDE DENIED"}
-              tone="alert"
-              repeat
-              repeatRows={2}
-              repeatCols={3}
-              blink
-            />
-          ) : (
-            <Card title="FIELD & REACTOR GAUGES">
-              <div className="site-row" style={{ justifyContent: "space-around" }}>
-                <Gauge value={Number(act.coreOutput)} label="CORE DRAW" unit="%" threshold={85} size={156} />
-                <Gauge value={act.hexStrength} label="FIELD CHARGE" unit="%" threshold={35} alertWhen="below" variant="arc" tone="nominal" size={156} />
-              </div>
-            </Card>
-          )}
-
-          <TerminalConsole maxHeight={175} showLineNumbers />
         </div>
+      </section>
+
+      {/* BALANCED LOWER COMMAND DECK: Reactor Gauges / Lockout Stamp + Live MAGI Terminal */}
+      <section className="site-grid-2">
+        {act.id === "code-666" || act.id === "berserk" ? (
+          <StatusStamp
+            text="REFUSED"
+            subtitle={act.id === "berserk" ? "PILOT CONTROL LOST // 400%" : "MAGI OVERRIDE DENIED"}
+            tone="alert"
+            repeat
+            repeatRows={2}
+            repeatCols={3}
+            blink
+          />
+        ) : (
+          <Card title="FIELD & REACTOR GAUGES">
+            <div className="site-row" style={{ justifyContent: "space-around", height: "100%", alignItems: "center" }}>
+              <Gauge value={Number(act.coreOutput)} label="CORE DRAW" unit="%" threshold={85} size={168} />
+              <Gauge value={act.hexStrength} label="FIELD CHARGE" unit="%" threshold={35} alertWhen="below" variant="arc" tone="nominal" size={168} />
+            </div>
+          </Card>
+        )}
+
+        <TerminalConsole maxHeight={210} showLineNumbers style={{ height: "100%" }} />
       </section>
 
       {/* CANON COUNTERMEASURES & REBUILD ARSENAL THEATER */}

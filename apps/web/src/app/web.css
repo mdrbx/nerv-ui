@@ -15,6 +15,8 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 /* Sticky Top Navigation Chrome (occluded from GPU bloom) */
@@ -26,8 +28,11 @@ body {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--nerv-space-2) var(--nerv-space-4);
-  padding: var(--nerv-space-2) var(--nerv-space-4);
+  gap: var(--nerv-space-2) var(--nerv-space-3);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: var(--nerv-space-2) var(--nerv-space-3);
   border-bottom: var(--nerv-border-width) solid var(--nerv-border);
   background: var(--nerv-bg-elevated);
 }
@@ -105,7 +110,9 @@ body {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--nerv-space-2);
+  gap: 0.4rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .site-seg-btn {
