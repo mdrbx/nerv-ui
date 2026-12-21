@@ -1,4 +1,4 @@
-# NERV-UI v2.0.0
+# NERV-UI v2.0.1
 
 > Multi-theme, zero-Tailwind React FUI & command-room design system in 5 visual worlds (Original, Modern, Mono, Wille, Blueprint), built on @base-ui/react with 100% .nerv-shell CSS scoping, a unified 500 ms clock, procedural Web Audio SFX, Three.js 3D terrain, React Flow topology, and zero-plugin WebGPU/WebGL2 post-processing.
 

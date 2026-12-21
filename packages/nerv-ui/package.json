@@ -1,6 +1,6 @@
 {
   "name": "@mdrbx/nerv-ui",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Multi-theme, zero-Tailwind React FUI & command-center design system with accessible Base UI primitives, real-time telemetry instruments, unified clock, Web Audio SFX, and GPU post-processing.",
   "license": "MIT",
   "author": "mdrbx",
@@ -88,7 +88,9 @@
     "./themes/blueprint.css": "./dist/themes/blueprint.css"
   },
   "files": [
-    "dist/"
+    "dist/",
+    "README.md",
+    "LICENSE"
   ],
   "sideEffects": [
     "**/*.css"
@@ -99,7 +101,7 @@
   },
   "scripts": {
     "dev": "tsup --watch",
-    "build": "tsup && node scripts/build-css.mjs",
+    "build": "tsup && node scripts/build-css.mjs && node scripts/sync-pkg-docs.mjs",
     "build:css": "node scripts/build-css.mjs",
     "type-check": "tsc --noEmit",
     "test": "vitest run",
