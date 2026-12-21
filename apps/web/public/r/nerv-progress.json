@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nerv-progress",
+  "type": "registry:component",
+  "title": "Progress",
+  "description": "Determinate or indeterminate segmented progress bar built on Base UI Progress.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+  ],
+  "files": [
+    {
+      "path": "components/nerv/telemetry/Progress.tsx",
+      "type": "registry:component",
+      "target": "components/nerv/telemetry/Progress.tsx",
+      "content": "import { forwardRef } from \"react\";\nimport { Progress as BaseProgress } from \"@base-ui/react/progress\";\nimport type { NervTone } from \"../theme\";\nimport { cx } from \"../utils/cx\";\n\nexport interface ProgressProps {\n  label?: string;\n  /** Value between min and max; pass null for indeterminate mode. */\n  value: number | null;\n  min?: number;\n  max?: number;\n  tone?: Extract<NervTone, \"accent\" | \"nominal\" | \"warning\" | \"alert\" | \"info\">;\n  showValue?: boolean;\n  unit?: string;\n  segmented?: boolean;\n  box?: boolean;\n  className?: string;\n}\n\nexport const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(\n  {\n    label,\n    value,\n    min = 0,\n    max = 100,\n    tone = \"accent\",\n    showValue = true,\n    unit = \"%\",\n    segmented = true,\n    box = false,\n    className,\n  },\n  ref\n) {\n  const isIndeterminate = value === null;\n  const clamped =\n    value === null ? null : Math.max(min, Math.min(max, value));\n  const pct =\n    clamped === null\n      ? 0\n      : Math.round(((clamped - min) / Math.max(1, max - min)) * 100);\n\n  return (\n    <BaseProgress.Root\n      ref={ref}\n      value={clamped}\n      min={min}\n      max={max}\n      data-tone={tone}\n      data-segmented={segmented ? \"true\" : \"false\"}\n      data-boxed={box ? \"true\" : \"false\"}\n      className={cx(\"nerv-progress\", className)}\n    >\n      {(label || showValue) && (\n        <div className=\"nerv-progress-head\">\n          {label ? (\n            <BaseProgress.Label className=\"nerv-progress-label\">\n              {label}\n            </BaseProgress.Label>\n          ) : (\n            <span />\n          )}\n          {showValue && (\n            <BaseProgress.Value className=\"nerv-progress-val\">\n              {() => (isIndeterminate ? \"SYNCING...\" : `${pct}${unit}`)}\n            </BaseProgress.Value>\n          )}\n        </div>\n      )}\n      <BaseProgress.Track className=\"nerv-progress-track\">\n        <BaseProgress.Indicator className=\"nerv-progress-indicator\" />\n      </BaseProgress.Track>\n    </BaseProgress.Root>\n  );\n});\n"
+    }
+  ]
+}

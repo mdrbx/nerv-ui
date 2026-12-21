@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nerv-slider",
+  "type": "registry:component",
+  "title": "Slider",
+  "description": "Precision Base UI range slider with live tabular value readout and optional threshold rail.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+  ],
+  "files": [
+    {
+      "path": "components/nerv/components/Slider.tsx",
+      "type": "registry:component",
+      "target": "components/nerv/components/Slider.tsx",
+      "content": "import { forwardRef, useId, useState } from \"react\";\nimport { Slider as BaseSlider } from \"@base-ui/react/slider\";\nimport { cx } from \"../utils/cx\";\n\nexport interface SliderProps {\n  label?: string;\n  min?: number;\n  max?: number;\n  step?: number;\n  value?: number;\n  defaultValue?: number;\n  unit?: string;\n  /** Optional threshold marker drawn across the track */\n  threshold?: number;\n  showValue?: boolean;\n  disabled?: boolean;\n  name?: string;\n  onValueChange?: (value: number) => void;\n  className?: string;\n}\n\nexport const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(\n  {\n    label,\n    min = 0,\n    max = 100,\n    step = 1,\n    value,\n    defaultValue = 50,\n    unit = \"\",\n    threshold,\n    showValue = true,\n    disabled,\n    name,\n    onValueChange,\n    className,\n  },\n  ref\n) {\n  const labelId = useId();\n  const isControlled = value !== undefined;\n  const [internal, setInternal] = useState(defaultValue);\n  const current = isControlled ? value : internal;\n\n  const range = Math.max(1, max - min);\n  const thresholdPct =\n    threshold !== undefined\n      ? Math.max(0, Math.min(100, ((threshold - min) / range) * 100))\n      : null;\n\n  return (\n    <BaseSlider.Root\n      ref={ref}\n      min={min}\n      max={max}\n      step={step}\n      value={value}\n      defaultValue={defaultValue}\n      disabled={disabled}\n      name={name}\n      aria-labelledby={label ? labelId : undefined}\n      className={cx(\"nerv-slider\", className)}\n      onValueChange={(next) => {\n        const numeric = Array.isArray(next) ? (next[0] ?? min) : next;\n        if (!isControlled) setInternal(numeric);\n        onValueChange?.(numeric);\n      }}\n    >\n      {(label || showValue) && (\n        <div className=\"nerv-slider-header\">\n          {label ? (\n            <span id={labelId} className=\"nerv-field-label\">\n              {label}\n            </span>\n          ) : (\n            <span />\n          )}\n          {showValue && (\n            <BaseSlider.Value className=\"nerv-slider-value\">\n              {() => `${current}${unit}`}\n            </BaseSlider.Value>\n          )}\n        </div>\n      )}\n\n      <BaseSlider.Control className=\"nerv-slider-control\">\n        <BaseSlider.Track className=\"nerv-slider-track\">\n          <BaseSlider.Indicator className=\"nerv-slider-indicator\" />\n          {thresholdPct !== null && (\n            <span\n              className=\"nerv-slider-threshold\"\n              style={{ left: `${thresholdPct}%` }}\n              aria-hidden=\"true\"\n            />\n          )}\n          <BaseSlider.Thumb\n            className=\"nerv-slider-thumb\"\n            aria-label={label ?? \"Value\"}\n          />\n        </BaseSlider.Track>\n      </BaseSlider.Control>\n    </BaseSlider.Root>\n  );\n});\n"
+    }
+  ]
+}

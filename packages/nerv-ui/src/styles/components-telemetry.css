@@ -1,0 +1,903 @@
+/* ==========================================================================
+   NERV-UI v2.0 — Phase 2 Telemetry & Theme-Morphing Charts (Strictly Scoped)
+   Zero hardcoded colors: every chart morphs seamlessly across all 5 themes.
+   ========================================================================== */
+
+/* ── StatTile ── */
+.nerv-shell .nerv-stat-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--nerv-space-1);
+  padding: var(--nerv-space-3) var(--nerv-space-4);
+  border: var(--nerv-border-width) solid var(--nerv-border);
+  border-top: 2px solid var(--_tone, var(--nerv-accent));
+  background: var(--nerv-surface);
+  color: var(--nerv-ink);
+}
+
+.nerv-shell .nerv-stat-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--nerv-space-2);
+}
+
+.nerv-shell .nerv-stat-key {
+  font-family: var(--nerv-font-label);
+  font-size: var(--nerv-text-xs);
+  font-weight: 700;
+  letter-spacing: var(--nerv-track-label);
+  text-transform: uppercase;
+  color: var(--nerv-ink-muted);
+}
+
+.nerv-shell .nerv-stat-jp {
+  font-family: var(--nerv-font-title);
+  font-size: var(--nerv-text-2xs);
+  color: var(--nerv-ink-subtle);
+}
+
+.nerv-shell .nerv-stat-value-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.nerv-shell .nerv-stat-value {
+  font-family: var(--nerv-font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 0.96;
+  letter-spacing: 0.03em;
+  color: var(--_tone, var(--nerv-accent));
+  text-shadow: var(--nerv-text-glow);
+}
+
+.nerv-shell .nerv-stat-unit {
+  font-family: var(--nerv-font-mono);
+  font-size: var(--nerv-text-xs);
+  color: var(--nerv-ink-muted);
+}
+
+.nerv-shell .nerv-stat-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nerv-space-2);
+  margin-top: 0.15rem;
+}
+
+.nerv-shell .nerv-stat-caption {
+  font-family: var(--nerv-font-mono);
+  font-size: var(--nerv-text-2xs);
+  color: var(--nerv-ink-muted);
+}
+
+.nerv-shell .nerv-stat-delta {
+  font-family: var(--nerv-font-mono);
+  font-size: var(--nerv-text-2xs);
+  font-weight: 700;
+  padding: 0.05rem 0.35rem;
+  border: 1px solid var(--_tone, var(--nerv-border));
+  color: var(--_tone, var(--nerv-ink));
+}
+
+/* ── StatusPlate (Live Region Telemetry State) ── */
+.nerv-shell .nerv-status-plate {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--_tone, var(--nerv-accent));
+  background: var(--nerv-surface);
+  color: var(--_tone, var(--nerv-accent));
+  font-family: var(--nerv-font-label);
+  font-size: var(--nerv-text-xs);
+  font-weight: 700;
+  letter-spacing: var(--nerv-track-label);
+  text-transform: uppercase;
+  transition:
+    background-color var(--nerv-dur-fast) var(--nerv-ease-out),
+    color var(--nerv-dur-fast) var(--nerv-ease-out),
+    border-color var(--nerv-dur-fast) var(--nerv-ease-out);
+}
+
+.nerv-shell .nerv-status-plate[data-filled="true"] {
+  background: var(--_tone, var(--nerv-alert));
+  color: var(--_tone-ink, var(--nerv-alert-ink));
+  box-shadow: var(--_tone-glow, var(--nerv-alert-glow));
+}
+
+.nerv-shell .nerv-status-plate-jp {
+  font-family: var(--nerv-font-title);
+  font-weight: 700;
+  font-size: 0.85em;
+  opacity: 0.85;
+}
+
+/* ── Progress & Meter (Base UI) ── */
+.nerv-shell .nerv-progress,
+.nerv-shell .nerv-meter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+}
+
+.nerv-shell .nerv-progress[data-boxed="true"],
+.nerv-shell .nerv-meter[data-boxed="true"] {
+  padding: var(--nerv-space-3);
+  border: 1px solid var(--nerv-border);
+  background: var(--nerv-surface);
+}
+
+.nerv-shell .nerv-progress-head,
+.nerv-shell .nerv-meter-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--nerv-space-2);
+}
+
+.nerv-shell .nerv-progress-label,
+.nerv-shell .nerv-meter-label {
+  font-family: var(--nerv-font-label);
+  font-size: var(--nerv-text-xs);
+  font-weight: 700;
+  letter-spacing: var(--nerv-track-label);
+  text-transform: uppercase;
+  color: var(--nerv-ink);
+}
+
+.nerv-shell .nerv-progress-val,
+.nerv-shell .nerv-meter-val {
+  font-family: var(--nerv-font-mono);
+  font-size: var(--nerv-text-xs);
+  color: var(--_tone, var(--nerv-accent));
+  font-variant-numeric: tabular-nums;
+}
+
+.nerv-shell .nerv-progress-track,
+.nerv-shell .nerv-meter-track {
+  position: relative;
+  height: 12px;
+  overflow: hidden;
+  border: 1px solid var(--nerv-border);
+  background: var(--nerv-surface-2);
+}
+
+.nerv-shell .nerv-progress-indicator,
+.nerv-shell .nerv-meter-indicator {
+  height: 100%;
+  background: var(--_tone, var(--nerv-accent));
+  box-shadow: var(--_tone-glow, none);
+  transition: width var(--nerv-dur-med) var(--nerv-ease-out);
+}
+
+.nerv-shell .nerv-progress[data-segmented="true"] .nerv-progress-indicator,
+.nerv-shell .nerv-meter[data-segmented="true"] .nerv-meter-indicator {
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 6px,
+    var(--nerv-bg) 6px,
+    var(--nerv-bg) 8px
+  );
+}
+
+@keyframes nerv-indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+.nerv-shell .nerv-progress-indicator[data-indeterminate] {
+  width: 38% !important;
+  animation: nerv-indeterminate calc(var(--nerv-beat) * 3) linear infinite;
+}
+
+.nerv-shell .nerv-meter-marker {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--nerv-ink-strong);
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+/* ── LevelBars (Segmented Vertical Columns + Threshold) ── */
+.nerv-shell .nerv-level-bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nerv-space-2);
+  padding: var(--nerv-space-3);
+  border: 1px solid var(--nerv-border);
+  background: var(--nerv-surface);
+}
+
+.nerv-shell .nerv-level-stage {
+  position: relative;
+  display: grid;
+  gap: var(--nerv-space-2);
+  align-items: end;
+  padding-top: 0.35rem;
+}
+
+.nerv-shell .nerv-level-threshold {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed var(--nerv-alert);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.nerv-shell .nerv-level-threshold-tag {
+  position: absolute;
+  right: 0;
+  top: -0.9rem;
+  padding: 0 0.3rem;
+  background: var(--nerv-surface);
+  color: var(--nerv-alert-text);
+  font-family: var(--nerv-font-mono);
+  font-size: 0.5625rem;
+}
+
+.nerv-shell .nerv-level-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.nerv-shell .nerv-level-cells {
+  width: 100%;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--nerv-border-soft);
+  background: var(--nerv-bg);
+}
+
+.nerv-shell .nerv-level-cell {
+  width: 100%;
+  flex: 1 1 0;
+  background: var(--nerv-surface-2);
+  transition: background-color var(--nerv-dur-fast) var(--nerv-ease-out);
+}
+
+.nerv-shell .nerv-level-cell[data-lit="true"] {
+  background: var(--_tone, var(--nerv-nominal));
+  box-shadow: var(--_tone-glow, none);
+}
+
+.nerv-shell .nerv-level-name {
+  font-family: var(--nerv-font-label);
+  font-size: var(--nerv-text-2xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--nerv-ink-muted);
+}
+
+.nerv-shell .nerv-level-readout {
+  font-family: var(--nerv-font-mono);
+  font-size: var(--nerv-text-2xs);
+  color: var(--_tone, var(--nerv-ink));
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Theme-Morphing Chart Frame (BarChart, LineChart, AreaChart, Gauge, Pie) ── */
+.nerv-shell .nerv-chart {
+  display: flex;
+  flex-direction: column;
+  border: var(--nerv-border-width) solid var(--nerv-border);
+  background: var(--nerv-surface);
+  color: var(--nerv-ink);
+}
+
+.nerv-shell .nerv-chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nerv-space-2);
+  padding: var(--nerv-space-2) var(--nerv-space-3);
+  border-bottom: 1px solid var(--nerv-border-soft);
+  background: var(--nerv-surface-2);
+}
+
+.nerv-shell .nerv-chart-title {
+  font-family: var(--nerv-font-label);
+  font-size: var(--nerv-text-xs);
+  font-weight: 700;
+  letter-spacing: var(--nerv-track-label);
+  text-transform: uppercase;
+  color: var(--nerv-accent);
+}
+
+.nerv-shell .nerv-chart-sub {
+  font-family: var(--nerv-font-mono);
+  font-size: var(--nerv-text-2xs);
+  color: var(--nerv-ink-muted);
+}
+
+.nerv-shell .nerv-chart-jp {
+  font-family: var(--nerv-font-title);
+  font-size: var(--nerv-text-2xs);
+  font-weight: 700;
+  color: var(--nerv-ink-muted);
+  letter-spacing: 0.08em;
+}
+
+.nerv-shell .nerv-chart-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--_tone, var(--nerv-border-strong));
+  background: var(--_tone-soft, var(--nerv-surface));
+  color: var(--_tone, var(--nerv-accent));
+  font-family: var(--nerv-font-mono);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nerv-shell .nerv-chart-metastrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  border-bottom: 1px solid var(--nerv-border-soft);
+  background: var(--nerv-border-soft);
+}
+
+.nerv-shell .nerv-chart-metatag {
+  flex: 1 1 110px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.28rem var(--nerv-space-3);
+  background: var(--nerv-surface);
+  font-family: var(--nerv-font-mono);
+  font-size: 0.65rem;
+}
+
+.nerv-shell .nerv-chart-metakey {
+  color: var(--nerv-ink-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nerv-shell .nerv-chart-metaval {
+  color: var(--_tone, var(--nerv-ink-strong));
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.nerv-shell .nerv-chart-body {
+  position: relative;
+  padding: var(--nerv-space-3);
+}
+
+/* ORIGINAL 1995 Theme-Morphing: Broadcast cel-mint energy plate & warm CRT depth */
+.nerv-shell[data-theme="original"] .nerv-chart-plate {
+  background:
+    linear-gradient(180deg, rgba(94, 227, 155, 0.08) 0%, rgba(94, 227, 155, 0.02) 100%),
+    var(--nerv-bg);
+  border: 1px solid rgba(94, 227, 155, 0.34);
+  box-shadow: inset 0 0 24px rgba(94, 227, 155, 0.06);
+}
+
+/* MODERN / MONO / WILLE / BLUEPRINT: crisp orthogonal technical canvas */
+.nerv-shell:not([data-theme="original"]) .nerv-chart-plate {
+  background: var(--nerv-bg);
+  border: 1px solid var(--nerv-border-soft);
+}
+
+.nerv-shell .nerv-chart-svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  user-select: none;
+}
+
+.nerv-shell .nerv-chart-tooltip {
+  position: absolute;
+  top: var(--nerv-space-2);
+  right: var(--nerv-space-3);
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--nerv-accent);
+  background: var(--nerv-bg-elevated);
+  color: var(--nerv-ink-strong);
+  font-family: var(--nerv-font-mono);
+  font-size: var(--nerv-text-2xs);
+  pointer-events: none;
+}
+
+.nerv-shell .nerv-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nerv-space-3);
+  padding: var(--nerv-space-2) var(--nerv-space-3);
+  border-top: 1px solid var(--nerv-border-soft);
+  background: var(--nerv-surface-2);
+  font-family: var(--nerv-font-mono);
+  font-size: var(--nerv-text-2xs);
+  color: var(--nerv-ink-muted);
+}
+
+.nerv-shell .nerv-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.nerv-shell .nerv-legend-swatch {
+  width: 10px;
+  height: 10px;
+  display: inline-block;
+  border: 1px solid var(--nerv-border-soft);
+}
+
+/* ── SevenSegment & Countdown ── */
+.nerv-shell .nerv-countdown {
+  display: flex;
+  flex-direction: column;
+  border: 2px solid var(--_tone, var(--nerv-border-strong));
+  background: var(--nerv-bg);
+  color: var(--nerv-ink);
+  box-shadow: var(--_tone-glow, none);
+}
+
+.nerv-shell .nerv-countdown-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nerv-space-2);
+  padding: var(--nerv-space-2) var(--nerv-space-3);
+  border-bottom: 1px solid var(--nerv-border-soft);
+  background: var(--nerv-surface-2);
+}
+
+.nerv-shell .nerv-countdown-title-group {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.55rem;
+}
+
+.nerv-shell .nerv-countdown-jp {
+  font-family: var(--nerv-font-title);
+  font-size: var(--nerv-text-xs);
+  font-weight: 800;
+  color: var(--_tone);
+  letter-spacing: 0.1em;
+}
+
+.nerv-shell .nerv-countdown-source-plates {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.nerv-shell .nerv-countdown-plate {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.5rem;
+  border: 1px solid var(--nerv-border);
+  background: var(--nerv-bg);
+  color: var(--nerv-ink-subtle);
+  font-family: var(--nerv-font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.nerv-shell .nerv-countdown-plate[data-active="true"] {
+  border-color: var(--_tone);
+  background: var(--_tone);
+  color: var(--_tone-ink, var(--nerv-accent-ink));
+  box-shadow: var(--_tone-glow, none);
+}
+
+.nerv-shell .nerv-countdown-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: var(--nerv-space-3);
+  padding: var(--nerv-space-4);
+}
+
+.nerv-shell .nerv-countdown-readout-shell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--nerv-space-3);
+  padding: var(--nerv-space-4) var(--nerv-space-3) var(--nerv-space-3);
+  border: 1px solid var(--nerv-border);
+  background: var(--nerv-bg-elevated);
+  box-shadow: inset 0 0 0 1px var(--nerv-border-soft);
+}
+
+.nerv-shell .nerv-countdown-digits {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.35rem;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.nerv-shell .nerv-countdown-cs {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.15rem;
+  padding-bottom: 2px;
+}
+
+.nerv-shell .nerv-countdown-unit-tag {
+  font-family: var(--nerv-font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--_tone);
+  opacity: 0.85;
+}
+
+.nerv-shell .nerv-countdown-lamps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3px;
+  width: 100%;
+}
+
+.nerv-shell .nerv-countdown-lamp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 0.22rem 0.25rem;
+  border: 1px solid var(--nerv-border-soft);
+  background: var(--nerv-bg);
+  color: var(--nerv-ink-subtle);
+  font-family: var(--nerv-font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.nerv-shell .nerv-countdown-lamp-jp {
+  font-family: var(--nerv-font-title);
+  font-size: 0.56rem;
+  opacity: 0.75;
+}
+
+.nerv-shell .nerv-countdown-lamp[data-active="true"] {
+  border-color: var(--_tone);
+  background: var(--_tone-soft);
+  color: var(--_tone);
+  box-shadow: inset 0 0 0 1px var(--_tone);
+}
+
+.nerv-shell .nerv-countdown-battery-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: 100%;
+}
+
+.nerv-shell .nerv-countdown-battery-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--nerv-font-mono);
+  font-size: 0.58rem;
+  color: var(--nerv-ink-muted);
+  letter-spacing: 0.08em;
+}
+
+.nerv-shell .nerv-seven-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.nerv-shell .nerv-seven-seg-on {
+  fill: var(--_tone, var(--nerv-accent));
+  filter: drop-shadow(0 0 4px var(--_tone, var(--nerv-accent)));
+}
+
+.nerv-shell[data-halation="off"] .nerv-seven-seg-on,
+.nerv-shell[data-fx="off"] .nerv-seven-seg-on {
+  filter: none;
+}
+
+.nerv-shell .nerv-seven-seg-off {
+  fill: var(--nerv-ink);
+  opacity: 0.08;
+}
+
+.nerv-shell .nerv-countdown-battery {
+  display: flex;
+  gap: 2px;
+  width: 100%;
+  height: 12px;
+  padding: 2px;
+  border: 1px solid var(--nerv-border);
+  background: var(--nerv-surface);
+}
+
+.nerv-shell .nerv-countdown-cell {
+  flex: 1 1 0;
+  background: var(--nerv-surface-2);
+}
+
+.nerv-shell .nerv-countdown-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nerv-space-2);
+  padding: var(--nerv-space-2) var(--nerv-space-3);
+  border-top: 1px solid var(--nerv-border-soft);
+  background: var(--nerv-surface-2);
+}
+
+/* ── DataGrid v2 ── */
+.nerv-shell .nerv-datagrid {
+  display: flex;
+  flex-direction: column;
+  border: var(--nerv-border-width) solid var(--nerv-border);
+  background: var(--nerv-surface);
+}
+
+.nerv-shell .nerv-datagrid-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nerv-space-2);
+  padding: var(--nerv-space-2) var(--nerv-space-3);
+  border-bottom: 1px solid var(--nerv-border-soft);
+  background: var(--nerv-surface-2);
+}
+
+.nerv-shell .nerv-datagrid-filter {
+  min-width: 12rem;
+  max-width: 18rem;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid var(--nerv-border);
+  background: var(--nerv-surface);
+  color: var(--nerv-ink-strong);
+  font-family: var(--nerv-font-mono);
+  font-size: var(--nerv-text-xs);
+  outline: none;
+}
+
+.nerv-shell .nerv-datagrid-filter:focus {
+  border-color: var(--nerv-accent);
+  box-shadow: var(--nerv-glow);
+}
+
+.nerv-shell .nerv-datagrid-scroll {
+  overflow: auto;
+  position: relative;
+}
+
+.nerv-shell .nerv-datagrid-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--nerv-font-mono);
+  font-size: var(--nerv-text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.nerv-shell .nerv-datagrid-thead {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--nerv-surface-2);
+}
+
+.nerv-shell .nerv-datagrid-th {
+  padding: 0;
+  border-bottom: 1px solid var(--nerv-border);
+  border-right: 1px solid var(--nerv-border-soft);
+  text-align: left;
+  color: var(--nerv-accent);
+  font-family: var(--nerv-font-label);
+  font-size: var(--nerv-text-2xs);
+  font-weight: 700;
+  letter-spacing: var(--nerv-track-label);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.nerv-shell .nerv-datagrid-th:last-child {
+  border-right: 0;
+}
+
+.nerv-shell .nerv-datagrid-th-inner,
+.nerv-shell .nerv-datagrid-sort-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.45rem 0.65rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+
+.nerv-shell .nerv-datagrid-sort-btn {
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nerv-shell .nerv-datagrid-sort-btn:hover {
+    background: var(--nerv-surface-hover);
+  }
+}
+
+.nerv-shell .nerv-datagrid-row {
+  border-bottom: 1px solid var(--nerv-border-soft);
+  transition: background-color var(--nerv-dur-fast) var(--nerv-ease-out);
+}
+
+.nerv-shell .nerv-datagrid-row[data-status="alert"] {
+  background: var(--nerv-warning-soft);
+}
+
+.nerv-shell .nerv-datagrid-row[data-status="critical"] {
+  background: var(--nerv-alert-soft);
+}
+
+.nerv-shell .nerv-datagrid-row[data-selected="true"] {
+  background: var(--nerv-accent-soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nerv-shell .nerv-datagrid-row:hover {
+    background: var(--nerv-surface-hover);
+  }
+}
+
+.nerv-shell .nerv-datagrid-td {
+  padding: 0.45rem 0.65rem;
+  border-right: 1px solid var(--nerv-border-soft);
+  white-space: nowrap;
+  color: var(--nerv-ink);
+}
+
+.nerv-shell .nerv-datagrid-td:last-child {
+  border-right: 0;
+}
+
+.nerv-shell .nerv-datagrid-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nerv-space-2);
+  padding: 0.35rem var(--nerv-space-3);
+  border-top: 1px solid var(--nerv-border-soft);
+  background: var(--nerv-surface-2);
+  font-family: var(--nerv-font-mono);
+  font-size: var(--nerv-text-2xs);
+  color: var(--nerv-ink-muted);
+}
+
+/* ── PhaseStatusStack v2 & GradientStatusBar v2 ── */
+.nerv-shell .nerv-phase-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.nerv-shell .nerv-phase-row {
+  display: grid;
+  grid-template-columns: 5.2rem minmax(0, 1fr) 4.5rem;
+  align-items: center;
+  gap: var(--nerv-space-2);
+  padding: 0.3rem 0.55rem;
+  border: 1px solid var(--nerv-border-soft);
+  background: var(--nerv-surface);
+}
+
+.nerv-shell .nerv-phase-bar-wrap {
+  position: relative;
+  height: 11px;
+  border: 1px solid var(--nerv-border-soft);
+  background: var(--nerv-bg);
+  overflow: hidden;
+}
+
+.nerv-shell .nerv-phase-centerline {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--nerv-border-strong);
+  z-index: 2;
+}
+
+.nerv-shell .nerv-phase-bar-fill {
+  height: 100%;
+  background: var(--_tone, var(--nerv-nominal));
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 5px,
+    var(--nerv-bg) 5px,
+    var(--nerv-bg) 7px
+  );
+  transition: width var(--nerv-dur-med) var(--nerv-ease-out);
+}
+
+.nerv-shell .nerv-gradient-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: var(--nerv-space-3);
+  border: 1px solid var(--nerv-border);
+  background: var(--nerv-surface);
+}
+
+.nerv-shell .nerv-gradient-track {
+  position: relative;
+  display: flex;
+  height: 16px;
+  border: 1px solid var(--nerv-border-strong);
+  overflow: visible;
+}
+
+.nerv-shell .nerv-gradient-zone {
+  height: 100%;
+  border-right: 1px solid var(--nerv-bg);
+}
+
+.nerv-shell .nerv-gradient-zone:last-child {
+  border-right: 0;
+}
+
+.nerv-shell .nerv-gradient-pointer {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  width: 3px;
+  background: var(--nerv-ink-strong);
+  box-shadow: var(--nerv-glow);
+  transform: translateX(-50%);
+  pointer-events: none;
+  transition: left var(--nerv-dur-med) var(--nerv-ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nerv-shell .nerv-progress-indicator[data-indeterminate] {
+    animation: none !important;
+    width: 100% !important;
+    opacity: 0.45;
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nerv-meter",
+  "type": "registry:component",
+  "title": "Meter",
+  "description": "Scalar meter built on Base UI Meter with semantic low/high/optimum zone coloring.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+  ],
+  "files": [
+    {
+      "path": "components/nerv/telemetry/Meter.tsx",
+      "type": "registry:component",
+      "target": "components/nerv/telemetry/Meter.tsx",
+      "content": "import { forwardRef } from \"react\";\nimport { Meter as BaseMeter } from \"@base-ui/react/meter\";\nimport type { NervTone } from \"../theme\";\nimport { cx } from \"../utils/cx\";\n\nexport interface MeterProps {\n  label?: string;\n  value: number;\n  min?: number;\n  max?: number;\n  /** HTML <meter> semantic thresholds: automatically color nominal / warning / alert. */\n  low?: number;\n  high?: number;\n  optimum?: number;\n  unit?: string;\n  showValue?: boolean;\n  segmented?: boolean;\n  box?: boolean;\n  className?: string;\n}\n\nfunction resolveMeterTone(\n  value: number,\n  min: number,\n  max: number,\n  low?: number,\n  high?: number,\n  optimum?: number\n): Extract<NervTone, \"nominal\" | \"warning\" | \"alert\"> {\n  const lo = low ?? min + (max - min) * 0.25;\n  const hi = high ?? min + (max - min) * 0.75;\n  const opt = optimum ?? (lo + hi) / 2;\n\n  const optInLow = opt < lo;\n  const optInHigh = opt > hi;\n\n  if (optInHigh) {\n    if (value >= hi) return \"nominal\";\n    if (value >= lo) return \"warning\";\n    return \"alert\";\n  }\n  if (optInLow) {\n    if (value <= lo) return \"nominal\";\n    if (value <= hi) return \"warning\";\n    return \"alert\";\n  }\n  if (value >= lo && value <= hi) return \"nominal\";\n  if (value < min + (lo - min) * 0.5 || value > hi + (max - hi) * 0.5) return \"alert\";\n  return \"warning\";\n}\n\nexport const Meter = forwardRef<HTMLDivElement, MeterProps>(function Meter(\n  {\n    label,\n    value,\n    min = 0,\n    max = 100,\n    low,\n    high,\n    optimum,\n    unit = \"%\",\n    showValue = true,\n    segmented = true,\n    box = false,\n    className,\n  },\n  ref\n) {\n  const clamped = Math.max(min, Math.min(max, value));\n  const range = Math.max(1, max - min);\n  const tone = resolveMeterTone(clamped, min, max, low, high, optimum);\n  const lowPct = low !== undefined ? ((low - min) / range) * 100 : null;\n  const highPct = high !== undefined ? ((high - min) / range) * 100 : null;\n\n  return (\n    <BaseMeter.Root\n      ref={ref}\n      value={clamped}\n      min={min}\n      max={max}\n      data-tone={tone}\n      data-segmented={segmented ? \"true\" : \"false\"}\n      data-boxed={box ? \"true\" : \"false\"}\n      className={cx(\"nerv-meter\", className)}\n    >\n      {(label || showValue) && (\n        <div className=\"nerv-meter-head\">\n          {label ? (\n            <BaseMeter.Label className=\"nerv-meter-label\">{label}</BaseMeter.Label>\n          ) : (\n            <span />\n          )}\n          {showValue && (\n            <BaseMeter.Value className=\"nerv-meter-val\">\n              {() => `${Math.round(clamped)}${unit}`}\n            </BaseMeter.Value>\n          )}\n        </div>\n      )}\n      <BaseMeter.Track className=\"nerv-meter-track\">\n        <BaseMeter.Indicator className=\"nerv-meter-indicator\" />\n        {lowPct !== null && (\n          <span className=\"nerv-meter-marker\" style={{ left: `${lowPct}%` }} aria-hidden=\"true\" />\n        )}\n        {highPct !== null && (\n          <span className=\"nerv-meter-marker\" style={{ left: `${highPct}%` }} aria-hidden=\"true\" />\n        )}\n      </BaseMeter.Track>\n    </BaseMeter.Root>\n  );\n});\n"
+    }
+  ]
+}

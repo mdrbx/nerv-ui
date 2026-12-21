@@ -1,0 +1,73 @@
+/* ==========================================================================
+   Theme: MONO (Archival Zero-Chroma)
+   Pure achromatic grayscale, zero halation. Alerts invert to crisp white on
+   near-black so state is always communicated through geometry and typography.
+   ========================================================================== */
+
+.nerv-shell[data-theme="mono"] {
+  color-scheme: dark;
+
+  --nerv-bg: #080808;
+  --nerv-bg-elevated: #0f0f0f;
+  --nerv-surface: #131313;
+  --nerv-surface-2: #1b1b1b;
+  --nerv-surface-hover: rgba(255, 255, 255, 0.06);
+  --nerv-surface-active: rgba(255, 255, 255, 0.14);
+  --nerv-overlay: rgba(8, 8, 8, 0.88);
+
+  --nerv-ink: #e8e8e8;
+  --nerv-ink-strong: #ffffff;
+  --nerv-ink-muted: #969696;
+  --nerv-ink-subtle: #555555;
+
+  --nerv-accent: #f2f2f2;
+  --nerv-accent-ink: #080808;
+  --nerv-accent-soft: rgba(255, 255, 255, 0.1);
+
+  --nerv-nominal: #cfcfcf;
+  --nerv-nominal-ink: #080808;
+  --nerv-nominal-soft: rgba(207, 207, 207, 0.1);
+
+  --nerv-warning: #d8d8d8;
+  --nerv-warning-ink: #080808;
+  --nerv-warning-soft: rgba(216, 216, 216, 0.14);
+
+  --nerv-alert: #ffffff;
+  --nerv-alert-text: #ffffff;
+  --nerv-alert-ink: #080808;
+  --nerv-alert-soft: rgba(255, 255, 255, 0.18);
+
+  --nerv-info: #b5b5b5;
+  --nerv-info-ink: #080808;
+  --nerv-info-soft: rgba(181, 181, 181, 0.12);
+
+  --nerv-harmonic: #8c8c8c;
+  --nerv-harmonic-soft: rgba(140, 140, 140, 0.14);
+
+  --nerv-border: rgba(255, 255, 255, 0.2);
+  --nerv-border-strong: rgba(255, 255, 255, 0.56);
+  --nerv-border-soft: rgba(255, 255, 255, 0.09);
+  --nerv-focus-ring: #ffffff;
+  --nerv-grid-color: rgba(255, 255, 255, 0.03);
+
+  --nerv-font-display: var(--nerv-ff-geist);
+  --nerv-font-label: var(--nerv-ff-geist);
+  --nerv-font-title: var(--nerv-ff-geist);
+  --nerv-font-body: var(--nerv-ff-geist);
+  --nerv-font-mono: var(--nerv-ff-geist-mono);
+  --nerv-font-wide: var(--nerv-ff-geist);
+
+  --nerv-track-display: -0.02em;
+  --nerv-track-label: 0.12em;
+  --nerv-track-mono: 0.02em;
+  --nerv-heading-weight: 600;
+
+  --nerv-scanline-opacity: 0;
+  --nerv-grid-opacity: 0.45;
+  --nerv-halation: 0;
+
+  --nerv-glow: none;
+  --nerv-alert-glow: none;
+  --nerv-nominal-glow: none;
+  --nerv-text-glow: none;
+}

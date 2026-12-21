@@ -24,11 +24,17 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "24"
           cache: "npm"
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Build library, shadcn registry & llms.txt
+        run: npm run build:lib && npm run build:registry && npm run build:llms
+
+      - name: Verify Agent Skill exports
+        run: npm run check:skill
 
       - name: Type check
         run: npm run type-check
@@ -36,16 +42,13 @@ jobs:
       - name: Run tests
         run: npm run test
 
-      - name: Build library
-        run: npm run build:lib
-
-      - name: Build static export
-        run: npm run build
+      - name: Build static showcase export & validate internal links
+        run: npm run build:web && npm run check:links
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./out
+          path: ./apps/web/out
 
   deploy:
     environment:

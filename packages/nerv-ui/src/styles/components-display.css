@@ -1,0 +1,597 @@
+/* ==========================================================================
+   NERV-UI v2.0 — Phase 1 Display & Navigation Primitives (Strictly Scoped)
+   ========================================================================== */
+
+/* ── Card ── */
+.nerv-shell .nerv-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: var(--nerv-border-width) solid var(--nerv-border);
+  background: var(--nerv-surface);
+  color: var(--nerv-ink);
+}
+
+.nerv-shell .nerv-card[data-variant="telemetry"] {
+  border-color: var(--nerv-border-soft);
+  border-top: 2px solid var(--_tone, var(--nerv-accent));
+}
+
+.nerv-shell .nerv-card[data-variant="monolith"] {
+  border-width: 2px;
+  border-color: var(--nerv-border-strong);
+  background: var(--nerv-bg);
+}
+
+.nerv-shell .nerv-card[data-variant="vote"] {
+  border-width: 2px;
+  border-color: var(--_tone, var(--nerv-accent));
+  background: var(--_tone-soft, var(--nerv-surface));
+}
+
+.nerv-shell .nerv-card[data-variant="episode"] {
+  border-color: var(--nerv-border-strong);
+  background: var(--nerv-bg);
+  padding: var(--nerv-space-6);
+}
+
+.nerv-shell .nerv-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nerv-space-2);
+  padding: var(--nerv-space-2) var(--nerv-space-3);
+  border-bottom: 1px solid var(--nerv-border-soft);
+  background: var(--nerv-surface-2);
+}
+
+.nerv-shell .nerv-card-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.nerv-shell .nerv-card-title {
+  margin: 0;
+  font-family: var(--nerv-font-label);
+  font-size: var(--nerv-text-xs);
+  font-weight: 700;
+  letter-spacing: var(--nerv-track-label);
+  text-transform: uppercase;
+  color: var(--_tone, var(--nerv-accent));
+}
+
+.nerv-shell .nerv-card-subtitle {
+  margin: 0;
+  font-family: var(--nerv-font-mono);
+  font-size: var(--nerv-text-2xs);
+  color: var(--nerv-ink-muted);
+}
+
+.nerv-shell .nerv-card-body {
+  padding: var(--nerv-space-4);
+  flex: 1 1 auto;
+}
+
+.nerv-shell .nerv-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nerv-space-2);
+  padding: var(--nerv-space-2) var(--nerv-space-3);
+  border-top: 1px solid var(--nerv-border-soft);
+  background: var(--nerv-surface-2);
+  font-family: var(--nerv-font-mono);
+  font-size: var(--nerv-text-2xs);
+  color: var(--nerv-ink-muted);
+}
+
+/* ── Badge ── */
+.nerv-shell .nerv-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--_tone, var(--nerv-accent));
+  background: transparent;
+  color: var(--_tone, var(--nerv-accent));
+  font-family: var(--nerv-font-label);
+  font-size: var(--nerv-text-2xs);
+  font-weight: 700;
+  letter-spacing: var(--nerv-track-label);
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.nerv-shell .nerv-badge[data-variant="solid"] {
+  background: var(--_tone, var(--nerv-accent));
+  color: var(--_tone-ink, var(--nerv-accent-ink));
+  box-shadow: var(--_tone-glow, none);
+}
+
+.nerv-shell .nerv-badge[data-variant="subtle"] {
+  background: var(--_tone-soft, var(--nerv-accent-soft));
+  border-color: var(--nerv-border-soft);
+}
+
+.nerv-shell .nerv-badge-glyph {
+  font-size: 0.65em;
+  line-height: 1;
+}
+
+/* ── Accordion & Collapsible ── */
+.nerv-shell .nerv-accordion {
+  display: flex;
+  flex-direction: column;
+  border: var(--nerv-border-width) solid var(--nerv-border);
+  background: var(--nerv-surface);
+}
+
+.nerv-shell .nerv-accordion-item {
+  border-bottom: 1px solid var(--nerv-border-soft);
+}
+
+.nerv-shell .nerv-accordion-item:last-child {
+  border-bottom: 0;
+}
+
+.nerv-shell .nerv-accordion-header {
+  margin: 0;
+}
+
+.nerv-shell .nerv-accordion-trigger,
+.nerv-shell .nerv-collapsible-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nerv-space-3);
+  padding: var(--nerv-space-3) var(--nerv-space-4);
+  border: 0;
+  background: transparent;
+  color: var(--nerv-ink-strong);
+  font-family: var(--nerv-font-label);
+  font-size: var(--nerv-text-xs);
+  font-weight: 700;
+  letter-spacing: var(--nerv-track-label);
+  text-transform: uppercase;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--nerv-dur-fast) var(--nerv-ease-out),
+    color var(--nerv-dur-fast) var(--nerv-ease-out);
+}
+
+.nerv-shell .nerv-accordion-trigger[data-panel-open],
+.nerv-shell .nerv-collapsible-trigger[data-panel-open] {
+  background: var(--nerv-surface-2);
+  color: var(--nerv-accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nerv-shell .nerv-accordion-trigger:hover,
+  .nerv-shell .nerv-collapsible-trigger:hover {
+    background: var(--nerv-surface-hover);
+  }
+}
+
+.nerv-shell .nerv-accordion-chevron {
+  font-family: var(--nerv-font-mono);
+  font-size: var(--nerv-text-xs);
+  color: var(--nerv-accent);
+  transition: transform var(--nerv-dur-fast) var(--nerv-ease-out);
+}
+
+.nerv-shell .nerv-accordion-trigger[data-panel-open] .nerv-accordion-chevron,
+.nerv-shell .nerv-collapsible-trigger[data-panel-open] .nerv-accordion-chevron {
+  transform: rotate(90deg);
+}
+
+.nerv-shell .nerv-accordion-panel,
+.nerv-shell .nerv-collapsible-panel {
+  overflow: hidden;
+  height: var(--accordion-panel-height, var(--collapsible-panel-height, auto));
+  transition: height var(--nerv-dur-med) var(--nerv-ease-out);
+}
+
+.nerv-shell .nerv-accordion-panel[data-starting-style],
+.nerv-shell .nerv-accordion-panel[data-ending-style],
+.nerv-shell .nerv-collapsible-panel[data-starting-style],
+.nerv-shell .nerv-collapsible-panel[data-ending-style] {
+  height: 0;
+}
+
+.nerv-shell .nerv-accordion-panel-inner,
+.nerv-shell .nerv-collapsible-panel-inner {
+  padding: var(--nerv-space-3) var(--nerv-space-4) var(--nerv-space-4);
+  border-top: 1px solid var(--nerv-border-soft);
+  color: var(--nerv-ink);
+  font-size: var(--nerv-text-sm);
+}
+
+.nerv-shell .nerv-collapsible {
+  border: var(--nerv-border-width) solid var(--nerv-border);
+  background: var(--nerv-surface);
+}
+
+/* ── Tabs ── */
+.nerv-shell .nerv-tabs {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.nerv-shell .nerv-tabs[data-orientation="vertical"] {
+  flex-direction: row;
+  gap: var(--nerv-space-4);
+}
+
+.nerv-shell .nerv-tabs-list {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--nerv-border);
+  background: var(--nerv-surface-2);
+}
+
+.nerv-shell .nerv-tabs[data-orientation="vertical"] .nerv-tabs-list {
+  flex-direction: column;
+  border-bottom: 0;
+  border-right: 1px solid var(--nerv-border);
+  min-width: 11rem;
+}
+
+.nerv-shell .nerv-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: var(--nerv-control-md);
+  padding: 0 var(--nerv-space-4);
+  border: 0;
+  background: transparent;
+  color: var(--nerv-ink-muted);
+  font-family: var(--nerv-font-label);
+  font-size: var(--nerv-text-xs);
+  font-weight: 700;
+  letter-spacing: var(--nerv-track-label);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    color var(--nerv-dur-fast) var(--nerv-ease-out),
+    background-color var(--nerv-dur-fast) var(--nerv-ease-out);
+}
+
+.nerv-shell .nerv-tab[data-active] {
+  color: var(--nerv-accent);
+  background: var(--nerv-surface);
+}
+
+.nerv-shell .nerv-tab[data-disabled] {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nerv-shell .nerv-tab:not([data-active]):not([data-disabled]):hover {
+    color: var(--nerv-ink-strong);
+    background: var(--nerv-surface-hover);
+  }
+}
+
+.nerv-shell .nerv-tabs-indicator {
+  position: absolute;
+  bottom: -1px;
+  left: var(--active-tab-left);
+  width: var(--active-tab-width);
+  height: 2px;
+  background: var(--nerv-accent);
+  box-shadow: var(--nerv-glow);
+  transition:
+    left var(--nerv-dur-med) var(--nerv-ease-out),
+    width var(--nerv-dur-med) var(--nerv-ease-out);
+  pointer-events: none;
+}
+
+.nerv-shell .nerv-tabs[data-orientation="vertical"] .nerv-tabs-indicator {
+  bottom: auto;
+  left: auto;
+  right: -1px;
+  top: var(--active-tab-top);
+  height: var(--active-tab-height);
+  width: 2px;
+  transition:
+    top var(--nerv-dur-med) var(--nerv-ease-out),
+    height var(--nerv-dur-med) var(--nerv-ease-out);
+}
+
+.nerv-shell .nerv-tab-panel {
+  padding: var(--nerv-space-4);
+  border: 1px solid var(--nerv-border-soft);
+  border-top: 0;
+  background: var(--nerv-surface);
+  flex: 1 1 auto;
+}
+
+.nerv-shell .nerv-tabs[data-orientation="vertical"] .nerv-tab-panel {
+  border-top: 1px solid var(--nerv-border-soft);
+}
+
+/* ── Breadcrumb ── */
+.nerv-shell .nerv-breadcrumb-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--nerv-font-mono);
+  font-size: var(--nerv-text-xs);
+  text-transform: uppercase;
+}
+
+.nerv-shell .nerv-breadcrumb-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.nerv-shell .nerv-breadcrumb-link {
+  color: var(--nerv-ink-muted);
+  text-decoration: none;
+  transition: color var(--nerv-dur-fast) var(--nerv-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nerv-shell .nerv-breadcrumb-link:hover {
+    color: var(--nerv-accent);
+  }
+}
+
+.nerv-shell .nerv-breadcrumb-current {
+  color: var(--nerv-accent);
+  font-weight: 700;
+}
+
+.nerv-shell .nerv-breadcrumb-sep {
+  color: var(--nerv-ink-subtle);
+  user-select: none;
+}
+
+/* ── Pagination ── */
+.nerv-shell .nerv-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.nerv-shell .nerv-page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--nerv-control-sm);
+  height: var(--nerv-control-sm);
+  padding: 0 0.55rem;
+  border: 1px solid var(--nerv-border);
+  background: var(--nerv-surface);
+  color: var(--nerv-ink);
+  font-family: var(--nerv-font-mono);
+  font-size: var(--nerv-text-xs);
+  cursor: pointer;
+  transition:
+    background-color var(--nerv-dur-fast) var(--nerv-ease-out),
+    border-color var(--nerv-dur-fast) var(--nerv-ease-out),
+    color var(--nerv-dur-fast) var(--nerv-ease-out);
+}
+
+.nerv-shell .nerv-page-btn[aria-current="page"] {
+  border-color: var(--nerv-accent);
+  background: var(--nerv-accent);
+  color: var(--nerv-accent-ink);
+  box-shadow: var(--nerv-glow);
+}
+
+.nerv-shell .nerv-page-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nerv-shell .nerv-page-btn:not(:disabled):not([aria-current="page"]):hover {
+    border-color: var(--nerv-accent);
+    background: var(--nerv-surface-hover);
+  }
+}
+
+.nerv-shell .nerv-page-ellipsis {
+  padding: 0 0.35rem;
+  color: var(--nerv-ink-subtle);
+  font-family: var(--nerv-font-mono);
+  font-size: var(--nerv-text-xs);
+}
+
+/* ── Stepper ── */
+.nerv-shell .nerv-stepper {
+  display: flex;
+  gap: var(--nerv-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nerv-shell .nerv-stepper[data-orientation="vertical"] {
+  flex-direction: column;
+}
+
+.nerv-shell .nerv-step {
+  flex: 1 1 0;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--nerv-space-2);
+  padding: var(--nerv-space-2) var(--nerv-space-3);
+  border: 1px solid var(--nerv-border-soft);
+  background: var(--nerv-surface);
+}
+
+.nerv-shell .nerv-step[data-status="active"] {
+  border-color: var(--nerv-accent);
+  background: var(--nerv-accent-soft);
+  box-shadow: var(--nerv-glow);
+}
+
+.nerv-shell .nerv-step[data-status="completed"] {
+  border-color: var(--nerv-nominal);
+}
+
+.nerv-shell .nerv-step[data-status="error"] {
+  border-color: var(--nerv-alert);
+  background: var(--nerv-alert-soft);
+}
+
+.nerv-shell .nerv-step-index {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--nerv-border-strong);
+  font-family: var(--nerv-font-mono);
+  font-size: var(--nerv-text-2xs);
+  font-weight: 700;
+}
+
+.nerv-shell .nerv-step[data-status="active"] .nerv-step-index {
+  background: var(--nerv-accent);
+  border-color: var(--nerv-accent);
+  color: var(--nerv-accent-ink);
+}
+
+.nerv-shell .nerv-step[data-status="completed"] .nerv-step-index {
+  background: var(--nerv-nominal);
+  border-color: var(--nerv-nominal);
+  color: var(--nerv-nominal-ink);
+}
+
+.nerv-shell .nerv-step[data-status="error"] .nerv-step-index {
+  background: var(--nerv-alert);
+  border-color: var(--nerv-alert);
+  color: var(--nerv-alert-ink);
+}
+
+.nerv-shell .nerv-step-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.nerv-shell .nerv-step-label {
+  font-family: var(--nerv-font-label);
+  font-size: var(--nerv-text-xs);
+  font-weight: 700;
+  letter-spacing: var(--nerv-track-label);
+  text-transform: uppercase;
+  color: var(--nerv-ink-strong);
+}
+
+.nerv-shell .nerv-step-desc {
+  font-family: var(--nerv-font-mono);
+  font-size: var(--nerv-text-2xs);
+  color: var(--nerv-ink-muted);
+}
+
+/* ── Divider ── */
+.nerv-shell .nerv-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--nerv-space-3);
+  width: 100%;
+  color: var(--nerv-ink-muted);
+}
+
+.nerv-shell .nerv-divider-line {
+  flex: 1 1 auto;
+  height: 0;
+  border-top: 1px solid var(--nerv-border-soft);
+}
+
+.nerv-shell .nerv-divider[data-dashed="true"] .nerv-divider-line {
+  border-top-style: dashed;
+}
+
+.nerv-shell .nerv-divider[data-orientation="vertical"] {
+  width: 1px;
+  min-height: 1.25rem;
+  align-self: stretch;
+  background: var(--nerv-border-soft);
+}
+
+.nerv-shell .nerv-divider-label {
+  font-family: var(--nerv-font-label);
+  font-size: var(--nerv-text-2xs);
+  font-weight: 700;
+  letter-spacing: var(--nerv-track-label);
+  text-transform: uppercase;
+  color: var(--nerv-accent);
+  white-space: nowrap;
+}
+
+/* ── Skeleton ── */
+.nerv-shell .nerv-skeleton {
+  display: block;
+  background: var(--nerv-surface-2);
+  border: 1px solid var(--nerv-border-soft);
+  animation: nerv-beat-pulse calc(var(--nerv-beat) * 3) var(--nerv-ease-out) infinite;
+}
+
+/* ── EmergencyBanner (Inline / Sticky) ── */
+.nerv-shell .nerv-emergency-banner {
+  position: relative;
+  border: 2px solid var(--_tone, var(--nerv-alert));
+  background: var(--_tone-soft, var(--nerv-alert-soft));
+  color: var(--nerv-ink-strong);
+  overflow: hidden;
+}
+
+.nerv-shell .nerv-emergency-banner-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nerv-space-3);
+  padding: var(--nerv-space-3) var(--nerv-space-4);
+}
+
+.nerv-shell .nerv-emergency-banner-head {
+  display: flex;
+  align-items: center;
+  gap: var(--nerv-space-3);
+}
+
+.nerv-shell .nerv-emergency-banner-title {
+  margin: 0;
+  font-family: var(--nerv-font-display);
+  font-size: clamp(1.25rem, 2.2vw, 1.85rem);
+  letter-spacing: var(--nerv-track-display);
+  text-transform: uppercase;
+  color: var(--_tone, var(--nerv-alert));
+  line-height: 1;
+}
+
+.nerv-shell .nerv-emergency-banner-sub {
+  margin: 0.2rem 0 0;
+  font-family: var(--nerv-font-mono);
+  font-size: var(--nerv-text-xs);
+  color: var(--nerv-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nerv-shell .nerv-skeleton {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nerv-emergency-banner",
+  "type": "registry:component",
+  "title": "Emergency Banner",
+  "description": "Theme-aware inline/sticky alert banner with synchronized hazard chevron tapes.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+  ],
+  "files": [
+    {
+      "path": "components/nerv/components/EmergencyBanner.tsx",
+      "type": "registry:component",
+      "target": "components/nerv/components/EmergencyBanner.tsx",
+      "content": "import { forwardRef, type HTMLAttributes, type ReactNode } from \"react\";\nimport type { NervTone } from \"../theme\";\nimport { cx } from \"../utils/cx\";\n\nexport interface EmergencyBannerProps extends Omit<HTMLAttributes<HTMLDivElement>, \"title\"> {\n  title?: string;\n  subtitle?: string;\n  code?: string;\n  tone?: Extract<NervTone, \"alert\" | \"warning\" | \"info\" | \"nominal\">;\n  hazardStripes?: boolean;\n  animateStripes?: boolean;\n  action?: ReactNode;\n  onDismiss?: () => void;\n}\n\nexport const EmergencyBanner = forwardRef<HTMLDivElement, EmergencyBannerProps>(\n  function EmergencyBanner(\n    {\n      title = \"EMERGENCY\",\n      subtitle,\n      code,\n      tone = \"alert\",\n      hazardStripes = true,\n      animateStripes = true,\n      action,\n      onDismiss,\n      className,\n      children,\n      ...rest\n    },\n    ref\n  ) {\n    const tapeTone = tone === \"warning\" ? \"warning\" : undefined;\n\n    return (\n      <div\n        ref={ref}\n        role=\"alert\"\n        aria-live={tone === \"alert\" ? \"assertive\" : \"polite\"}\n        data-tone={tone}\n        data-bloom={tone === \"alert\" ? \"box\" : undefined}\n        className={cx(\"nerv-emergency-banner\", className)}\n        {...rest}\n      >\n        {hazardStripes && (\n          <div\n            className={cx(\"nerv-hazard-tape\", animateStripes && \"nerv-hazard-animated\")}\n            data-tone={tapeTone}\n            aria-hidden=\"true\"\n          />\n        )}\n\n        <div className=\"nerv-emergency-banner-inner\">\n          <div className=\"nerv-emergency-banner-head\">\n            <span\n              className={cx(\"nerv-type-mono\", tone === \"alert\" && \"nerv-blink\")}\n              style={{\n                padding: \"0.2rem 0.45rem\",\n                background: \"var(--_tone)\",\n                color: \"var(--_tone-ink)\",\n                fontSize: \"var(--nerv-text-xs)\",\n                fontWeight: 700,\n              }}\n              aria-hidden=\"true\"\n            >\n              {code ?? (tone === \"alert\" ? \"▲ ALERT\" : tone === \"warning\" ? \"◆ WARN\" : \"● INFO\")}\n            </span>\n            <div>\n              <h2 className=\"nerv-emergency-banner-title\">{title}</h2>\n              {subtitle && <p className=\"nerv-emergency-banner-sub\">{subtitle}</p>}\n              {children}\n            </div>\n          </div>\n\n          <div style={{ display: \"flex\", alignItems: \"center\", gap: \"var(--nerv-space-2)\" }}>\n            {action}\n            {onDismiss && (\n              <button\n                type=\"button\"\n                className=\"nerv-dialog-close\"\n                aria-label=\"Dismiss alert\"\n                onClick={onDismiss}\n              >\n                ✕\n              </button>\n            )}\n          </div>\n        </div>\n\n        {hazardStripes && (\n          <div\n            className={cx(\"nerv-hazard-tape\", animateStripes && \"nerv-hazard-animated\")}\n            data-tone={tapeTone}\n            aria-hidden=\"true\"\n          />\n        )}\n      </div>\n    );\n  }\n);\n"
+    }
+  ]
+}

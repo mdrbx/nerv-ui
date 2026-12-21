@@ -1,0 +1,1050 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "nerv-ui",
+  "homepage": "https://mdrbx.github.io/nerv-ui",
+  "items": [
+    {
+      "name": "nerv-ui",
+      "type": "registry:lib",
+      "title": "NERV-UI Base",
+      "description": "NervShell, NervPortalScope, 5-theme scoped CSS token system (Original, Modern, Mono, Wille, Blueprint), unified clock, Web Audio SFX engine, and Canvas/3D theme skins.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": []
+    },
+    {
+      "name": "nerv-button",
+      "type": "registry:component",
+      "title": "Button",
+      "description": "Tactile command button with 6 variants, loading state, and Web Audio feedback.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-input",
+      "type": "registry:component",
+      "title": "Input",
+      "description": "Accessible monospace input field with prefix/suffix addons, clear button, and validation alerts.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-textarea",
+      "type": "registry:component",
+      "title": "Textarea",
+      "description": "Multiline telemetry textarea with live character count and accessible error announcements.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-checkbox",
+      "type": "registry:component",
+      "title": "Checkbox",
+      "description": "Accessible Base UI checkbox with indeterminate support and tactile audio cue.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-switch",
+      "type": "registry:component",
+      "title": "Switch",
+      "description": "Industrial binary toggle switch on Base UI with ON/OFF state readout.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-radio-group",
+      "type": "registry:component",
+      "title": "Radio Group",
+      "description": "Single-choice Base UI radio group with horizontal and vertical layouts.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-slider",
+      "type": "registry:component",
+      "title": "Slider",
+      "description": "Precision Base UI range slider with live tabular value readout and optional threshold rail.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-segmented-control",
+      "type": "registry:component",
+      "title": "Segmented Control",
+      "description": "Single-selection mode switcher built on Base UI ToggleGroup.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-toggle-group",
+      "type": "registry:component",
+      "title": "Toggle Group",
+      "description": "Multi-select circuit toggle bank built on Base UI ToggleGroup.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-select",
+      "type": "registry:component",
+      "title": "Select",
+      "description": "Portal-backed accessible dropdown select built on Base UI Select.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-combobox",
+      "type": "registry:component",
+      "title": "Combobox",
+      "description": "Searchable single or multi-select combobox with tag chips built on Base UI Combobox.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-file-upload",
+      "type": "registry:component",
+      "title": "File Upload",
+      "description": "Accessible drag-and-drop payload dropzone with file manifest list.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-card",
+      "type": "registry:component",
+      "title": "Card",
+      "description": "Structural FUI panel supporting chassis, telemetry, monolith, vote, and episode variants.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-badge",
+      "type": "registry:component",
+      "title": "Badge",
+      "description": "Multi-tone status badge with non-color geometric signifiers for Mono and Blueprint themes.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-accordion",
+      "type": "registry:component",
+      "title": "Accordion",
+      "description": "Expandable indexed sections built on Base UI Accordion.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-collapsible",
+      "type": "registry:component",
+      "title": "Collapsible",
+      "description": "Toggleable classified disclosure panel built on Base UI Collapsible.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-tabs",
+      "type": "registry:component",
+      "title": "Tabs",
+      "description": "Horizontal or vertical view switcher with animated rail built on Base UI Tabs.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-breadcrumb",
+      "type": "registry:component",
+      "title": "Breadcrumb",
+      "description": "Semantic hierarchical sector navigation trail.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-pagination",
+      "type": "registry:component",
+      "title": "Pagination",
+      "description": "Accessible tabular page stepper with compact ellipsis.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-stepper",
+      "type": "registry:component",
+      "title": "Stepper",
+      "description": "Mission phase progress stepper with non-color state markers.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-divider",
+      "type": "registry:component",
+      "title": "Divider",
+      "description": "Horizontal or vertical structural separator with optional embedded label.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-skeleton",
+      "type": "registry:component",
+      "title": "Skeleton",
+      "description": "Beat-synchronized loading placeholder respecting reduced motion.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-emergency-banner",
+      "type": "registry:component",
+      "title": "Emergency Banner",
+      "description": "Theme-aware inline/sticky alert banner with synchronized hazard chevron tapes.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-dialog",
+      "type": "registry:component",
+      "title": "Dialog",
+      "description": "Accessible modal dialog with focus trap and theme-scoped Portal built on Base UI Dialog.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-alert-dialog",
+      "type": "registry:component",
+      "title": "Alert Dialog",
+      "description": "Destructive confirmation modal with hazard tapes built on Base UI AlertDialog.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-button.json"
+      ]
+    },
+    {
+      "name": "nerv-drawer",
+      "type": "registry:component",
+      "title": "Drawer",
+      "description": "Slide-in tactical side or bottom bay with full modal focus management.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-popover",
+      "type": "registry:component",
+      "title": "Popover",
+      "description": "Anchored floating panel built on Base UI Popover.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-tooltip",
+      "type": "registry:component",
+      "title": "Tooltip",
+      "description": "Accessible hover and keyboard focus tooltip built on Base UI Tooltip.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-dropdown-menu",
+      "type": "registry:component",
+      "title": "Dropdown Menu",
+      "description": "Anchored keyboard-navigable action menu built on Base UI Menu.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-toast",
+      "type": "registry:component",
+      "title": "Toast",
+      "description": "Live-region toast notification system built on Base UI Toast.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-command-palette",
+      "type": "registry:component",
+      "title": "Command Palette",
+      "description": "Keyboard-driven Cmd+K command launcher with live filtering and grouped actions.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-classified-overlay",
+      "type": "registry:component",
+      "title": "Classified Overlay",
+      "description": "Tactical redaction and clearance lock veil with inert focus isolation.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-button.json"
+      ]
+    },
+    {
+      "name": "nerv-stat-tile",
+      "type": "registry:component",
+      "title": "Stat Tile",
+      "description": "Labelled telemetry readout with Japanese sublabel, tabular value, unit, delta, and optional sparkline.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-status-plate",
+      "type": "registry:component",
+      "title": "Status Plate",
+      "description": "Live-region telemetry state plate that fills on alert and announces updates politely.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-progress",
+      "type": "registry:component",
+      "title": "Progress",
+      "description": "Determinate or indeterminate segmented progress bar built on Base UI Progress.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-meter",
+      "type": "registry:component",
+      "title": "Meter",
+      "description": "Scalar meter built on Base UI Meter with semantic low/high/optimum zone coloring.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-level-bars",
+      "type": "registry:component",
+      "title": "Level Bars",
+      "description": "Side-by-side segmented telemetry columns with horizontal threshold alert line.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-phase-status-stack",
+      "type": "registry:component",
+      "title": "Phase Status Stack",
+      "description": "Horizontal segmented phase monitor rows with centerline and status readouts.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-gradient-status-bar",
+      "type": "registry:component",
+      "title": "Gradient Status Bar",
+      "description": "Multi-zone tactical spectrum bar with live pointer indicator.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-bar-chart",
+      "type": "registry:component",
+      "title": "Bar Chart",
+      "description": "Theme-morphing bar chart: broadcast green energy plate in Original, hairline FUI in Modern/Mono/Wille/Blueprint.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-line-chart",
+      "type": "registry:component",
+      "title": "Line Chart",
+      "description": "Theme-morphing multi-series line chart with signed rulers and threshold alarm boxes.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-area-chart",
+      "type": "registry:component",
+      "title": "Area Chart",
+      "description": "Interactive stacked or overlapping area chart with curve modes, crosshair, and range switcher.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-segmented-control.json"
+      ]
+    },
+    {
+      "name": "nerv-gauge",
+      "type": "registry:component",
+      "title": "Gauge",
+      "description": "Token-driven needle or arc instrument gauge with radial ticks and threshold alarm band.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-pie-chart",
+      "type": "registry:component",
+      "title": "Pie Chart",
+      "description": "Interactive donut or pie telemetry readout with keyboard-focusable slices.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-seven-segment",
+      "type": "registry:component",
+      "title": "Seven Segment",
+      "description": "Vector SVG 7-segment display with ghost unlit segments and halation glow.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-countdown",
+      "type": "registry:component",
+      "title": "Countdown",
+      "description": "Shared-clock rAF 7-segment countdown with INTERNAL/EXTERNAL power source and tempo controls.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-seven-segment.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-segmented-control.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-button.json"
+      ]
+    },
+    {
+      "name": "nerv-data-grid",
+      "type": "registry:component",
+      "title": "Data Grid",
+      "description": "Accessible sortable, searchable, selectable, and virtualized telemetry DataGrid with row status rails.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-sync-model",
+      "type": "registry:lib",
+      "title": "Sync Model",
+      "description": "Shared real-time phase-synchronization physics engine and React context driving PhasePlot, Scope, OffsetStrips, and SyncBlock.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-phase-plot",
+      "type": "registry:component",
+      "title": "Phase Plot",
+      "description": "Phase convergence diagram plotting channel leads bending onto their signed phase offset against limit bands.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-sync-model.json"
+      ]
+    },
+    {
+      "name": "nerv-scope",
+      "type": "registry:component",
+      "title": "Reference Scope",
+      "description": "Reference-triggered 60 fps Canvas oscilloscope visualizing phase lock and channel drift.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-sync-model.json"
+      ]
+    },
+    {
+      "name": "nerv-offset-strips",
+      "type": "registry:component",
+      "title": "Offset Strips",
+      "description": "Per-channel trailing phase-offset history strips against tolerance corridors.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-sync-model.json"
+      ]
+    },
+    {
+      "name": "nerv-waveform",
+      "type": "registry:component",
+      "title": "Waveform",
+      "description": "Dual-phase live Canvas waveform with harmonic sum envelope, axis graticule, and phase convergence readout.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-sync-block",
+      "type": "registry:block",
+      "title": "Sync Block",
+      "description": "Complete multi-channel synchronization dashboard combining SyncModel, StatTile, StatusPlate, PhasePlot, Scope, and OffsetStrips.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-sync-model.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-phase-plot.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-scope.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-offset-strips.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-stat-tile.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-status-plate.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-segmented-control.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-button.json"
+      ]
+    },
+    {
+      "name": "nerv-hex-field",
+      "type": "registry:component",
+      "title": "Hex Field",
+      "description": "Interactive high-DPI Canvas A.T. Field monitor supporting holding, neutralizing, breaching, spreading, and background modes.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-connectors",
+      "type": "registry:component",
+      "title": "Synapse Connectors",
+      "description": "Full 95-plate Evangelion A10 neural synapse schematic with slanted herringbone banks, binary K-bus addresses, ABSOLUTE-LINE / BORDER-LINE barrier, and optional strip layout.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-emergency-hex",
+      "type": "registry:component",
+      "title": "Emergency Hex",
+      "description": "Flat-top hexagonal emergency tile with ▲, bold label, Japanese subtitle, and ▼.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-emergency-takeover",
+      "type": "registry:block",
+      "title": "Emergency Takeover",
+      "description": "Full-screen honeycomb takeover of EmergencyHex tiles sweeping on in geometric waves with Escape dismissal.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-emergency-hex.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-button.json"
+      ]
+    },
+    {
+      "name": "nerv-alert-flash",
+      "type": "registry:component",
+      "title": "Alert Flash",
+      "description": "Kinetic alarm marquee band with opposing hazard chevron tapes and WCAG 2.3.1 hard 3 Hz strobe clamp.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-button.json"
+      ]
+    },
+    {
+      "name": "nerv-topo-map",
+      "type": "registry:block",
+      "title": "3D Topographic Map",
+      "description": "Interactive 3D topographic wireframe and marching-squares contour map built on Three.js with orbit/zoom and 5-theme skins.",
+      "dependencies": [
+        "three"
+      ],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-system-map",
+      "type": "registry:block",
+      "title": "System Map",
+      "description": "Dual-mode MAGI Triad consensus slab screen and multi-group cluster / AI agent fleet topology map.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-badge.json"
+      ]
+    },
+    {
+      "name": "nerv-logic-flow",
+      "type": "registry:block",
+      "title": "Logic Flow",
+      "description": "Pannable register-stack graph built on @xyflow/react with stepped red intrusion cascade.",
+      "dependencies": [
+        "@xyflow/react"
+      ],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-button.json"
+      ]
+    },
+    {
+      "name": "nerv-surveillance-wall",
+      "type": "registry:component",
+      "title": "Surveillance Wall",
+      "description": "Multi-camera intercept wall with procedural Canvas signal/noise synthesis, video/image support, and feed focus.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-monitor-overlay",
+      "type": "registry:component",
+      "title": "Monitor Overlay",
+      "description": "Token-driven optical framing rails, corner brackets, and scan sweep overlay.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-targeting-reticle",
+      "type": "registry:component",
+      "title": "Targeting Reticle",
+      "description": "Interactive optical crosshair computing azimuth, elevation, range, and click-to-lock state.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-terminal-console",
+      "type": "registry:component",
+      "title": "Terminal Console",
+      "description": "Interactive REPL command terminal and streaming log console with keyboard history.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-title-screen",
+      "type": "registry:component",
+      "title": "Title Screen",
+      "description": "Ceremonial 4:3 typographic episode/finale title-card stage with cqw scaling across all 5 themes.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-seele-monolith",
+      "type": "registry:component",
+      "title": "Seele Monolith",
+      "description": "SOUND ONLY council monolith with beat-synchronized acoustic equalizer bars.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-status-stamp",
+      "type": "registry:component",
+      "title": "Status Stamp",
+      "description": "Angled double-framed tactical approval, refusal, and classification stamp.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-unit-dossier",
+      "type": "registry:component",
+      "title": "Unit Dossier",
+      "description": "Structured operator and unit dossier card with code plate, sync meter, and key-value telemetry.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-badge.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-progress.json"
+      ]
+    },
+    {
+      "name": "nerv-wireframe-loader",
+      "type": "registry:component",
+      "title": "Wireframe Loader",
+      "description": "Zero-dependency 3D perspective-projected Canvas wireframe loader (octahedron, cube, prism).",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-pattern-spectrum",
+      "type": "registry:component",
+      "title": "Pattern Spectrum",
+      "description": "Blood Type spectral wavelength analyzer (PATTERN: BLUE/ORANGE/RED/GREEN) with human baseline trace and LIVE camera plaque.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-plug-depth-gauge",
+      "type": "registry:component",
+      "title": "Plug Depth Gauge",
+      "description": "Entry plug vertical depth ladder (+20 to -∞), destabilizing Ego Border harmonic monitor, and vertical scrolling lifelines ECG.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-dummy-override",
+      "type": "registry:component",
+      "title": "Dummy Override & Code 666",
+      "description": "Dual-mode Dummy System cascading takeover matrix (Ep. 18-19) and End of Evangelion MAGI Type-666 5-node firewall defense.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-button.json"
+      ]
+    },
+    {
+      "name": "nerv-helix-monitor",
+      "type": "registry:component",
+      "title": "Helix Monitor",
+      "description": "3D perspective-projected rotating A10 nerve / DNA double helix monitor with depth-shaded base pairs and contamination highlights.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-launch-sequence",
+      "type": "registry:component",
+      "title": "Launch Sequence",
+      "description": "Vertical linked-rail catapult launch checklist with sequential lock releases and segmented battery-cell reserve strips.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-button.json"
+      ]
+    },
+    {
+      "name": "nerv-sealing-glyphs",
+      "type": "registry:component",
+      "title": "Sealing Glyphs",
+      "description": "Rebuild Angel-Sealing Hex Glyphs generator supporting warding strip, monolithic Hex Pillars, and holographic DSS Choker ring.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "nerv-anti-l-barrier",
+      "type": "registry:component",
+      "title": "Anti-L Barrier",
+      "description": "Rebuild 3.0+1.01 Paris Operation hexagonal purification radar converting Core-ized crimson terrain into WILLE safe space.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-button.json"
+      ]
+    },
+    {
+      "name": "nerv-limiter-release",
+      "type": "registry:component",
+      "title": "Limiter Release",
+      "description": "Rebuild 2.22/3.33 Beast Mode & Code 777 articulated inhibitor rod ejection deck with overload escalation toward 400%.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-button.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-segmented-control.json"
+      ]
+    },
+    {
+      "name": "nerv-wunder-hud",
+      "type": "registry:component",
+      "title": "Wunder AR HUD",
+      "description": "Rebuild 3.33/3.0+1.01 AAA Wunder spherical AR bridge HUD with pitch/roll artificial horizon, altitude/Mach ladders, and NHG fleet strip.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-button.json"
+      ]
+    },
+    {
+      "name": "nerv-post",
+      "type": "registry:lib",
+      "title": "GPU Post-Processing Layer",
+      "description": "Zero-plugin WebGPU (WGSL) -> WebGL2 (GLSL ES 3.00) -> Canvas 2D selective bloom, film grain, optical vignette, and CRT fringe post-processing overlay.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+      ]
+    },
+    {
+      "name": "magi-consensus-block",
+      "type": "registry:block",
+      "title": "MAGI Consensus Block",
+      "description": "Interactive MAGI Triad consensus slabs paired with LogicFlow intrusion cascade, REPL TerminalConsole, and StatusStamp.",
+      "dependencies": [
+        "@mdrbx/nerv-ui",
+        "@xyflow/react"
+      ],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-system-map.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-logic-flow.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-terminal-console.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-status-stamp.json"
+      ]
+    },
+    {
+      "name": "tactical-topo-block",
+      "type": "registry:block",
+      "title": "Tactical 3D Topo Block",
+      "description": "3D Three.js TopoMap radar paired with TargetingReticle, Gauge, StatTile, and perimeter LevelBars.",
+      "dependencies": [
+        "@mdrbx/nerv-ui",
+        "three"
+      ],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-topo-map.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-targeting-reticle.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-gauge.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-level-bars.json"
+      ]
+    },
+    {
+      "name": "surveillance-deck-block",
+      "type": "registry:block",
+      "title": "Surveillance Deck Block",
+      "description": "Multi-feed SurveillanceWall framed by MonitorOverlay with AlertFlash marquee, Countdown timer, and StatusPlate channels.",
+      "dependencies": [
+        "@mdrbx/nerv-ui"
+      ],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-surveillance-wall.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-monitor-overlay.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-alert-flash.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-countdown.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-status-plate.json"
+      ]
+    },
+    {
+      "name": "agent-ops-block",
+      "type": "registry:block",
+      "title": "AI Agent Ops Block",
+      "description": "Autonomous AI agent fleet monitor combining SystemMap fleet topology, token AreaChart, KPI StatTiles, and sortable DataGrid v2.",
+      "dependencies": [
+        "@mdrbx/nerv-ui"
+      ],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-system-map.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-area-chart.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-stat-tile.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-data-grid.json"
+      ]
+    },
+    {
+      "name": "auth-terminal-block",
+      "type": "registry:block",
+      "title": "Auth Clearance Terminal Block",
+      "description": "Zero-trust operator authentication terminal with accessible native labels, validation, Progress handshake, ClassifiedOverlay, and StatusStamp.",
+      "dependencies": [
+        "@mdrbx/nerv-ui"
+      ],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-input.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-checkbox.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-button.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-progress.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-classified-overlay.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-status-stamp.json"
+      ]
+    },
+    {
+      "name": "incident-warroom-block",
+      "type": "registry:block",
+      "title": "Incident Command War-Room Block",
+      "description": "Crisis response block uniting EmergencyBanner, interactive HexField, PhaseStatusStack, LevelBars, Connectors, and EmergencyTakeover.",
+      "dependencies": [
+        "@mdrbx/nerv-ui"
+      ],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-emergency-banner.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-hex-field.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-phase-status-stack.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-level-bars.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-connectors.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-emergency-takeover.json"
+      ]
+    },
+    {
+      "name": "nerv-all",
+      "type": "registry:block",
+      "title": "NERV-UI Complete Suite",
+      "description": "Meta-item installing the entire NERV-UI v2.0 foundation, all 70+ components, GPU post-processing layer, and 7 composite blocks.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-button.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-input.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-textarea.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-checkbox.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-switch.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-radio-group.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-slider.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-segmented-control.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-toggle-group.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-select.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-combobox.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-file-upload.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-card.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-badge.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-accordion.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-collapsible.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-tabs.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-breadcrumb.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-pagination.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-stepper.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-divider.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-skeleton.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-emergency-banner.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-dialog.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-alert-dialog.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-drawer.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-popover.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-tooltip.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-dropdown-menu.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-toast.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-command-palette.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-classified-overlay.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-stat-tile.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-status-plate.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-progress.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-meter.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-level-bars.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-phase-status-stack.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-gradient-status-bar.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-bar-chart.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-line-chart.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-area-chart.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-gauge.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-pie-chart.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-seven-segment.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-countdown.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-data-grid.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-sync-model.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-phase-plot.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-scope.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-offset-strips.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-waveform.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-sync-block.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-hex-field.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-connectors.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-emergency-hex.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-emergency-takeover.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-alert-flash.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-topo-map.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-system-map.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-logic-flow.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-surveillance-wall.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-monitor-overlay.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-targeting-reticle.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-terminal-console.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-title-screen.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-seele-monolith.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-status-stamp.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-unit-dossier.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-wireframe-loader.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-pattern-spectrum.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-plug-depth-gauge.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-dummy-override.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-helix-monitor.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-launch-sequence.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-sealing-glyphs.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-anti-l-barrier.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-limiter-release.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-wunder-hud.json",
+        "https://mdrbx.github.io/nerv-ui/r/nerv-post.json",
+        "https://mdrbx.github.io/nerv-ui/r/magi-consensus-block.json",
+        "https://mdrbx.github.io/nerv-ui/r/tactical-topo-block.json",
+        "https://mdrbx.github.io/nerv-ui/r/surveillance-deck-block.json",
+        "https://mdrbx.github.io/nerv-ui/r/agent-ops-block.json",
+        "https://mdrbx.github.io/nerv-ui/r/auth-terminal-block.json",
+        "https://mdrbx.github.io/nerv-ui/r/incident-warroom-block.json"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,521 @@
+/* ==========================================================================
+   NERV-UI v2.0 — Phase 1 Overlay Primitives & Portal Scope (Strictly Scoped)
+   ========================================================================== */
+
+/* Transparent token-carrying wrapper for Base UI Portals mounted on document.body */
+.nerv-shell.nerv-portal-scope {
+  position: static;
+  isolation: auto;
+  background: transparent;
+  pointer-events: none;
+}
+
+/* ── Shared Modal Backdrop ── */
+.nerv-shell .nerv-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: var(--nerv-overlay);
+  pointer-events: auto;
+  transition: opacity var(--nerv-dur-med) var(--nerv-ease-out);
+}
+
+.nerv-shell .nerv-backdrop[data-starting-style],
+.nerv-shell .nerv-backdrop[data-ending-style] {
+  opacity: 0;
+}
+
+/* ── Dialog & AlertDialog ── */
+.nerv-shell .nerv-dialog-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 1010;
+  width: min(calc(100vw - 2rem), 34rem);
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  transform: translate(-50%, -50%);
+  border: 2px solid var(--_tone, var(--nerv-border-strong));
+  background: var(--nerv-bg-elevated);
+  color: var(--nerv-ink);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), var(--_tone-glow, var(--nerv-glow));
+  pointer-events: auto;
+  transition:
+    opacity var(--nerv-dur-med) var(--nerv-ease-out),
+    transform var(--nerv-dur-med) var(--nerv-ease-out);
+}
+
+.nerv-shell .nerv-dialog-popup[data-starting-style],
+.nerv-shell .nerv-dialog-popup[data-ending-style] {
+  opacity: 0;
+  transform: translate(-50%, calc(-50% + 10px)) scale(0.97);
+}
+
+.nerv-shell .nerv-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nerv-space-3);
+  padding: var(--nerv-space-3) var(--nerv-space-4);
+  border-bottom: 1px solid var(--nerv-border-soft);
+  background: var(--nerv-surface-2);
+}
+
+.nerv-shell .nerv-dialog-title {
+  margin: 0;
+  font-family: var(--nerv-font-label);
+  font-size: var(--nerv-text-sm);
+  font-weight: 700;
+  letter-spacing: var(--nerv-track-label);
+  text-transform: uppercase;
+  color: var(--_tone, var(--nerv-accent));
+}
+
+.nerv-shell .nerv-dialog-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--nerv-border-soft);
+  background: transparent;
+  color: var(--nerv-ink-muted);
+  font-family: var(--nerv-font-mono);
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nerv-shell .nerv-dialog-close:hover {
+    border-color: var(--nerv-accent);
+    color: var(--nerv-accent);
+  }
+}
+
+.nerv-shell .nerv-dialog-desc {
+  margin: 0 0 var(--nerv-space-3);
+  font-family: var(--nerv-font-mono);
+  font-size: var(--nerv-text-xs);
+  color: var(--nerv-ink-muted);
+}
+
+.nerv-shell .nerv-dialog-body {
+  padding: var(--nerv-space-4);
+}
+
+.nerv-shell .nerv-dialog-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--nerv-space-2);
+  padding: var(--nerv-space-3) var(--nerv-space-4);
+  border-top: 1px solid var(--nerv-border-soft);
+  background: var(--nerv-surface-2);
+}
+
+/* ── Drawer (Tactical Side/Bottom Bay) ── */
+.nerv-shell .nerv-drawer-popup {
+  position: fixed;
+  z-index: 1010;
+  display: flex;
+  flex-direction: column;
+  background: var(--nerv-bg-elevated);
+  color: var(--nerv-ink);
+  border: 1px solid var(--nerv-border-strong);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58), var(--nerv-glow);
+  pointer-events: auto;
+  transition:
+    transform var(--nerv-dur-med) var(--nerv-ease-out),
+    opacity var(--nerv-dur-med) var(--nerv-ease-out);
+}
+
+.nerv-shell .nerv-drawer-popup[data-side="right"] {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(100vw, 26rem);
+  border-right: 0;
+  border-top: 0;
+  border-bottom: 0;
+}
+
+.nerv-shell .nerv-drawer-popup[data-side="right"][data-starting-style],
+.nerv-shell .nerv-drawer-popup[data-side="right"][data-ending-style] {
+  transform: translateX(100%);
+  opacity: 0;
+}
+
+.nerv-shell .nerv-drawer-popup[data-side="left"] {
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(100vw, 26rem);
+  border-left: 0;
+  border-top: 0;
+  border-bottom: 0;
+}
+
+.nerv-shell .nerv-drawer-popup[data-side="left"][data-starting-style],
+.nerv-shell .nerv-drawer-popup[data-side="left"][data-ending-style] {
+  transform: translateX(-100%);
+  opacity: 0;
+}
+
+.nerv-shell .nerv-drawer-popup[data-side="bottom"] {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 80vh;
+  border-bottom: 0;
+  border-left: 0;
+  border-right: 0;
+}
+
+.nerv-shell .nerv-drawer-popup[data-side="bottom"][data-starting-style],
+.nerv-shell .nerv-drawer-popup[data-side="bottom"][data-ending-style] {
+  transform: translateY(100%);
+  opacity: 0;
+}
+
+.nerv-shell .nerv-drawer-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: var(--nerv-space-4);
+}
+
+/* ── Popover ── */
+.nerv-shell .nerv-popover-popup {
+  min-width: 14rem;
+  max-width: min(calc(100vw - 2rem), 24rem);
+  border: 1px solid var(--nerv-border-strong);
+  background: var(--nerv-bg-elevated);
+  color: var(--nerv-ink);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48), var(--nerv-glow);
+  pointer-events: auto;
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--nerv-dur-fast) var(--nerv-ease-out),
+    transform var(--nerv-dur-fast) var(--nerv-ease-out);
+}
+
+.nerv-shell .nerv-popover-popup[data-starting-style],
+.nerv-shell .nerv-popover-popup[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+/* ── Tooltip ── */
+.nerv-shell .nerv-tooltip-popup {
+  max-width: 20rem;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--nerv-accent);
+  background: var(--nerv-bg-elevated);
+  color: var(--nerv-ink-strong);
+  font-family: var(--nerv-font-mono);
+  font-size: var(--nerv-text-2xs);
+  letter-spacing: 0.06em;
+  box-shadow: var(--nerv-glow);
+  pointer-events: none;
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--nerv-dur-fast) var(--nerv-ease-out),
+    transform var(--nerv-dur-fast) var(--nerv-ease-out);
+}
+
+.nerv-shell .nerv-tooltip-popup[data-starting-style],
+.nerv-shell .nerv-tooltip-popup[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+/* ── DropdownMenu ── */
+.nerv-shell .nerv-menu-popup {
+  min-width: 13rem;
+  border: 1px solid var(--nerv-border-strong);
+  background: var(--nerv-bg-elevated);
+  color: var(--nerv-ink);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52), var(--nerv-glow);
+  padding: 0.25rem 0;
+  pointer-events: auto;
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--nerv-dur-fast) var(--nerv-ease-out),
+    transform var(--nerv-dur-fast) var(--nerv-ease-out);
+}
+
+.nerv-shell .nerv-menu-popup[data-starting-style],
+.nerv-shell .nerv-menu-popup[data-ending-style] {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+.nerv-shell .nerv-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nerv-space-4);
+  padding: 0.45rem var(--nerv-space-3);
+  font-family: var(--nerv-font-mono);
+  font-size: var(--nerv-text-xs);
+  color: var(--nerv-ink);
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+}
+
+.nerv-shell .nerv-menu-item[data-highlighted] {
+  background: var(--nerv-surface-hover);
+  color: var(--nerv-ink-strong);
+}
+
+.nerv-shell .nerv-menu-item[data-tone="alert"] {
+  color: var(--nerv-alert-text);
+}
+
+.nerv-shell .nerv-menu-item[data-tone="alert"][data-highlighted] {
+  background: var(--nerv-alert-soft);
+}
+
+.nerv-shell .nerv-menu-item[data-disabled] {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.nerv-shell .nerv-menu-shortcut {
+  font-size: var(--nerv-text-2xs);
+  color: var(--nerv-ink-subtle);
+}
+
+.nerv-shell .nerv-menu-separator {
+  height: 1px;
+  margin: 0.25rem 0;
+  background: var(--nerv-border-soft);
+}
+
+/* ── Toast Viewport & Cards ── */
+.nerv-shell .nerv-toast-viewport {
+  position: fixed;
+  right: var(--nerv-space-4);
+  bottom: var(--nerv-space-4);
+  z-index: 1300;
+  display: flex;
+  flex-direction: column;
+  gap: var(--nerv-space-2);
+  width: min(calc(100vw - 2rem), 23rem);
+  pointer-events: auto;
+}
+
+.nerv-shell .nerv-toast-root {
+  border: 1px solid var(--_tone, var(--nerv-border-strong));
+  border-left: 4px solid var(--_tone, var(--nerv-accent));
+  background: var(--nerv-bg-elevated);
+  color: var(--nerv-ink);
+  padding: var(--nerv-space-3);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), var(--_tone-glow, none);
+  transition:
+    opacity var(--nerv-dur-med) var(--nerv-ease-out),
+    transform var(--nerv-dur-med) var(--nerv-ease-out);
+}
+
+.nerv-shell .nerv-toast-root[data-starting-style],
+.nerv-shell .nerv-toast-root[data-ending-style] {
+  opacity: 0;
+  transform: translateX(18px);
+}
+
+.nerv-shell .nerv-toast-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nerv-space-2);
+}
+
+.nerv-shell .nerv-toast-title {
+  margin: 0;
+  font-family: var(--nerv-font-label);
+  font-size: var(--nerv-text-xs);
+  font-weight: 700;
+  letter-spacing: var(--nerv-track-label);
+  text-transform: uppercase;
+  color: var(--_tone, var(--nerv-accent));
+}
+
+.nerv-shell .nerv-toast-desc {
+  margin: 0.25rem 0 0;
+  font-family: var(--nerv-font-mono);
+  font-size: var(--nerv-text-xs);
+  color: var(--nerv-ink-muted);
+}
+
+/* ── CommandPalette ── */
+.nerv-shell .nerv-command-popup {
+  position: fixed;
+  top: 16%;
+  left: 50%;
+  z-index: 1020;
+  width: min(calc(100vw - 2rem), 38rem);
+  transform: translateX(-50%);
+  border: 2px solid var(--nerv-border-strong);
+  background: var(--nerv-bg-elevated);
+  color: var(--nerv-ink);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), var(--nerv-glow);
+  pointer-events: auto;
+  overflow: hidden;
+  transition:
+    opacity var(--nerv-dur-fast) var(--nerv-ease-out),
+    transform var(--nerv-dur-fast) var(--nerv-ease-out);
+}
+
+.nerv-shell .nerv-command-popup[data-starting-style],
+.nerv-shell .nerv-command-popup[data-ending-style] {
+  opacity: 0;
+  transform: translateX(-50%) translateY(-8px) scale(0.98);
+}
+
+.nerv-shell .nerv-command-search {
+  display: flex;
+  align-items: center;
+  gap: var(--nerv-space-2);
+  padding: var(--nerv-space-3) var(--nerv-space-4);
+  border-bottom: 1px solid var(--nerv-border);
+  background: var(--nerv-surface);
+}
+
+.nerv-shell .nerv-command-input {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--nerv-ink-strong);
+  font-family: var(--nerv-font-mono);
+  font-size: var(--nerv-text-sm);
+  outline: none;
+}
+
+.nerv-shell .nerv-command-list {
+  max-height: 20rem;
+  overflow-y: auto;
+  padding: var(--nerv-space-2) 0;
+}
+
+.nerv-shell .nerv-command-group-label {
+  padding: 0.35rem var(--nerv-space-4) 0.2rem;
+  font-family: var(--nerv-font-label);
+  font-size: var(--nerv-text-2xs);
+  font-weight: 700;
+  letter-spacing: var(--nerv-track-label);
+  text-transform: uppercase;
+  color: var(--nerv-ink-subtle);
+}
+
+.nerv-shell .nerv-command-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nerv-space-3);
+  padding: 0.5rem var(--nerv-space-4);
+  border: 0;
+  background: transparent;
+  color: var(--nerv-ink);
+  font-family: var(--nerv-font-mono);
+  font-size: var(--nerv-text-xs);
+  text-align: left;
+  cursor: pointer;
+}
+
+.nerv-shell .nerv-command-item[data-active="true"] {
+  background: var(--nerv-accent);
+  color: var(--nerv-accent-ink);
+}
+
+.nerv-shell .nerv-command-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.45rem var(--nerv-space-4);
+  border-top: 1px solid var(--nerv-border-soft);
+  background: var(--nerv-surface-2);
+  font-family: var(--nerv-font-mono);
+  font-size: var(--nerv-text-2xs);
+  color: var(--nerv-ink-muted);
+}
+
+/* ── ClassifiedOverlay (Grid-stacked so veil never clips on short content) ── */
+.nerv-shell .nerv-classified {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.nerv-shell .nerv-classified-content,
+.nerv-shell .nerv-classified-veil {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.nerv-shell .nerv-classified-content[data-locked="true"] {
+  filter: blur(6px);
+  user-select: none;
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+.nerv-shell .nerv-classified-veil {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nerv-space-3);
+  min-height: 12.5rem;
+  padding: var(--nerv-space-6) var(--nerv-space-4);
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0px,
+      transparent 12px,
+      var(--_tone-soft, var(--nerv-alert-soft)) 12px,
+      var(--_tone-soft, var(--nerv-alert-soft)) 14px
+    ),
+    var(--nerv-overlay);
+  border: 1px solid var(--_tone, var(--nerv-alert));
+  text-align: center;
+}
+
+.nerv-shell .nerv-classified-stamp {
+  margin-block: 0.35rem;
+  padding: 0.35rem 1.05rem;
+  border: 2px solid var(--_tone, var(--nerv-alert));
+  outline: 1px solid var(--_tone, var(--nerv-alert));
+  outline-offset: -5px;
+  background: var(--nerv-bg);
+  color: var(--_tone, var(--nerv-alert));
+  font-family: var(--nerv-font-display);
+  font-size: clamp(1.15rem, 2.4vw, 1.55rem);
+  line-height: 1.05;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+  max-width: 100%;
+  box-shadow: var(--_tone-glow, var(--nerv-alert-glow));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nerv-shell .nerv-dialog-popup[data-starting-style],
+  .nerv-shell .nerv-dialog-popup[data-ending-style],
+  .nerv-shell .nerv-drawer-popup[data-starting-style],
+  .nerv-shell .nerv-drawer-popup[data-ending-style],
+  .nerv-shell .nerv-popover-popup[data-starting-style],
+  .nerv-shell .nerv-popover-popup[data-ending-style],
+  .nerv-shell .nerv-tooltip-popup[data-starting-style],
+  .nerv-shell .nerv-tooltip-popup[data-ending-style],
+  .nerv-shell .nerv-menu-popup[data-starting-style],
+  .nerv-shell .nerv-menu-popup[data-ending-style],
+  .nerv-shell .nerv-toast-root[data-starting-style],
+  .nerv-shell .nerv-toast-root[data-ending-style],
+  .nerv-shell .nerv-command-popup[data-starting-style],
+  .nerv-shell .nerv-command-popup[data-ending-style] {
+    transform: none !important;
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nerv-card",
+  "type": "registry:component",
+  "title": "Card",
+  "description": "Structural FUI panel supporting chassis, telemetry, monolith, vote, and episode variants.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+  ],
+  "files": [
+    {
+      "path": "components/nerv/components/Card.tsx",
+      "type": "registry:component",
+      "target": "components/nerv/components/Card.tsx",
+      "content": "import { forwardRef, type HTMLAttributes, type ReactNode } from \"react\";\nimport type { NervTone } from \"../theme\";\nimport { cx } from \"../utils/cx\";\n\nexport type CardVariant = \"chassis\" | \"telemetry\" | \"monolith\" | \"vote\" | \"episode\";\n\nexport interface CardProps extends Omit<HTMLAttributes<HTMLDivElement>, \"title\"> {\n  variant?: CardVariant;\n  tone?: NervTone;\n  title?: ReactNode;\n  subtitle?: ReactNode;\n  headerAction?: ReactNode;\n  footer?: ReactNode;\n  bracketed?: boolean;\n}\n\nexport const Card = forwardRef<HTMLDivElement, CardProps>(function Card(\n  {\n    variant = \"chassis\",\n    tone = \"accent\",\n    title,\n    subtitle,\n    headerAction,\n    footer,\n    bracketed = false,\n    className,\n    children,\n    ...rest\n  },\n  ref\n) {\n  const hasHeader = Boolean(title || subtitle || headerAction);\n\n  return (\n    <div\n      ref={ref}\n      data-variant={variant}\n      data-tone={tone}\n      className={cx(\"nerv-card\", bracketed && \"nerv-bracketed\", className)}\n      {...rest}\n    >\n      {hasHeader && (\n        <div className=\"nerv-card-header\">\n          <div className=\"nerv-card-title-group\">\n            {title && <h3 className=\"nerv-card-title\">{title}</h3>}\n            {subtitle && <p className=\"nerv-card-subtitle\">{subtitle}</p>}\n          </div>\n          {headerAction}\n        </div>\n      )}\n      <div className=\"nerv-card-body\">{children}</div>\n      {footer && <div className=\"nerv-card-footer\">{footer}</div>}\n    </div>\n  );\n});\n"
+    }
+  ]
+}

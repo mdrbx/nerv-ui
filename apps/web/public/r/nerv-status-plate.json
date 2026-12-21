@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nerv-status-plate",
+  "type": "registry:component",
+  "title": "Status Plate",
+  "description": "Live-region telemetry state plate that fills on alert and announces updates politely.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+  ],
+  "files": [
+    {
+      "path": "components/nerv/telemetry/StatusPlate.tsx",
+      "type": "registry:component",
+      "target": "components/nerv/telemetry/StatusPlate.tsx",
+      "content": "import { forwardRef, type HTMLAttributes, type ReactNode } from \"react\";\nimport type { NervTone } from \"../theme\";\nimport { cx } from \"../utils/cx\";\n\nexport interface StatusPlateProps extends HTMLAttributes<HTMLDivElement> {\n  label: ReactNode;\n  jpLabel?: string;\n  tone?: NervTone;\n  /** Fill the plate solid; defaults to automatic solid fill when tone is \"alert\". */\n  filled?: boolean;\n  /** ARIA live region politeness; announces telemetry state transitions without interrupting. */\n  live?: \"polite\" | \"assertive\" | \"off\";\n  /** Synchronized beat blink on critical alert states. */\n  blink?: boolean;\n}\n\nconst PLATE_GLYPH: Record<NervTone, string> = {\n  accent: \"■\",\n  nominal: \"●\",\n  warning: \"◆\",\n  alert: \"▲\",\n  info: \"◇\",\n  harmonic: \"◈\",\n  neutral: \"▪\",\n};\n\nexport const StatusPlate = forwardRef<HTMLDivElement, StatusPlateProps>(function StatusPlate(\n  {\n    label,\n    jpLabel,\n    tone = \"nominal\",\n    filled,\n    live = \"polite\",\n    blink = false,\n    className,\n    ...rest\n  },\n  ref\n) {\n  const isFilled = filled ?? tone === \"alert\";\n\n  return (\n    <div\n      ref={ref}\n      role=\"status\"\n      aria-live={live}\n      data-tone={tone}\n      data-filled={isFilled ? \"true\" : \"false\"}\n      data-bloom={isFilled ? \"box\" : undefined}\n      className={cx(\"nerv-status-plate\", blink && \"nerv-blink\", className)}\n      {...rest}\n    >\n      <span aria-hidden=\"true\">{PLATE_GLYPH[tone]}</span>\n      <span>{label}</span>\n      {jpLabel && <span className=\"nerv-status-plate-jp\">{jpLabel}</span>}\n    </div>\n  );\n});\n"
+    }
+  ]
+}

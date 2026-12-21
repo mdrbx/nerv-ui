@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nerv-segmented-control",
+  "type": "registry:component",
+  "title": "Segmented Control",
+  "description": "Single-selection mode switcher built on Base UI ToggleGroup.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+  ],
+  "files": [
+    {
+      "path": "components/nerv/components/SegmentedControl.tsx",
+      "type": "registry:component",
+      "target": "components/nerv/components/SegmentedControl.tsx",
+      "content": "import { forwardRef, useState, type ReactNode } from \"react\";\nimport { ToggleGroup as BaseToggleGroup } from \"@base-ui/react/toggle-group\";\nimport { Toggle as BaseToggle } from \"@base-ui/react/toggle\";\nimport { useNervSfx } from \"../theme\";\nimport { cx } from \"../utils/cx\";\n\nexport interface SegmentedOption {\n  value: string;\n  label: ReactNode;\n  disabled?: boolean;\n}\n\nexport interface SegmentedControlProps {\n  options: SegmentedOption[];\n  value?: string;\n  defaultValue?: string;\n  onValueChange?: (value: string) => void;\n  ariaLabel?: string;\n  fullWidth?: boolean;\n  disabled?: boolean;\n  className?: string;\n}\n\nexport const SegmentedControl = forwardRef<HTMLDivElement, SegmentedControlProps>(\n  function SegmentedControl(\n    {\n      options,\n      value,\n      defaultValue,\n      onValueChange,\n      ariaLabel,\n      fullWidth = false,\n      disabled = false,\n      className,\n    },\n    ref\n  ) {\n    const { play } = useNervSfx();\n    const isControlled = value !== undefined;\n    const fallback = defaultValue ?? options[0]?.value ?? \"\";\n    const [internal, setInternal] = useState(fallback);\n    const active = isControlled ? value : internal;\n\n    return (\n      <BaseToggleGroup\n        ref={ref}\n        multiple={false}\n        value={active ? [active] : []}\n        disabled={disabled}\n        aria-label={ariaLabel}\n        data-full-width={fullWidth ? \"true\" : undefined}\n        className={cx(\"nerv-seg-group\", className)}\n        onValueChange={(nextGroup) => {\n          const next = nextGroup[0];\n          // Segmented controls always keep one active selection\n          if (!next || next === active) return;\n          play(\"select\");\n          if (!isControlled) setInternal(next);\n          onValueChange?.(next);\n        }}\n      >\n        {options.map((opt) => (\n          <BaseToggle\n            key={opt.value}\n            value={opt.value}\n            disabled={disabled || opt.disabled}\n            className=\"nerv-seg-item nerv-pressable\"\n          >\n            {opt.label}\n          </BaseToggle>\n        ))}\n      </BaseToggleGroup>\n    );\n  }\n);\n"
+    }
+  ]
+}

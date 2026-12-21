@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nerv-radio-group",
+  "type": "registry:component",
+  "title": "Radio Group",
+  "description": "Single-choice Base UI radio group with horizontal and vertical layouts.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+  ],
+  "files": [
+    {
+      "path": "components/nerv/components/RadioGroup.tsx",
+      "type": "registry:component",
+      "target": "components/nerv/components/RadioGroup.tsx",
+      "content": "import { forwardRef, useId, type ReactNode } from \"react\";\nimport { RadioGroup as BaseRadioGroup } from \"@base-ui/react/radio-group\";\nimport { Radio as BaseRadio } from \"@base-ui/react/radio\";\nimport { useNervSfx } from \"../theme\";\nimport { cx } from \"../utils/cx\";\n\nexport interface RadioOption {\n  value: string;\n  label: ReactNode;\n  description?: ReactNode;\n  disabled?: boolean;\n}\n\nexport interface RadioGroupProps {\n  label?: string;\n  name?: string;\n  options: RadioOption[];\n  value?: string;\n  defaultValue?: string;\n  orientation?: \"vertical\" | \"horizontal\";\n  disabled?: boolean;\n  onValueChange?: (value: string) => void;\n  className?: string;\n}\n\nexport const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGroup(\n  {\n    label,\n    name,\n    options,\n    value,\n    defaultValue,\n    orientation = \"vertical\",\n    disabled,\n    onValueChange,\n    className,\n  },\n  ref\n) {\n  const labelId = useId();\n  const { play } = useNervSfx();\n\n  return (\n    <div className={cx(\"nerv-field\", className)}>\n      {label && (\n        <span id={labelId} className=\"nerv-field-label\">\n          {label}\n        </span>\n      )}\n      <BaseRadioGroup\n        ref={ref}\n        name={name}\n        value={value}\n        defaultValue={defaultValue}\n        disabled={disabled}\n        aria-labelledby={label ? labelId : undefined}\n        data-orientation={orientation}\n        className=\"nerv-radio-group\"\n        onValueChange={(next) => {\n          play(\"select\");\n          onValueChange?.(String(next));\n        }}\n      >\n        {options.map((opt) => {\n          const itemDisabled = Boolean(disabled || opt.disabled);\n          return (\n            <label\n              key={opt.value}\n              className=\"nerv-radio-row\"\n              data-disabled={itemDisabled ? \"true\" : undefined}\n            >\n              <BaseRadio.Root\n                value={opt.value}\n                disabled={itemDisabled}\n                className=\"nerv-radio\"\n              >\n                <BaseRadio.Indicator className=\"nerv-radio-indicator\" />\n              </BaseRadio.Root>\n              <span className=\"nerv-check-text\">\n                <span className=\"nerv-check-label\">{opt.label}</span>\n                {opt.description && <span className=\"nerv-check-desc\">{opt.description}</span>}\n              </span>\n            </label>\n          );\n        })}\n      </BaseRadioGroup>\n    </div>\n  );\n});\n"
+    }
+  ]
+}

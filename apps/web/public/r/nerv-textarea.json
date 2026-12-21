@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nerv-textarea",
+  "type": "registry:component",
+  "title": "Textarea",
+  "description": "Multiline telemetry textarea with live character count and accessible error announcements.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+  ],
+  "files": [
+    {
+      "path": "components/nerv/components/Textarea.tsx",
+      "type": "registry:component",
+      "target": "components/nerv/components/Textarea.tsx",
+      "content": "import { forwardRef, useId, useState, type TextareaHTMLAttributes } from \"react\";\nimport { cx } from \"../utils/cx\";\n\nexport interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {\n  label?: string;\n  hint?: string;\n  error?: string;\n  showCount?: boolean;\n  wrapperClassName?: string;\n}\n\nexport const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea(\n  {\n    id,\n    label,\n    hint,\n    error,\n    showCount = false,\n    maxLength,\n    value,\n    defaultValue,\n    onChange,\n    disabled,\n    className,\n    wrapperClassName,\n    ...rest\n  },\n  ref\n) {\n  const autoId = useId();\n  const areaId = id ?? autoId;\n  const descId = error || hint ? `${areaId}-desc` : undefined;\n  const isControlled = value !== undefined;\n  const [internal, setInternal] = useState(\n    defaultValue !== undefined ? String(defaultValue) : \"\"\n  );\n  const currentLength = isControlled ? String(value ?? \"\").length : internal.length;\n\n  return (\n    <div className={cx(\"nerv-field\", wrapperClassName)}>\n      {label && (\n        <label htmlFor={areaId} className=\"nerv-field-label\">\n          {label}\n        </label>\n      )}\n      <div\n        className=\"nerv-input-frame\"\n        data-invalid={error ? \"true\" : undefined}\n        data-disabled={disabled ? \"true\" : undefined}\n      >\n        <textarea\n          ref={ref}\n          id={areaId}\n          disabled={disabled}\n          maxLength={maxLength}\n          aria-invalid={error ? true : undefined}\n          aria-describedby={descId}\n          className={cx(\"nerv-textarea\", className)}\n          value={isControlled ? value : internal}\n          onChange={(event) => {\n            if (!isControlled) setInternal(event.target.value);\n            onChange?.(event);\n          }}\n          {...rest}\n        />\n      </div>\n      {(error || hint || showCount) && (\n        <div className=\"nerv-textarea-footer\">\n          {error ? (\n            <span id={descId} className=\"nerv-field-error\" role=\"alert\">\n              <span aria-hidden=\"true\">▲</span>\n              {error}\n            </span>\n          ) : hint ? (\n            <span id={descId} className=\"nerv-field-hint\">\n              {hint}\n            </span>\n          ) : (\n            <span />\n          )}\n          {showCount && (\n            <span className=\"nerv-field-hint\">\n              {currentLength}\n              {maxLength ? ` / ${maxLength}` : \" CHARS\"}\n            </span>\n          )}\n        </div>\n      )}\n    </div>\n  );\n});\n"
+    }
+  ]
+}

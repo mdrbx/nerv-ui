@@ -1,118 +1,28 @@
 {
-  "name": "@mdrbx/nerv-ui",
-  "version": "1.0.8",
-  "description": "Typed React components, examples, and an agent skill for original command-center interfaces inspired by NERV/MAGI aesthetics.",
-  "private": false,
-  "license": "MIT",
-  "author": "mdrbx",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/mdrbx/nerv-ui.git"
-  },
-  "homepage": "https://mdrbx.github.io/nerv-ui",
-  "bugs": {
-    "url": "https://github.com/mdrbx/nerv-ui/issues"
-  },
-  "keywords": [
-    "react",
-    "ui",
-    "component-library",
-    "design-system",
-    "evangelion",
-    "nerv",
-    "nerv-ui",
-    "magi",
-    "brutalist",
-    "cyberpunk",
-    "tailwindcss",
-    "framer-motion",
-    "agent-skills",
-    "claude-code",
-    "codex",
-    "dashboard",
-    "hud"
+  "name": "nerv-ui-monorepo",
+  "private": true,
+  "version": "2.0.0",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
   ],
-  "main": "./dist/index.js",
-  "module": "./dist/index.mjs",
-  "types": "./dist/index.d.ts",
-  "exports": {
-    ".": {
-      "import": {
-        "types": "./dist/index.d.mts",
-        "default": "./dist/index.mjs"
-      },
-      "require": {
-        "types": "./dist/index.d.ts",
-        "default": "./dist/index.js"
-      }
-    },
-    "./tailwind.preset": "./tailwind.preset.js",
-    "./styles.css": "./dist/styles.css"
-  },
-  "files": [
-    "dist/",
-    "tailwind.preset.js",
-    "skills/"
-  ],
-  "sideEffects": false,
-  "publishConfig": {
-    "access": "public",
-    "registry": "https://registry.npmjs.org"
-  },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "build:lib": "tsup",
-    "start": "next start",
-    "lint": "eslint . --max-warnings=0",
-    "type-check": "tsc --noEmit",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage",
+    "dev": "npm run dev --workspace=@nerv-ui/web",
+    "dev:lib": "npm run dev --workspace=@mdrbx/nerv-ui",
+    "build": "npm run build:lib && npm run build:registry && npm run build:llms && npm run build:web",
+    "build:lib": "npm run build --workspace=@mdrbx/nerv-ui",
+    "build:registry": "npm run build --workspace=@nerv-ui/registry",
+    "build:llms": "node scripts/build-llms.mjs",
+    "build:web": "npm run build --workspace=@nerv-ui/web",
+    "type-check": "npm run type-check --workspace=@mdrbx/nerv-ui && npm run type-check --workspace=@nerv-ui/web",
+    "test": "npm run test --workspace=@mdrbx/nerv-ui",
+    "test:watch": "npm run test:watch --workspace=@mdrbx/nerv-ui",
     "check:skill": "node scripts/check-skill-exports.mjs",
     "check:links": "node scripts/check-built-links.mjs",
-    "test:skill": "node scripts/test-skill-install.mjs",
-    "test:skill-react": "npm run build:lib && node scripts/test-skill-react-fixture.mjs",
-    "visibility:report": "powershell -ExecutionPolicy Bypass -File scripts/visibility-report.ps1"
-  },
-  "peerDependencies": {
-    "framer-motion": "^11.0.0 || ^12.0.0",
-    "react": "^18.0.0 || ^19.0.0",
-    "react-dom": "^18.0.0 || ^19.0.0",
-    "tailwindcss": "^3.4.0 || ^4.0.0"
-  },
-  "peerDependenciesMeta": {
-    "tailwindcss": {
-      "optional": true
-    }
-  },
-  "overrides": {
-    "esbuild": "0.28.1"
+    "test:fixture": "node scripts/test-skill-react-fixture.mjs",
+    "clean": "node -e \"const fs=require('fs'); for(const p of ['packages/nerv-ui/dist','apps/web/.next','apps/web/out']){ fs.rmSync(p,{recursive:true,force:true}); }\""
   },
   "devDependencies": {
-    "@mdx-js/loader": "^3.1.1",
-    "@mdx-js/react": "^3.1.1",
-    "@next/mdx": "^16.1.6",
-    "@tailwindcss/postcss": "^4.1.7",
-    "@testing-library/jest-dom": "^6.6.3",
-    "@testing-library/react": "^16.3.0",
-    "@testing-library/user-event": "^14.6.1",
-    "@types/node": "^22.15.21",
-    "@types/react": "^19.1.4",
-    "@types/react-dom": "^19.1.5",
-    "@vitejs/plugin-react": "^5.1.4",
-    "eslint": "^9.27.0",
-    "eslint-config-next": "^15.3.3",
-    "framer-motion": "^12.12.1",
-    "jsdom": "^26.1.0",
-    "next": "^16.2.2",
-    "postcss": "^8.5.6",
-    "prism-react-renderer": "^2.4.1",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "tailwindcss": "^4.1.7",
-    "tsup": "^8.5.1",
-    "typescript": "^5.8.3",
-    "vitest": "^4.1.11"
+    "typescript": "^5.9.3"
   }
 }

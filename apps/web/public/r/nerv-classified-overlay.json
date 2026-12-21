@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nerv-classified-overlay",
+  "type": "registry:component",
+  "title": "Classified Overlay",
+  "description": "Tactical redaction and clearance lock veil with inert focus isolation.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json",
+    "https://mdrbx.github.io/nerv-ui/r/nerv-button.json"
+  ],
+  "files": [
+    {
+      "path": "components/nerv/components/ClassifiedOverlay.tsx",
+      "type": "registry:component",
+      "target": "components/nerv/components/ClassifiedOverlay.tsx",
+      "content": "import { forwardRef, type HTMLAttributes, type ReactNode } from \"react\";\nimport type { NervTone } from \"../theme\";\nimport { Button } from \"./Button\";\nimport { cx } from \"../utils/cx\";\n\nexport interface ClassifiedOverlayProps extends HTMLAttributes<HTMLDivElement> {\n  locked: boolean;\n  classification?: string;\n  reason?: string;\n  tone?: Extract<NervTone, \"alert\" | \"warning\" | \"accent\" | \"neutral\">;\n  unlockLabel?: string;\n  onUnlock?: () => void;\n  children: ReactNode;\n}\n\nexport const ClassifiedOverlay = forwardRef<HTMLDivElement, ClassifiedOverlayProps>(\n  function ClassifiedOverlay(\n    {\n      locked,\n      classification = \"TOP SECRET // MAGI-01\",\n      reason = \"CLEARANCE LEVEL 4 REQUIRED TO INSPECT TELEMETRY\",\n      tone = \"alert\",\n      unlockLabel = \"AUTHENTICATE CLEARANCE\",\n      onUnlock,\n      className,\n      children,\n      ...rest\n    },\n    ref\n  ) {\n    return (\n      <div\n        ref={ref}\n        data-tone={tone}\n        className={cx(\"nerv-classified\", className)}\n        {...rest}\n      >\n        <div\n          className=\"nerv-classified-content\"\n          data-locked={locked ? \"true\" : undefined}\n          aria-hidden={locked || undefined}\n          inert={locked || undefined}\n        >\n          {children}\n        </div>\n\n        {locked && (\n          <div className=\"nerv-classified-veil\" role=\"region\" aria-label={classification}>\n            <div className=\"nerv-classified-stamp\">{classification}</div>\n            {reason && (\n              <p\n                className=\"nerv-type-mono\"\n                style={{\n                  margin: 0,\n                  maxWidth: \"38ch\",\n                  fontSize: \"var(--nerv-text-xs)\",\n                  color: \"var(--nerv-ink)\",\n                }}\n              >\n                {reason}\n              </p>\n            )}\n            {onUnlock && (\n              <Button variant={tone === \"alert\" ? \"danger\" : \"primary\"} size=\"sm\" onClick={onUnlock}>\n                {unlockLabel}\n              </Button>\n            )}\n          </div>\n        )}\n      </div>\n    );\n  }\n);\n"
+    }
+  ]
+}

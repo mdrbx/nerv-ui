@@ -14,25 +14,18 @@ jobs:
       package_version: ${{ steps.validate-release.outputs.package_version }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
 
-      - name: Validate release tag matches package version
+      - name: Validate release tag matches @mdrbx/nerv-ui version
         id: validate-release
         env:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
-          PACKAGE_VERSION=$(node -p "require('./package.json').version")
-          PACKAGE_LOCK_VERSION=$(node -p "require('./package-lock.json').version")
-
+          PACKAGE_VERSION=$(node -p "require('./packages/nerv-ui/package.json').version")
           echo "package_version=$PACKAGE_VERSION" >> "$GITHUB_OUTPUT"
 
-          if [ "$PACKAGE_VERSION" != "$PACKAGE_LOCK_VERSION" ]; then
-            echo "ERROR: package.json version ($PACKAGE_VERSION) does not match package-lock.json version ($PACKAGE_LOCK_VERSION)."
-            exit 1
-          fi
-
           if [ "v$PACKAGE_VERSION" != "$RELEASE_TAG" ]; then
-            echo "ERROR: release tag $RELEASE_TAG does not match package.json version v$PACKAGE_VERSION."
+            echo "ERROR: release tag $RELEASE_TAG does not match packages/nerv-ui/package.json version v$PACKAGE_VERSION."
             exit 1
           fi
 
@@ -44,10 +37,10 @@ jobs:
       id-token: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
 
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v4
         with:
           node-version: "24"
           registry-url: "https://registry.npmjs.org"
@@ -56,18 +49,18 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build library
-        run: npm run build:lib
-
-      - name: Verify dist output
+      - name: Build and verify library
         run: |
-          ls -la dist/
-          test -f dist/index.js || (echo "ERROR: CJS output missing" && exit 1)
-          test -f dist/index.mjs || (echo "ERROR: ESM output missing" && exit 1)
-          test -f dist/index.d.ts || (echo "ERROR: DTS output missing" && exit 1)
+          npm run build:lib
+          npm run test
+          ls -la packages/nerv-ui/dist/
+          test -f packages/nerv-ui/dist/index.js
+          test -f packages/nerv-ui/dist/index.cjs
+          test -f packages/nerv-ui/dist/index.d.ts
+          test -f packages/nerv-ui/dist/styles.css
 
       - name: Publish to npm
-        run: npm publish
+        run: npm publish --workspace=@mdrbx/nerv-ui
 
   publish-github-packages:
     needs: verify-release-version
@@ -77,10 +70,10 @@ jobs:
       packages: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
 
       - name: Setup Node.js for GitHub Packages
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v4
         with:
           node-version: "24"
           registry-url: "https://npm.pkg.github.com"
@@ -93,14 +86,7 @@ jobs:
       - name: Build library
         run: npm run build:lib
 
-      - name: Verify dist output
-        run: |
-          ls -la dist/
-          test -f dist/index.js || (echo "ERROR: CJS output missing" && exit 1)
-          test -f dist/index.mjs || (echo "ERROR: ESM output missing" && exit 1)
-          test -f dist/index.d.ts || (echo "ERROR: DTS output missing" && exit 1)
-
       - name: Publish to GitHub Packages
-        run: npm publish --registry https://npm.pkg.github.com
+        run: npm publish --workspace=@mdrbx/nerv-ui --registry https://npm.pkg.github.com
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

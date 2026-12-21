@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nerv-collapsible",
+  "type": "registry:component",
+  "title": "Collapsible",
+  "description": "Toggleable classified disclosure panel built on Base UI Collapsible.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+  ],
+  "files": [
+    {
+      "path": "components/nerv/components/Collapsible.tsx",
+      "type": "registry:component",
+      "target": "components/nerv/components/Collapsible.tsx",
+      "content": "import { type ReactNode } from \"react\";\nimport { Collapsible as BaseCollapsible } from \"@base-ui/react/collapsible\";\nimport { useNervSfx } from \"../theme\";\nimport { cx } from \"../utils/cx\";\n\nexport interface CollapsibleProps {\n  title: ReactNode;\n  code?: string;\n  open?: boolean;\n  defaultOpen?: boolean;\n  disabled?: boolean;\n  onOpenChange?: (open: boolean) => void;\n  children: ReactNode;\n  className?: string;\n}\n\nexport function Collapsible({\n  title,\n  code,\n  open,\n  defaultOpen = false,\n  disabled,\n  onOpenChange,\n  children,\n  className,\n}: CollapsibleProps) {\n  const { play } = useNervSfx();\n\n  return (\n    <BaseCollapsible.Root\n      open={open}\n      defaultOpen={defaultOpen}\n      disabled={disabled}\n      className={cx(\"nerv-collapsible\", className)}\n      onOpenChange={(next) => {\n        play(\"cut\");\n        onOpenChange?.(next);\n      }}\n    >\n      <BaseCollapsible.Trigger className=\"nerv-collapsible-trigger nerv-pressable-wide\">\n        <span style={{ display: \"inline-flex\", alignItems: \"center\", gap: \"0.6rem\" }}>\n          {code && (\n            <span className=\"nerv-type-mono\" style={{ fontSize: \"var(--nerv-text-2xs)\", color: \"var(--nerv-ink-subtle)\" }}>\n              {code}\n            </span>\n          )}\n          <span>{title}</span>\n        </span>\n        <span className=\"nerv-accordion-chevron\" aria-hidden=\"true\">\n          ▸\n        </span>\n      </BaseCollapsible.Trigger>\n      <BaseCollapsible.Panel className=\"nerv-collapsible-panel\">\n        <div className=\"nerv-collapsible-panel-inner\">{children}</div>\n      </BaseCollapsible.Panel>\n    </BaseCollapsible.Root>\n  );\n}\n"
+    }
+  ]
+}

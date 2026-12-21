@@ -1,0 +1,145 @@
+{
+  "name": "@mdrbx/nerv-ui",
+  "version": "2.0.0",
+  "description": "Multi-theme, zero-Tailwind React FUI & command-center design system with accessible Base UI primitives, real-time telemetry instruments, unified clock, Web Audio SFX, and GPU post-processing.",
+  "license": "MIT",
+  "author": "mdrbx",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mdrbx/nerv-ui.git",
+    "directory": "packages/nerv-ui"
+  },
+  "homepage": "https://mdrbx.github.io/nerv-ui",
+  "bugs": {
+    "url": "https://github.com/mdrbx/nerv-ui/issues"
+  },
+  "keywords": [
+    "react",
+    "ui",
+    "component-library",
+    "design-system",
+    "evangelion",
+    "nerv",
+    "nerv-ui",
+    "fui",
+    "hud",
+    "telemetry",
+    "dashboard",
+    "base-ui",
+    "shadcn",
+    "webgpu",
+    "web-audio"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./server": {
+      "types": "./dist/server/index.d.ts",
+      "import": "./dist/server/index.js",
+      "require": "./dist/server/index.cjs"
+    },
+    "./telemetry": {
+      "types": "./dist/telemetry/index.d.ts",
+      "import": "./dist/telemetry/index.js",
+      "require": "./dist/telemetry/index.cjs"
+    },
+    "./3d": {
+      "types": "./dist/three/index.d.ts",
+      "import": "./dist/three/index.js",
+      "require": "./dist/three/index.cjs"
+    },
+    "./flow": {
+      "types": "./dist/flow/index.d.ts",
+      "import": "./dist/flow/index.js",
+      "require": "./dist/flow/index.cjs"
+    },
+    "./post": {
+      "types": "./dist/post/index.d.ts",
+      "import": "./dist/post/index.js",
+      "require": "./dist/post/index.cjs"
+    },
+    "./clock": {
+      "types": "./dist/clock/index.d.ts",
+      "import": "./dist/clock/index.js",
+      "require": "./dist/clock/index.cjs"
+    },
+    "./sfx": {
+      "types": "./dist/sfx/index.d.ts",
+      "import": "./dist/sfx/index.js",
+      "require": "./dist/sfx/index.cjs"
+    },
+    "./skins": {
+      "types": "./dist/theme/skins.d.ts",
+      "import": "./dist/theme/skins.js",
+      "require": "./dist/theme/skins.cjs"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./themes/original.css": "./dist/themes/original.css",
+    "./themes/modern.css": "./dist/themes/modern.css",
+    "./themes/mono.css": "./dist/themes/mono.css",
+    "./themes/wille.css": "./dist/themes/wille.css",
+    "./themes/blueprint.css": "./dist/themes/blueprint.css"
+  },
+  "files": [
+    "dist/"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "scripts": {
+    "dev": "tsup --watch",
+    "build": "tsup && node scripts/build-css.mjs",
+    "build:css": "node scripts/build-css.mjs",
+    "type-check": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.9.0"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0",
+    "three": ">=0.165.0",
+    "@xyflow/react": "^12.0.0 || ^13.0.0"
+  },
+  "peerDependenciesMeta": {
+    "three": {
+      "optional": true
+    },
+    "@xyflow/react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^22.15.21",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@xyflow/react": "^13.1.0",
+    "axe-core": "^4.10.3",
+    "jsdom": "^26.1.0",
+    "lightningcss": "^1.33.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "three": "^0.187.0",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

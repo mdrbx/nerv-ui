@@ -1,181 +1,69 @@
-# `> DESIGN_TOKEN_SPECIFICATION`
+# NERV-UI v2.0 // Design Tokens & Scoped CSS Architecture
 
-```
-╔══════════════════════════════════════════════════════════╗
-║  NERV TECHNICAL DOCUMENTATION — VISUAL SYSTEMS          ║
-║  NERV-UI Design Tokens — Color, Typography & Animation     ║
-╚══════════════════════════════════════════════════════════╝
-```
+NERV-UI v2.0 ships a standalone stylesheet (`@mdrbx/nerv-ui/styles.css`) compiled by LightningCSS, with no Tailwind CSS or runtime CSS-in-JS required.
 
-All design tokens are defined in `src/app/globals.css` using Tailwind CSS 4's `@theme` block. This makes them available both as CSS custom properties and as Tailwind utility classes.
+Every selector in the stylesheet is strictly scoped under `.nerv-shell` (enforced by automated tests in `packages/nerv-ui/src/styles/styles.scoping.test.ts`), guaranteeing zero global resets and zero leakage into host application styles.
 
 ---
 
-## `> COLOR_SYSTEM`
+## 1. Five Built-In Themes (`data-theme`)
 
-### Core EVA Colors
+Apply via `<NervShell theme="original | modern | mono | wille | blueprint">`, or load an individual theme stylesheet from `@mdrbx/nerv-ui/themes/<name>.css`.
 
-| Token | Hex | Tailwind Class | Usage |
-|-------|-----|----------------|-------|
-| `--color-nerv-black` | `#000000` | `bg-nerv-black` | Primary background, the void |
-| `--color-nerv-red` | `#FF0000` | `text-nerv-red` | Emergency alerts, danger states |
-| `--color-nerv-orange` | `#FF9900` | `text-nerv-orange` | Primary text, UI accents, default |
-| `--color-nerv-green` | `#00FF00` | `text-nerv-green` | Terminal text, grid lines, nominal |
-| `--color-nerv-cyan` | `#00FFFF` | `text-nerv-cyan` | Data readouts, information |
-| `--color-nerv-amber` | `#FFAA00` | `text-nerv-amber` | Warning states |
-| `--color-nerv-white` | `#E0E0E0` | `text-nerv-white` | High-contrast text |
-| `--color-nerv-dark-gray` | `#1A1A1A` | `bg-nerv-dark-gray` | Panel backgrounds |
-| `--color-nerv-mid-gray` | `#333333` | `border-nerv-mid-gray` | Borders, dividers |
-| `--color-nerv-panel` | `#0A0A0A` | `bg-nerv-panel` | Scrollbar track, panels |
-| `--color-nerv-purple` | `#9933FF` | `text-nerv-purple` | Special indicators |
-| `--color-nerv-magenta` | `#FF00FF` | `text-nerv-magenta` | Waveform accents |
-| `--color-nerv-lcd-green` | `#39FF14` | `text-nerv-lcd-green` | LCD displays, timers |
-
-### Semantic Aliases
-
-These aliases map to specific use cases in the interface:
-
-| Token | Hex | Tailwind Class | Semantic Use |
-|-------|-----|----------------|--------------|
-| `--color-bg-base` | `#000000` | `bg-bg-base` | Page background |
-| `--color-alert-red` | `#FF0000` | `border-alert-red` | Emergency borders |
-| `--color-text-orange` | `#FF9900` | `text-text-orange` | Default text color |
-| `--color-grid-green` | `#00FF00` | `border-grid-green` | Normal state borders |
-| `--color-data-blue` | `#00FFFF` | `text-data-blue` | Informational data |
-| `--color-magenta-wave` | `#FF00FF` | `text-magenta-wave` | Waveform B color |
-| `--color-lcd-green` | `#39FF14` | `text-lcd-green` | LCD timer displays |
+| Theme | Palette Character | Color Scheme | Default FX | Halation |
+| --- | --- | --- | --- | --- |
+| `original` | 1995 broadcast obsidian, phosphor amber `#ff9900`, broadcast vermilion `#ff2a1f`, cel-mint `#42e695` | Dark | `css` | On |
+| `modern` | Deep zinc `#09090b`, Geist Sans/Mono, warm architectural gold `#d5b465`, matte crimson `#e0361c` | Dark | `css` | On |
+| `mono` | Zero-chroma archival monochrome `#060606` / `#f4f4f6`, non-color geometric signifiers (`● ▲ ■ ◆`) | Dark | `off` | Off |
+| `wille` | Rebuild tactical naval `#040a14`, electric cyan `#22d3ee`, hot magenta `#f43f8e`, signal green `#34d399` | Dark | `css` | On |
+| `blueprint` | Daylight technical drafting paper `#f5f1e6`, deep Prussian navy ink `#0e2240`, ochre & vermilion ink | Light | `off` | Off |
 
 ---
 
-## `> TYPOGRAPHY`
+## 2. Semantic Color Tokens (`--nerv-*`)
 
-### Font Stacks
+Never hardcode colors inside components. Every React primitive, SVG chart, Canvas skin (`NERV_CANVAS_SKINS`), Three.js mesh, and GPU post-processing profile (`POST_THEME_PROFILES`) reads from this vocabulary:
 
-| Token | Fonts | Tailwind Usage | Role |
-|-------|-------|----------------|------|
-| `--font-nerv-display` | Oswald, Impact, Arial Narrow, system-ui | `font-[var(--font-nerv-display)]` | Section headers, labels, all-caps display |
-| `--font-nerv-mono` | Fira Code, JetBrains Mono, Courier New, monospace | `font-mono` | Terminal output, data readouts, code |
-| `--font-nerv-body` | Barlow Condensed, Arial Narrow, system-ui | Default body font | Body text, descriptions |
-| `--font-nerv-title` | Noto Serif JP, Playfair Display, Georgia, serif | `font-[var(--font-nerv-title)]` | Cinematic title screens |
-
-### Font Loading
-
-Fonts are loaded via Google Fonts CDN in `layout.tsx`:
-
-```html
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Fira+Code:wght@400;500;700&family=Barlow+Condensed:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@400;700;900&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet" />
-```
-
-### Typography Rules
-
-- **All caps everywhere** — `uppercase` + `tracking-[0.2em]` for labels
-- **Tight kerning** on titles — `letter-spacing: -0.04em`, `line-height: 0.85`
-- **No border-radius** — `border-radius: 0 !important` global override
-- **Tabular numbers** — `tabular-nums` on all numeric displays
+| Token Group | Custom Properties |
+| --- | --- |
+| **Surfaces** | `--nerv-bg`, `--nerv-bg-elevated`, `--nerv-surface`, `--nerv-surface-2`, `--nerv-surface-hover`, `--nerv-surface-active`, `--nerv-overlay` |
+| **Ink / Text** | `--nerv-ink`, `--nerv-ink-strong`, `--nerv-ink-muted`, `--nerv-ink-subtle` |
+| **Semantic Tones** | `--nerv-accent`, `--nerv-accent-ink`, `--nerv-accent-soft`, `--nerv-nominal`, `--nerv-nominal-ink`, `--nerv-nominal-soft`, `--nerv-warning`, `--nerv-warning-ink`, `--nerv-warning-soft`, `--nerv-alert`, `--nerv-alert-text`, `--nerv-alert-ink`, `--nerv-alert-soft`, `--nerv-info`, `--nerv-info-ink`, `--nerv-info-soft`, `--nerv-harmonic`, `--nerv-harmonic-soft` |
+| **Structure** | `--nerv-border`, `--nerv-border-strong`, `--nerv-border-soft`, `--nerv-border-width`, `--nerv-radius`, `--nerv-focus-ring`, `--nerv-grid-color` |
+| **Glow / Halation** | `--nerv-accent-glow`, `--nerv-nominal-glow`, `--nerv-warning-glow`, `--nerv-alert-glow`, `--nerv-info-glow`, `--nerv-text-glow` |
 
 ---
 
-## `> UTILITY_CLASSES`
+## 3. Density Scale (`data-density="compact" | "normal" | "comfortable"`)
 
-### Text Glow Effects
+Defined in `packages/nerv-ui/src/styles/tokens.css`:
 
-```css
-.nerv-text-shadow-orange   /* 0 0 4px #FF9900, 0 0 8px rgba(255,153,0,0.3) */
-.nerv-text-shadow-red      /* 0 0 4px #FF0000, 0 0 8px rgba(255,0,0,0.3)   */
-.nerv-text-shadow-green    /* 0 0 4px #00FF00, 0 0 8px rgba(0,255,0,0.3)   */
-.nerv-text-shadow-cyan     /* 0 0 4px #00FFFF, 0 0 8px rgba(0,255,255,0.3) */
-```
-
-### Border Glow Effects
-
-```css
-.nerv-border-glow-orange   /* box-shadow: 0 0 4px rgba(255,153,0,0.3), inset 0 0 4px rgba(255,153,0,0.1) */
-.nerv-border-glow-red      /* box-shadow: 0 0 8px rgba(255,0,0,0.4), inset 0 0 4px rgba(255,0,0,0.1)     */
-```
-
-### Hazard Stripes
-
-```css
-.hazard-stripes           /* Red/transparent diagonal stripes, animated scroll */
-.hazard-stripes-black     /* Red/black diagonal stripes, animated scroll      */
-```
-
-Both use `repeating-linear-gradient(-45deg, ...)` with a continuous `hazard-scroll` animation at 0.5s per cycle.
+- Spacing ramp: `--nerv-space-1`, `--nerv-space-2`, `--nerv-space-3`, `--nerv-space-4`, `--nerv-space-5`, `--nerv-space-6`, `--nerv-space-8`
+- Control heights: `--nerv-control-sm`, `--nerv-control-md`, `--nerv-control-lg`
+- Type scale: `--nerv-text-2xs`, `--nerv-text-xs`, `--nerv-text-sm`, `--nerv-text-base`, `--nerv-text-md`, `--nerv-text-lg`, `--nerv-text-xl`, `--nerv-text-2xl`, `--nerv-text-3xl`
 
 ---
 
-## `> ANIMATIONS`
+## 4. Typography & Motion Tokens
 
-### Keyframe Animations
+- **Fonts (9 slots with fallback stacks)**: `--nerv-font-mincho` (Shippori Mincho B1), `--nerv-font-display` (League Gothic / Geist), `--nerv-font-label` (Barlow Condensed / Geist), `--nerv-font-title`, `--nerv-font-body`, `--nerv-font-mono` (Share Tech Mono / Geist Mono), `--nerv-font-wide` (Archivo), `--nerv-font-type` (Courier Prime).
+- **Unified Motion**: `--nerv-beat: 500ms` (2 Hz master beat), `--nerv-dur-fast: 110ms`, `--nerv-dur-med: 180ms`, `--nerv-dur-slow: 320ms`, `--nerv-ease-out: cubic-bezier(0.23, 1, 0.32, 1)`.
+- **Photosensitivity Guard**: all repeating alert flashes are hard-clamped to `<= 3 Hz` (`NERV_MAX_FLASH_HZ = 3`, WCAG 2.3.1), and all animations suspend under `@media (prefers-reduced-motion: reduce)`.
 
-| Animation | Duration | Description |
-|-----------|----------|-------------|
-| `nerv-flicker` | Irregular | Rapid opacity flicker (CRT malfunction) |
-| `nerv-blink-hard` | Binary | Hard on/off blink (50% duty cycle) |
-| `nerv-pulse` | Smooth | Gentle opacity pulse (1 → 0.6 → 1) |
-| `nerv-glow` | Smooth | Text shadow intensification pulse |
-| `cursor-blink` | Binary | Terminal cursor blink |
-| `typewriter-cursor` | Binary | Typewriter border-color blink |
-| `data-scroll` | Linear | Vertical scroll translate (for data feeds) |
-| `hazard-scroll` | 0.5s | Diagonal stripe movement |
+---
 
-### CRT Scanline Overlay
+## 5. Runtime Custom Overrides & 6th Theme
 
-A global `body::after` pseudo-element applies a subtle scanline effect across the entire viewport:
+You can override tokens inline on `<NervShell tokens={{ "--nerv-accent": "#38bdf8" }}>` or author a complete custom theme in CSS:
 
 ```css
-body::after {
-  background: repeating-linear-gradient(
-    0deg,
-    transparent, transparent 2px,
-    rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px
-  );
+.nerv-shell[data-theme="arctic"] {
+  --nerv-bg: #050a0f;
+  --nerv-surface: #0c1926;
+  --nerv-border: #254b6e;
+  --nerv-accent: #38bdf8;
+  --nerv-nominal: #34d399;
+  --nerv-alert: #fb7185;
+  --nerv-ink: #e2f1ff;
 }
 ```
-
-### Reduced Motion
-
-All animations are disabled when `prefers-reduced-motion: reduce` is active:
-
-```css
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-  body::after { display: none; }
-}
-```
-
----
-
-## `> GLOBAL_STYLES`
-
-### Selection Colors
-
-```css
-::selection {
-  background: #FF9900;
-  color: #000000;
-}
-```
-
-### Scrollbar (WebKit)
-
-```css
-::-webkit-scrollbar        { width: 6px; }
-::-webkit-scrollbar-track  { background: #0A0A0A; border-left: 1px solid #333; }
-::-webkit-scrollbar-thumb  { background: #FF9900; }
-::-webkit-scrollbar-thumb:hover { background: #FF0000; }
-```
-
-### Zero Border Radius
-
-```css
-*, *::before, *::after {
-  border-radius: 0 !important;
-}
-```
-
-This is enforced globally with `!important` to maintain the brutalist aesthetic across all components, including third-party elements.

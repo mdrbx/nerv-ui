@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nerv-pagination",
+  "type": "registry:component",
+  "title": "Pagination",
+  "description": "Accessible tabular page stepper with compact ellipsis.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+  ],
+  "files": [
+    {
+      "path": "components/nerv/components/Pagination.tsx",
+      "type": "registry:component",
+      "target": "components/nerv/components/Pagination.tsx",
+      "content": "import { useNervSfx } from \"../theme\";\nimport { cx } from \"../utils/cx\";\n\nexport interface PaginationProps {\n  page: number;\n  totalPages: number;\n  onPageChange: (page: number) => void;\n  siblingCount?: number;\n  className?: string;\n}\n\nfunction buildPages(current: number, total: number, siblings: number): Array<number | \"...\"> {\n  if (total <= 5 + siblings * 2) {\n    return Array.from({ length: total }, (_, i) => i + 1);\n  }\n  const pages: Array<number | \"...\"> = [1];\n  const left = Math.max(2, current - siblings);\n  const right = Math.min(total - 1, current + siblings);\n\n  if (left > 2) pages.push(\"...\");\n  for (let p = left; p <= right; p += 1) pages.push(p);\n  if (right < total - 1) pages.push(\"...\");\n  pages.push(total);\n  return pages;\n}\n\nexport function Pagination({\n  page,\n  totalPages,\n  onPageChange,\n  siblingCount = 1,\n  className,\n}: PaginationProps) {\n  const { play } = useNervSfx();\n  const safeTotal = Math.max(1, totalPages);\n  const safePage = Math.max(1, Math.min(safeTotal, page));\n  const items = buildPages(safePage, safeTotal, siblingCount);\n\n  const go = (next: number) => {\n    if (next < 1 || next > safeTotal || next === safePage) return;\n    play(\"click\");\n    onPageChange(next);\n  };\n\n  return (\n    <nav aria-label=\"Pagination\" className={cx(\"nerv-pagination\", className)}>\n      <button\n        type=\"button\"\n        className=\"nerv-page-btn nerv-pressable\"\n        disabled={safePage <= 1}\n        aria-label=\"Prev page\"\n        onClick={() => go(safePage - 1)}\n      >\n        <span aria-hidden=\"true\">◀</span> PREV\n      </button>\n\n      {items.map((item, idx) =>\n        item === \"...\" ? (\n          <span key={`e-${idx}`} className=\"nerv-page-ellipsis\" aria-hidden=\"true\">\n            ···\n          </span>\n        ) : (\n          <button\n            key={item}\n            type=\"button\"\n            className=\"nerv-page-btn nerv-pressable\"\n            aria-current={item === safePage ? \"page\" : undefined}\n            onClick={() => go(item)}\n          >\n            {String(item).padStart(2, \"0\")}\n          </button>\n        )\n      )}\n\n      <button\n        type=\"button\"\n        className=\"nerv-page-btn nerv-pressable\"\n        disabled={safePage >= safeTotal}\n        aria-label=\"Next page\"\n        onClick={() => go(safePage + 1)}\n      >\n        NEXT <span aria-hidden=\"true\">▶</span>\n      </button>\n    </nav>\n  );\n}\n"
+    }
+  ]
+}

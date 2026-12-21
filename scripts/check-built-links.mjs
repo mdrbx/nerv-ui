@@ -2,11 +2,11 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, extname, join, relative, resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
-const output = join(root, "out");
+const output = join(root, "apps/web/out");
 const basePath = "/nerv-ui";
 
 if (!existsSync(output)) {
-  throw new Error("Static output is missing. Run `npm run build` before `npm run check:links`.");
+  throw new Error("Static output apps/web/out is missing. Run `npm run build:web` first.");
 }
 
 function walk(directory) {
@@ -59,4 +59,4 @@ if (failures.length > 0) {
   throw new Error(`Broken internal links:\n${[...new Set(failures)].join("\n")}`);
 }
 
-console.log(`Validated ${checked} internal links across ${htmlFiles.length} exported HTML pages.`);
+console.log(`✓ Validated ${checked} internal links across ${htmlFiles.length} exported HTML pages.`);

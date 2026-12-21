@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "magi-consensus-block",
+  "type": "registry:block",
+  "title": "MAGI Consensus Block",
+  "description": "Interactive MAGI Triad consensus slabs paired with LogicFlow intrusion cascade, REPL TerminalConsole, and StatusStamp.",
+  "dependencies": [
+    "@mdrbx/nerv-ui",
+    "@xyflow/react"
+  ],
+  "registryDependencies": [
+    "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json",
+    "https://mdrbx.github.io/nerv-ui/r/nerv-system-map.json",
+    "https://mdrbx.github.io/nerv-ui/r/nerv-logic-flow.json",
+    "https://mdrbx.github.io/nerv-ui/r/nerv-terminal-console.json",
+    "https://mdrbx.github.io/nerv-ui/r/nerv-status-stamp.json"
+  ],
+  "files": [
+    {
+      "path": "components/nerv/blocks/MagiConsensusBlock.tsx",
+      "type": "registry:component",
+      "target": "components/nerv/blocks/MagiConsensusBlock.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport {\n  Badge,\n  Button,\n  Card,\n  StatusStamp,\n  SystemMap,\n  TerminalConsole,\n  type TriadNode,\n  type TriadVoteState,\n} from \"@mdrbx/nerv-ui\";\nimport { LogicFlow } from \"@mdrbx/nerv-ui/flow\";\n\nconst INITIAL_TRIAD: TriadNode[] = [\n  { id: \"balthasar\", name: \"BALTHASAR-2\", role: \"MOTHER\", state: \"accepted\" },\n  { id: \"melchior\", name: \"MELCHIOR-1\", role: \"SCIENTIST\", state: \"accepted\" },\n  { id: \"casper\", name: \"CASPER-3\", role: \"WOMAN\", state: \"computing\" },\n];\n\nexport function MagiConsensusBlock() {\n  const [nodes, setNodes] = useState<TriadNode[]>(INITIAL_TRIAD);\n\n  const accepted = nodes.filter((n) => n.state === \"accepted\").length;\n  const rejected = nodes.filter((n) => n.state === \"rejected\" || n.state === \"breached\").length;\n  const verdict = accepted >= 2 ? \"APPROVED\" : rejected >= 2 ? \"REFUSED\" : \"DELIBERATING\";\n\n  const handleVote = (id: string, nextState: TriadVoteState) => {\n    setNodes((prev) => prev.map((n) => (n.id === id ? { ...n, state: nextState } : n)));\n  };\n\n  return (\n    <div style={{ display: \"grid\", gridTemplateColumns: \"repeat(auto-fit, minmax(320px, 1fr))\", gap: \"var(--nerv-space-4)\" }}>\n      <Card\n        title=\"MAGI SUPERCOMPUTER CONSENSUS // 三賢人合議\"\n        subtitle=\"Click any triad slab to cycle its vote state\"\n        headerAction={\n          <div style={{ display: \"flex\", gap: \"var(--nerv-space-2)\", alignItems: \"center\" }}>\n            <Badge tone={verdict === \"APPROVED\" ? \"nominal\" : verdict === \"REFUSED\" ? \"alert\" : \"warning\"}>\n              {verdict} ({accepted}/3)\n            </Badge>\n            <Button size=\"sm\" variant=\"ghost\" onClick={() => setNodes(INITIAL_TRIAD)}>\n              RESET\n            </Button>\n          </div>\n        }\n      >\n        <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"var(--nerv-space-4)\" }}>\n          <SystemMap mode=\"triad\" triadNodes={nodes} interactive onTriadVoteChange={handleVote} />\n          <div style={{ display: \"flex\", justifyContent: \"space-between\", alignItems: \"center\", gap: \"var(--nerv-space-3)\" }}>\n            <TerminalConsole maxHeight={160} style={{ flex: 1 }} />\n            <StatusStamp\n              text={verdict}\n              tone={verdict === \"APPROVED\" ? \"nominal\" : verdict === \"REFUSED\" ? \"alert\" : \"warning\"}\n              rotateDeg={-6}\n            />\n          </div>\n        </div>\n      </Card>\n\n      <LogicFlow height={420} />\n    </div>\n  );\n}\n"
+    }
+  ]
+}

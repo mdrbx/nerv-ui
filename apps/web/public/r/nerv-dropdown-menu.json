@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nerv-dropdown-menu",
+  "type": "registry:component",
+  "title": "Dropdown Menu",
+  "description": "Anchored keyboard-navigable action menu built on Base UI Menu.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+  ],
+  "files": [
+    {
+      "path": "components/nerv/components/DropdownMenu.tsx",
+      "type": "registry:component",
+      "target": "components/nerv/components/DropdownMenu.tsx",
+      "content": "import { Fragment, isValidElement, type ReactNode } from \"react\";\nimport { Menu as BaseMenu } from \"@base-ui/react/menu\";\nimport { NervPortalScope } from \"../shell\";\nimport { useNervSfx } from \"../theme\";\nimport { cx } from \"../utils/cx\";\n\nexport interface DropdownMenuItem {\n  id: string;\n  label: ReactNode;\n  shortcut?: string;\n  tone?: \"default\" | \"alert\";\n  disabled?: boolean;\n  separatorBefore?: boolean;\n  onSelect?: () => void;\n}\n\nexport interface DropdownMenuProps {\n  trigger: ReactNode;\n  items: DropdownMenuItem[];\n  side?: \"top\" | \"bottom\" | \"left\" | \"right\";\n  align?: \"start\" | \"center\" | \"end\";\n  className?: string;\n}\n\nexport function DropdownMenu({\n  trigger,\n  items,\n  side = \"bottom\",\n  align = \"start\",\n  className,\n}: DropdownMenuProps) {\n  const { play } = useNervSfx();\n\n  return (\n    <BaseMenu.Root\n      onOpenChange={(next) => {\n        if (next) play(\"click\");\n      }}\n    >\n      {isValidElement(trigger) ? (\n        <BaseMenu.Trigger render={trigger} />\n      ) : (\n        <BaseMenu.Trigger className=\"nerv-btn\">{trigger}</BaseMenu.Trigger>\n      )}\n\n      <BaseMenu.Portal>\n        <NervPortalScope>\n          <BaseMenu.Positioner\n            side={side}\n            align={align}\n            sideOffset={4}\n            className=\"nerv-popup-positioner\"\n          >\n            <BaseMenu.Popup className={cx(\"nerv-menu-popup\", className)}>\n              {items.map((item) => (\n                <Fragment key={item.id}>\n                  {item.separatorBefore && <BaseMenu.Separator className=\"nerv-menu-separator\" />}\n                  <BaseMenu.Item\n                    disabled={item.disabled}\n                    data-tone={item.tone === \"alert\" ? \"alert\" : undefined}\n                    className=\"nerv-menu-item\"\n                    onClick={() => {\n                      play(item.tone === \"alert\" ? \"alert\" : \"select\");\n                      item.onSelect?.();\n                    }}\n                  >\n                    <span>{item.label}</span>\n                    {item.shortcut && (\n                      <span className=\"nerv-menu-shortcut\">{item.shortcut}</span>\n                    )}\n                  </BaseMenu.Item>\n                </Fragment>\n              ))}\n            </BaseMenu.Popup>\n          </BaseMenu.Positioner>\n        </NervPortalScope>\n      </BaseMenu.Portal>\n    </BaseMenu.Root>\n  );\n}\n"
+    }
+  ]
+}

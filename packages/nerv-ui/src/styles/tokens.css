@@ -1,0 +1,170 @@
+/* ==========================================================================
+   NERV-UI v2.0 — Core Design Tokens (Scoped to .nerv-shell)
+   Zero global resets. Zero Tailwind dependency. Zero runtime CSS-in-JS.
+   ========================================================================== */
+
+.nerv-shell {
+  /* ── Structural Geometry ── */
+  --nerv-radius: 0px;
+  --nerv-border-width: 1px;
+  --nerv-border-strong-width: 2px;
+
+  /* ── Motion Clock & Easing (WCAG 2.3.1 safe: max 3 Hz) ── */
+  --nerv-beat: 500ms;
+  --nerv-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --nerv-ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
+  --nerv-dur-fast: 110ms;
+  --nerv-dur-med: 180ms;
+  --nerv-dur-slow: 320ms;
+
+  /* ── Font Stacks (overridable by Next.js next/font CSS vars or Google Fonts) ── */
+  --nerv-ff-mincho: var(--nerv-font-mincho-src, "Shippori Mincho B1", "Noto Serif JP", "Yu Mincho", serif);
+  --nerv-ff-display: var(--nerv-font-display-src, "League Gothic", "Oswald", "Arial Narrow", sans-serif);
+  --nerv-ff-telop: var(--nerv-font-telop-src, "Barlow Condensed", "Arial Narrow", sans-serif);
+  --nerv-ff-serif: var(--nerv-font-serif-src, "Newsreader", Georgia, serif);
+  --nerv-ff-mono: var(--nerv-font-mono-src, "Share Tech Mono", "JetBrains Mono", ui-monospace, monospace);
+  --nerv-ff-wide: var(--nerv-font-wide-src, "Archivo", system-ui, sans-serif);
+  --nerv-ff-type: var(--nerv-font-type-src, "Courier Prime", ui-monospace, monospace);
+  --nerv-ff-geist: var(--nerv-font-geist-src, "Geist", ui-sans-serif, system-ui, sans-serif);
+  --nerv-ff-geist-mono: var(--nerv-font-geist-mono-src, "Geist Mono", ui-monospace, monospace);
+
+  /* ── Active Semantic Typography Roles (re-mapped per theme) ── */
+  --nerv-font-display: var(--nerv-ff-display);
+  --nerv-font-label: var(--nerv-ff-telop);
+  --nerv-font-title: var(--nerv-ff-mincho);
+  --nerv-font-body: var(--nerv-ff-serif);
+  --nerv-font-mono: var(--nerv-ff-mono);
+  --nerv-font-wide: var(--nerv-ff-wide);
+
+  --nerv-track-display: 0.06em;
+  --nerv-track-label: 0.14em;
+  --nerv-track-mono: 0.04em;
+  --nerv-heading-weight: 700;
+
+  /* ── Density Scale: Normal (default) ── */
+  --nerv-space-1: 0.25rem;
+  --nerv-space-2: 0.5rem;
+  --nerv-space-3: 0.75rem;
+  --nerv-space-4: 1rem;
+  --nerv-space-5: 1.25rem;
+  --nerv-space-6: 1.5rem;
+  --nerv-space-8: 2rem;
+
+  --nerv-control-sm: 1.75rem;
+  --nerv-control-md: 2.125rem;
+  --nerv-control-lg: 2.625rem;
+
+  --nerv-text-2xs: 0.625rem;
+  --nerv-text-xs: 0.75rem;
+  --nerv-text-sm: 0.875rem;
+  --nerv-text-md: 0.9375rem;
+  --nerv-text-base: var(--nerv-text-md);
+  --nerv-text-lg: 1.125rem;
+  --nerv-text-xl: 1.5rem;
+  --nerv-text-2xl: 2.25rem;
+  --nerv-text-display: clamp(2rem, 4vw, 3.5rem);
+
+  /* ── Optical Effects Defaults (refined by theme & data-fx) ── */
+  --nerv-scanline-opacity: 0;
+  --nerv-grid-opacity: 0;
+  --nerv-grid-size: 28px;
+  --nerv-halation: 1;
+
+  /* ── Default Theme Fallback (Original Broadcast 1995) ── */
+  --nerv-bg: #060405;
+  --nerv-bg-elevated: #0b0607;
+  --nerv-surface: #0d0708;
+  --nerv-surface-2: #150b0c;
+  --nerv-surface-hover: rgba(240, 135, 36, 0.1);
+  --nerv-surface-active: rgba(240, 135, 36, 0.18);
+  --nerv-overlay: rgba(6, 4, 5, 0.84);
+
+  --nerv-ink: #f4e8dc;
+  --nerv-ink-strong: #fff7ee;
+  --nerv-ink-muted: rgba(244, 232, 220, 0.64);
+  --nerv-ink-subtle: rgba(244, 232, 220, 0.36);
+
+  --nerv-accent: #f08724;
+  --nerv-accent-ink: #060405;
+  --nerv-accent-soft: rgba(240, 135, 36, 0.14);
+
+  --nerv-nominal: #5ee39b;
+  --nerv-nominal-ink: #04150c;
+  --nerv-nominal-soft: rgba(94, 227, 155, 0.14);
+
+  --nerv-warning: #f5b731;
+  --nerv-warning-ink: #090602;
+  --nerv-warning-soft: rgba(245, 183, 49, 0.16);
+
+  --nerv-alert: #e31c18;
+  --nerv-alert-text: #ff564a;
+  --nerv-alert-ink: #fff6f5;
+  --nerv-alert-soft: #4a0700;
+
+  --nerv-info: #4c96ff;
+  --nerv-info-ink: #040c18;
+  --nerv-info-soft: rgba(76, 150, 255, 0.15);
+
+  --nerv-harmonic: #e056fd;
+  --nerv-harmonic-soft: rgba(224, 86, 253, 0.14);
+
+  --nerv-border: rgba(240, 135, 36, 0.48);
+  --nerv-border-strong: rgba(240, 135, 36, 0.85);
+  --nerv-border-soft: rgba(240, 135, 36, 0.22);
+  --nerv-focus-ring: #f08724;
+  --nerv-grid-color: rgba(240, 135, 36, 0.055);
+
+  --nerv-glow: 0 0 12px rgba(240, 135, 36, 0.42);
+  --nerv-alert-glow: 0 0 14px rgba(227, 28, 24, 0.56);
+  --nerv-nominal-glow: 0 0 12px rgba(94, 227, 155, 0.36);
+  --nerv-text-glow: 0 0 10px rgba(240, 135, 36, 0.36);
+
+  color-scheme: dark;
+}
+
+/* ── Density Overrides ── */
+.nerv-shell[data-density="compact"] {
+  --nerv-space-1: 0.1875rem;
+  --nerv-space-2: 0.375rem;
+  --nerv-space-3: 0.5rem;
+  --nerv-space-4: 0.75rem;
+  --nerv-space-5: 0.875rem;
+  --nerv-space-6: 1rem;
+  --nerv-space-8: 1.5rem;
+
+  --nerv-control-sm: 1.5rem;
+  --nerv-control-md: 1.875rem;
+  --nerv-control-lg: 2.25rem;
+
+  --nerv-text-xs: 0.6875rem;
+  --nerv-text-sm: 0.8125rem;
+  --nerv-text-md: 0.875rem;
+}
+
+.nerv-shell[data-density="comfortable"] {
+  --nerv-space-1: 0.3125rem;
+  --nerv-space-2: 0.625rem;
+  --nerv-space-3: 0.9375rem;
+  --nerv-space-4: 1.25rem;
+  --nerv-space-5: 1.5rem;
+  --nerv-space-6: 1.875rem;
+  --nerv-space-8: 2.5rem;
+
+  --nerv-control-sm: 2rem;
+  --nerv-control-md: 2.5rem;
+  --nerv-control-lg: 3rem;
+
+  --nerv-text-sm: 0.9375rem;
+  --nerv-text-md: 1rem;
+}
+
+/* ── Global FX Kill Switch ── */
+.nerv-shell[data-fx="off"],
+.nerv-shell[data-halation="off"] {
+  --nerv-glow: none;
+  --nerv-alert-glow: none;
+  --nerv-nominal-glow: none;
+  --nerv-text-glow: none;
+  --nerv-scanline-opacity: 0;
+  --nerv-halation: 0;
+}

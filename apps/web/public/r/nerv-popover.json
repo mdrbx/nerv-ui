@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nerv-popover",
+  "type": "registry:component",
+  "title": "Popover",
+  "description": "Anchored floating panel built on Base UI Popover.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+  ],
+  "files": [
+    {
+      "path": "components/nerv/components/Popover.tsx",
+      "type": "registry:component",
+      "target": "components/nerv/components/Popover.tsx",
+      "content": "import { isValidElement, type ReactNode } from \"react\";\nimport { Popover as BasePopover } from \"@base-ui/react/popover\";\nimport { NervPortalScope } from \"../shell\";\nimport { useNervSfx } from \"../theme\";\nimport { cx } from \"../utils/cx\";\n\nexport interface PopoverProps {\n  open?: boolean;\n  defaultOpen?: boolean;\n  onOpenChange?: (open: boolean) => void;\n  trigger: ReactNode;\n  title?: ReactNode;\n  description?: ReactNode;\n  side?: \"top\" | \"bottom\" | \"left\" | \"right\";\n  align?: \"start\" | \"center\" | \"end\";\n  children: ReactNode;\n  className?: string;\n}\n\nexport function Popover({\n  open,\n  defaultOpen,\n  onOpenChange,\n  trigger,\n  title,\n  description,\n  side = \"bottom\",\n  align = \"start\",\n  children,\n  className,\n}: PopoverProps) {\n  const { play } = useNervSfx();\n\n  return (\n    <BasePopover.Root\n      open={open}\n      defaultOpen={defaultOpen}\n      onOpenChange={(next) => {\n        play(next ? \"select\" : \"cut\");\n        onOpenChange?.(next);\n      }}\n    >\n      {isValidElement(trigger) ? (\n        <BasePopover.Trigger render={trigger} />\n      ) : (\n        <BasePopover.Trigger className=\"nerv-btn\">{trigger}</BasePopover.Trigger>\n      )}\n\n      <BasePopover.Portal>\n        <NervPortalScope>\n          <BasePopover.Positioner\n            side={side}\n            align={align}\n            sideOffset={6}\n            className=\"nerv-popup-positioner\"\n          >\n            <BasePopover.Popup className={cx(\"nerv-popover-popup\", className)}>\n              {title && (\n                <div className=\"nerv-dialog-header\" style={{ padding: \"0.45rem 0.75rem\" }}>\n                  <BasePopover.Title className=\"nerv-dialog-title\" style={{ fontSize: \"var(--nerv-text-xs)\" }}>\n                    {title}\n                  </BasePopover.Title>\n                  <BasePopover.Close className=\"nerv-dialog-close\" aria-label=\"Close popover\">\n                    ✕\n                  </BasePopover.Close>\n                </div>\n              )}\n              <div style={{ padding: \"0.75rem\" }}>\n                {description && (\n                  <BasePopover.Description className=\"nerv-dialog-desc\">\n                    {description}\n                  </BasePopover.Description>\n                )}\n                {children}\n              </div>\n            </BasePopover.Popup>\n          </BasePopover.Positioner>\n        </NervPortalScope>\n      </BasePopover.Portal>\n    </BasePopover.Root>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nerv-button",
+  "type": "registry:component",
+  "title": "Button",
+  "description": "Tactile command button with 6 variants, loading state, and Web Audio feedback.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+  ],
+  "files": [
+    {
+      "path": "components/nerv/components/Button.tsx",
+      "type": "registry:component",
+      "target": "components/nerv/components/Button.tsx",
+      "content": "import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from \"react\";\nimport { useNervSfx } from \"../theme\";\nimport { cx } from \"../utils/cx\";\n\nexport type ButtonVariant = \"primary\" | \"solid\" | \"outline\" | \"ghost\" | \"danger\" | \"nominal\";\nexport type ButtonSize = \"sm\" | \"md\" | \"lg\";\n\nexport interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {\n  variant?: ButtonVariant;\n  size?: ButtonSize;\n  loading?: boolean;\n  fullWidth?: boolean;\n  leadingIcon?: ReactNode;\n  trailingIcon?: ReactNode;\n  /** Disable Web Audio click cue for this button even when global SFX is enabled. */\n  silent?: boolean;\n}\n\nexport const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(\n  {\n    variant = \"primary\",\n    size = \"md\",\n    loading = false,\n    fullWidth = false,\n    leadingIcon,\n    trailingIcon,\n    silent = false,\n    disabled,\n    type = \"button\",\n    onClick,\n    className,\n    children,\n    ...rest\n  },\n  ref\n) {\n  const { play } = useNervSfx();\n  const isDisabled = Boolean(disabled || loading);\n\n  return (\n    <button\n      ref={ref}\n      type={type}\n      disabled={isDisabled}\n      aria-busy={loading || undefined}\n      aria-disabled={isDisabled || undefined}\n      data-variant={variant}\n      data-size={size}\n      data-full-width={fullWidth ? \"true\" : undefined}\n      data-bloom={variant === \"solid\" || variant === \"danger\" ? \"box\" : undefined}\n      className={cx(\"nerv-btn\", className)}\n      onClick={(event) => {\n        if (!silent && !isDisabled) {\n          play(variant === \"danger\" ? \"alert\" : \"click\");\n        }\n        onClick?.(event);\n      }}\n      {...rest}\n    >\n      {loading && (\n        <span className=\"nerv-btn-spinner\" aria-hidden=\"true\">\n          <span className=\"nerv-btn-spinner-dot\" />\n          <span className=\"nerv-btn-spinner-dot\" />\n          <span className=\"nerv-btn-spinner-dot\" />\n        </span>\n      )}\n      <span className=\"nerv-btn-content\" data-hidden={loading ? \"true\" : undefined}>\n        {leadingIcon}\n        {children}\n        {trailingIcon}\n      </span>\n    </button>\n  );\n});\n"
+    }
+  ]
+}

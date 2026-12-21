@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nerv-switch",
+  "type": "registry:component",
+  "title": "Switch",
+  "description": "Industrial binary toggle switch on Base UI with ON/OFF state readout.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+  ],
+  "files": [
+    {
+      "path": "components/nerv/components/Switch.tsx",
+      "type": "registry:component",
+      "target": "components/nerv/components/Switch.tsx",
+      "content": "import { forwardRef, useId, useState, type ReactNode } from \"react\";\nimport { Switch as BaseSwitch } from \"@base-ui/react/switch\";\nimport { useNervSfx } from \"../theme\";\nimport { cx } from \"../utils/cx\";\n\nexport interface SwitchProps {\n  id?: string;\n  label?: ReactNode;\n  description?: ReactNode;\n  checked?: boolean;\n  defaultChecked?: boolean;\n  disabled?: boolean;\n  required?: boolean;\n  name?: string;\n  showStateText?: boolean;\n  onLabel?: string;\n  offLabel?: string;\n  onCheckedChange?: (checked: boolean) => void;\n  className?: string;\n}\n\nexport const Switch = forwardRef<HTMLButtonElement, SwitchProps>(function Switch(\n  {\n    id,\n    label,\n    description,\n    checked,\n    defaultChecked = false,\n    disabled,\n    required,\n    name,\n    showStateText = true,\n    onLabel = \"ON\",\n    offLabel = \"OFF\",\n    onCheckedChange,\n    className,\n  },\n  ref\n) {\n  const autoId = useId();\n  const switchId = id ?? autoId;\n  const { play } = useNervSfx();\n  const isControlled = checked !== undefined;\n  const [internal, setInternal] = useState(defaultChecked);\n  const active = isControlled ? checked : internal;\n\n  return (\n    <label\n      htmlFor={switchId}\n      className={cx(\"nerv-switch-row\", className)}\n      data-disabled={disabled ? \"true\" : undefined}\n    >\n      <BaseSwitch.Root\n        ref={ref}\n        id={switchId}\n        checked={checked}\n        defaultChecked={defaultChecked}\n        disabled={disabled}\n        required={required}\n        name={name}\n        className=\"nerv-switch\"\n        onCheckedChange={(next) => {\n          play(\"cut\");\n          if (!isControlled) setInternal(next);\n          onCheckedChange?.(next);\n        }}\n      >\n        <BaseSwitch.Thumb className=\"nerv-switch-thumb\" />\n      </BaseSwitch.Root>\n      {showStateText && (\n        <span className=\"nerv-switch-state\" data-checked={active ? \"true\" : \"false\"} aria-hidden=\"true\">\n          {active ? onLabel : offLabel}\n        </span>\n      )}\n      {(label || description) && (\n        <span className=\"nerv-check-text\">\n          {label && <span className=\"nerv-check-label\">{label}</span>}\n          {description && <span className=\"nerv-check-desc\">{description}</span>}\n        </span>\n      )}\n    </label>\n  );\n});\n"
+    }
+  ]
+}

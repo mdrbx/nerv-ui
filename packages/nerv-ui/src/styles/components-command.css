@@ -1,0 +1,915 @@
+/* ==========================================================================
+   NERV-UI v2.0 — Phase 4 3D, Flow, Topology & Command Exclusives (Scoped)
+   Every selector strictly scoped inside .nerv-shell.
+   ========================================================================== */
+
+/* ── TopoMap (3D Three.js Topographic Contour Map) ── */
+.nerv-shell .nerv-topo-map {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: var(--nerv-border-width) solid var(--nerv-border);
+  background: var(--nerv-bg);
+  overflow: hidden;
+}
+
+.nerv-shell .nerv-topo-stage {
+  position: relative;
+  width: 100%;
+  background: var(--nerv-bg);
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+}
+
+.nerv-shell .nerv-topo-stage:active {
+  cursor: grabbing;
+}
+
+.nerv-shell .nerv-topo-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.nerv-shell .nerv-topo-hud {
+  position: absolute;
+  inset: 0;
+  padding: var(--nerv-space-3);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.nerv-shell .nerv-topo-hud-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--nerv-space-2);
+}
+
+.nerv-shell .nerv-topo-targets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  pointer-events: auto;
+}
+
+.nerv-shell .nerv-topo-target-btn {
+  border: 1px solid var(--_tone, var(--nerv-border));
+  background: var(--nerv-overlay);
+  color: var(--_tone, var(--nerv-ink));
+  padding: 0.2rem 0.5rem;
+  font-family: var(--nerv-font-mono);
+  font-size: var(--nerv-text-2xs);
+  cursor: pointer;
+}
+
+.nerv-shell .nerv-topo-target-btn[aria-pressed="true"] {
+  background: var(--_tone, var(--nerv-accent));
+  color: var(--_tone-ink, var(--nerv-accent-ink));
+}
+
+/* ── SystemMap (MAGI Triad Consensus & Cluster/Fleet Topology) ── */
+.nerv-shell .nerv-system-map {
+  display: flex;
+  flex-direction: column;
+  border: var(--nerv-border-width) solid var(--nerv-border);
+  background: var(--nerv-surface);
+}
+
+.nerv-shell .nerv-system-map-stage {
+  position: relative;
+  padding: var(--nerv-space-4);
+  background: var(--nerv-bg);
+}
+
+@keyframes nerv-magi-dash {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+
+.nerv-shell .nerv-system-slab {
+  cursor: pointer;
+  transition: opacity var(--nerv-dur-fast) var(--nerv-ease-out);
+}
+
+.nerv-shell .nerv-system-slab:hover {
+  opacity: 0.92;
+}
+
+.nerv-shell .nerv-magi-pulse {
+  animation: nerv-magi-dash 1.2s linear infinite;
+}
+
+.nerv-shell .nerv-magi-hex-stream {
+  animation: nerv-beat-pulse calc(var(--nerv-beat) * 2) linear infinite;
+}
+
+.nerv-shell .nerv-system-fleet-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0;
+}
+
+.nerv-shell .nerv-system-group-wrap {
+  flex: 1 1 220px;
+  display: flex;
+  align-items: stretch;
+}
+
+.nerv-shell .nerv-system-group {
+  flex: 1 1 auto;
+  border: 1px solid var(--nerv-border);
+  background: var(--nerv-surface);
+  display: flex;
+  flex-direction: column;
+}
+
+.nerv-shell .nerv-system-fleet-bus {
+  flex: 0 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 720px) {
+  .nerv-shell .nerv-system-fleet-grid {
+    gap: var(--nerv-space-3);
+  }
+  .nerv-shell .nerv-system-fleet-bus {
+    display: none;
+  }
+}
+
+.nerv-shell .nerv-system-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.35rem 0.6rem;
+  border-bottom: 1px solid var(--nerv-border-soft);
+  background: var(--nerv-surface-2);
+  font-family: var(--nerv-font-label);
+  font-size: var(--nerv-text-2xs);
+  font-weight: 700;
+  letter-spacing: var(--nerv-track-label);
+  text-transform: uppercase;
+  color: var(--nerv-accent);
+}
+
+.nerv-shell .nerv-system-node-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.5rem;
+}
+
+.nerv-shell .nerv-system-node-slab {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--nerv-border-soft);
+  border-left: 3px solid var(--_tone, var(--nerv-nominal));
+  background: var(--nerv-bg);
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+}
+
+.nerv-shell .nerv-system-node-slab[data-selected="true"] {
+  border-color: var(--nerv-accent);
+  background: var(--nerv-accent-soft);
+}
+
+/* ── LogicFlow (@xyflow/react Scoped Skin) ── */
+.nerv-shell .nerv-logic-flow {
+  display: flex;
+  flex-direction: column;
+  border: var(--nerv-border-width) solid var(--nerv-border);
+  background: var(--nerv-bg);
+  overflow: hidden;
+}
+
+.nerv-shell .nerv-logic-flow-canvas {
+  position: relative;
+  width: 100%;
+  background: var(--nerv-bg);
+}
+
+.nerv-shell .nerv-flow-node {
+  min-width: 165px;
+  border: 1px solid var(--_tone, var(--nerv-border-strong));
+  border-top: 3px solid var(--_tone, var(--nerv-accent));
+  background: var(--nerv-surface);
+  color: var(--nerv-ink);
+  padding: 0.45rem 0.6rem;
+  font-family: var(--nerv-font-mono);
+  font-size: var(--nerv-text-2xs);
+  box-shadow: var(--_tone-glow, none);
+}
+
+.nerv-shell .nerv-flow-node[data-breached="true"] {
+  background: var(--nerv-alert-soft);
+  border-color: var(--nerv-alert);
+}
+
+.nerv-shell .react-flow__controls {
+  border: 1px solid var(--nerv-border);
+  box-shadow: none;
+}
+
+.nerv-shell .react-flow__controls-button {
+  background: var(--nerv-surface);
+  border-bottom: 1px solid var(--nerv-border-soft);
+  color: var(--nerv-accent);
+  fill: var(--nerv-accent);
+}
+
+.nerv-shell .react-flow__attribution {
+  display: none;
+}
+
+/* ── SurveillanceWall & MonitorOverlay & TargetingReticle ── */
+.nerv-shell .nerv-surveillance {
+  display: flex;
+  flex-direction: column;
+  border: var(--nerv-border-width) solid var(--nerv-border);
+  background: var(--nerv-bg);
+}
+
+.nerv-shell .nerv-surveillance-grid {
+  display: grid;
+  gap: 2px;
+  background: var(--nerv-border-soft);
+}
+
+.nerv-shell .nerv-surveillance-cell {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--nerv-bg);
+  border: 1px solid var(--nerv-border-soft);
+  cursor: pointer;
+}
+
+.nerv-shell .nerv-surveillance-cell[data-status="warning"] {
+  border-color: var(--nerv-alert);
+}
+
+.nerv-shell .nerv-surveillance-cell[data-status="signal-lost"] {
+  border-color: var(--nerv-warning);
+}
+
+.nerv-shell .nerv-monitor-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.nerv-shell .nerv-monitor-grid {
+  position: absolute;
+  inset: 6%;
+  opacity: 0.16;
+  background-image:
+    linear-gradient(to right, var(--_tone) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--_tone) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.nerv-shell .nerv-monitor-grid[data-density="dense"] {
+  opacity: 0.22;
+  background-size: 24px 24px;
+}
+
+.nerv-shell .nerv-monitor-sweep {
+  position: absolute;
+  top: -22%;
+  inset-inline: 6%;
+  height: 22%;
+  border-bottom: 1px solid var(--_tone, var(--nerv-accent));
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    var(--_tone-soft, var(--nerv-accent-soft)) 78%,
+    transparent 100%
+  );
+  animation: nerv-scan-sweep 4.8s linear infinite;
+}
+
+.nerv-shell .nerv-topo-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.18rem 0.5rem;
+  border: 1px solid var(--_tone, var(--nerv-accent));
+  background: var(--nerv-overlay);
+  color: var(--_tone, var(--nerv-accent));
+  font-family: var(--nerv-font-mono);
+  font-size: var(--nerv-text-2xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@keyframes nerv-reticle-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.nerv-shell .nerv-reticle-stage {
+  position: relative;
+  border: 1px solid var(--nerv-border);
+  background: var(--nerv-bg);
+  overflow: hidden;
+  cursor: crosshair;
+  user-select: none;
+  touch-action: none;
+}
+
+.nerv-shell .nerv-reticle-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--nerv-border-soft) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--nerv-border-soft) 1px, transparent 1px);
+  background-size: 20% 25%;
+  opacity: 0.7;
+}
+
+.nerv-shell .nerv-reticle-axis-x {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  border-top: 1px dashed var(--_tone);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.nerv-shell .nerv-reticle-axis-y {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  border-left: 1px dashed var(--_tone);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.nerv-shell .nerv-reticle-corridor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.nerv-shell .nerv-reticle-assembly {
+  position: absolute;
+  width: 128px;
+  height: 128px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.nerv-shell .nerv-reticle-spin {
+  transform-origin: 0 0;
+  animation: nerv-reticle-rotate 18s linear infinite;
+}
+
+.nerv-shell .nerv-reticle-spin-rev {
+  transform-origin: 0 0;
+  animation: nerv-reticle-rotate 12s linear infinite reverse;
+}
+
+.nerv-shell .nerv-reticle-stage[data-locked="true"] .nerv-reticle-spin,
+.nerv-shell .nerv-reticle-stage[data-locked="true"] .nerv-reticle-spin-rev {
+  animation-duration: 36s;
+}
+
+.nerv-shell .nerv-reticle-hud-top,
+.nerv-shell .nerv-reticle-hud-bot {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--nerv-font-mono);
+  font-size: 0.625rem;
+  pointer-events: none;
+}
+
+.nerv-shell .nerv-reticle-hud-top {
+  top: 8px;
+  color: var(--_tone);
+  font-weight: 700;
+}
+
+.nerv-shell .nerv-reticle-hud-bot {
+  bottom: 8px;
+  color: var(--nerv-ink-muted);
+}
+
+.nerv-shell .nerv-reticle-pill {
+  padding: 0.1rem 0.4rem;
+  border: 1px solid var(--_tone);
+  background: var(--nerv-overlay);
+  color: var(--_tone);
+}
+
+.nerv-shell .nerv-reticle-readouts {
+  position: absolute;
+  top: 32px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  pointer-events: none;
+}
+
+.nerv-shell .nerv-reticle-readout-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.1rem 0.35rem;
+  border: 1px solid var(--nerv-border-soft);
+  background: var(--nerv-overlay);
+  font-family: var(--nerv-font-mono);
+  font-size: 0.5625rem;
+  color: var(--nerv-ink-muted);
+}
+
+.nerv-shell .nerv-reticle-readout-row strong {
+  color: var(--_tone);
+}
+
+.nerv-shell .nerv-terminal-cursor {
+  display: inline-block;
+  margin-left: 0.25rem;
+  color: var(--nerv-accent);
+}
+
+/* ── TerminalConsole v2 ── */
+.nerv-shell .nerv-terminal {
+  display: flex;
+  flex-direction: column;
+  border: var(--nerv-border-width) solid var(--nerv-border);
+  background: var(--nerv-bg);
+  font-family: var(--nerv-font-mono);
+}
+
+.nerv-shell .nerv-terminal-log {
+  overflow-y: auto;
+  padding: var(--nerv-space-3);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: var(--nerv-text-xs);
+  line-height: 1.5;
+}
+
+.nerv-shell .nerv-terminal-line {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 0.6rem;
+  color: var(--_tone, var(--nerv-ink));
+}
+
+.nerv-shell .nerv-terminal-prompt {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem var(--nerv-space-3);
+  border-top: 1px solid var(--nerv-border-soft);
+  background: var(--nerv-surface);
+}
+
+.nerv-shell .nerv-terminal-input {
+  flex: 1 1 auto;
+  border: 0;
+  background: transparent;
+  color: var(--nerv-ink-strong);
+  font-family: var(--nerv-font-mono);
+  font-size: var(--nerv-text-xs);
+  outline: none;
+}
+
+/* ── TitleScreen v2 (Canonical Matisse-EB Multi-Format Ceremonial Stage) ── */
+@keyframes nerv-ts-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nerv-shell .nerv-title-screen {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  background: #000000;
+  color: #f4efe6;
+  border: var(--nerv-border-width) solid var(--nerv-border);
+  overflow: hidden;
+  user-select: none;
+}
+
+.nerv-shell[data-theme="blueprint"] .nerv-title-screen[data-palette="canonical"] {
+  background: var(--nerv-bg);
+  color: var(--nerv-ink-strong);
+}
+
+.nerv-shell .nerv-title-screen[data-palette="theme"] {
+  background: var(--nerv-bg);
+  color: var(--nerv-accent);
+}
+
+.nerv-shell .nerv-title-screen[data-palette="crimson"] {
+  background: var(--nerv-alert);
+  color: var(--nerv-alert-ink);
+}
+
+.nerv-shell .nerv-title-screen-stage {
+  position: relative;
+  width: 100%;
+  container-type: size;
+  overflow: hidden;
+}
+
+.nerv-shell .nerv-ts-freeform-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.nerv-shell .nerv-ts-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  padding: min(6.5cqw, 7.5cqh) min(6.5cqw, 8cqh);
+  gap: min(2.4cqw, 3cqh);
+  box-sizing: border-box;
+}
+
+.nerv-shell .nerv-ts-grid-finale {
+  grid-template-rows: auto 1fr auto;
+}
+
+.nerv-shell .nerv-ts-grid-episode {
+  grid-template-rows: auto 1fr auto;
+}
+
+.nerv-shell .nerv-ts-grid-eyecatch {
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1.25fr);
+  align-items: center;
+  gap: min(4cqw, 5cqh);
+}
+
+.nerv-shell .nerv-ts-eye-left,
+.nerv-shell .nerv-ts-eye-right {
+  display: flex;
+  flex-direction: column;
+  gap: min(2cqw, 2.6cqh);
+  min-width: 0;
+}
+
+.nerv-shell .nerv-ts-eye-right {
+  align-items: flex-end;
+}
+
+.nerv-shell .nerv-ts-eye-rule {
+  width: 1px;
+  height: 76%;
+  background: currentColor;
+  opacity: 0.35;
+}
+
+.nerv-shell .nerv-ts-zone-top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: min(1.4cqw, 1.8cqh);
+  min-width: 0;
+}
+
+.nerv-shell .nerv-ts-zone-hero-center {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.nerv-shell .nerv-ts-zone-hero-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  min-width: 0;
+}
+
+.nerv-shell .nerv-ts-zone-bottom-split {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: min(3cqw, 4cqh);
+  min-width: 0;
+}
+
+.nerv-shell .nerv-ts-zone-bottom-left,
+.nerv-shell .nerv-ts-zone-bottom-right {
+  display: flex;
+  flex-direction: column;
+  gap: min(1cqw, 1.4cqh);
+  min-width: 0;
+}
+
+.nerv-shell .nerv-ts-zone-bottom-right {
+  align-items: flex-end;
+}
+
+.nerv-shell .nerv-ts-block {
+  max-width: 100%;
+  color: inherit;
+}
+
+.nerv-shell .nerv-ts-block[data-tone-level="secondary"] {
+  opacity: 0.82;
+}
+
+.nerv-shell .nerv-ts-block[data-tone-level="muted"] {
+  opacity: 0.56;
+}
+
+.nerv-shell .nerv-title-screen[data-appearance="glow"] .nerv-ts-block {
+  text-shadow: 0 0 10px rgba(255, 240, 215, 0.45), 0 0 26px rgba(240, 135, 36, 0.24);
+}
+
+.nerv-shell[data-theme="blueprint"] .nerv-title-screen[data-appearance="glow"] .nerv-ts-block,
+.nerv-shell[data-fx="off"] .nerv-title-screen[data-appearance="glow"] .nerv-ts-block {
+  text-shadow: none;
+}
+
+.nerv-shell .nerv-ts-line {
+  display: block;
+  white-space: nowrap;
+}
+
+.nerv-shell .nerv-ts-reveal {
+  animation: nerv-ts-enter 280ms var(--nerv-ease-out) both;
+}
+
+/* ── SeeleMonolith v2 ── */
+.nerv-shell .nerv-monolith-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--nerv-space-3);
+}
+
+.nerv-shell .nerv-monolith {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 7.4rem;
+  min-height: 13.5rem;
+  padding: var(--nerv-space-3) var(--nerv-space-2);
+  border: 2px solid var(--nerv-border-strong);
+  box-shadow: inset 0 0 0 3px var(--nerv-bg), inset 0 0 0 4px var(--nerv-border-soft);
+  background: linear-gradient(180deg, var(--nerv-surface) 0%, var(--nerv-bg) 100%);
+  color: var(--nerv-ink-strong);
+  transition:
+    border-color var(--nerv-dur-fast) var(--nerv-ease-out),
+    box-shadow var(--nerv-dur-fast) var(--nerv-ease-out);
+}
+
+.nerv-shell .nerv-monolith[data-speaking="true"] {
+  border-color: var(--nerv-alert);
+  box-shadow:
+    inset 0 0 0 3px var(--nerv-bg),
+    inset 0 0 0 4px var(--nerv-alert),
+    var(--nerv-alert-glow);
+}
+
+.nerv-shell .nerv-monolith-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  width: 100%;
+}
+
+.nerv-shell .nerv-monolith-label {
+  font-family: var(--nerv-font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.16em;
+  color: var(--nerv-ink-muted);
+}
+
+.nerv-shell .nerv-monolith-rule {
+  width: 65%;
+  height: 1px;
+  background: var(--nerv-border-strong);
+}
+
+.nerv-shell .nerv-monolith-core {
+  text-align: center;
+}
+
+.nerv-shell .nerv-monolith-num {
+  font-family: var(--nerv-font-display);
+  font-size: 2.6rem;
+  line-height: 0.95;
+  letter-spacing: 0.06em;
+  color: var(--nerv-ink-strong);
+}
+
+.nerv-shell .nerv-monolith[data-speaking="true"] .nerv-monolith-num {
+  color: var(--nerv-alert);
+  text-shadow: var(--nerv-text-glow);
+}
+
+.nerv-shell .nerv-monolith-sub {
+  margin-top: 0.3rem;
+  padding: 0.12rem 0.35rem;
+  border: 1px solid var(--nerv-border-soft);
+  font-family: var(--nerv-font-label);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  color: var(--nerv-ink-muted);
+}
+
+.nerv-shell .nerv-monolith[data-speaking="true"] .nerv-monolith-sub {
+  border-color: var(--nerv-alert);
+  background: var(--nerv-alert-soft);
+  color: var(--nerv-alert-text);
+}
+
+.nerv-shell .nerv-monolith-eq-canvas {
+  display: block;
+  width: 96px;
+  height: 30px;
+}
+
+/* ── StatusStamp v2 (Single + Repeating REFUSED Wall) ── */
+.nerv-shell .nerv-stamp {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.12rem;
+  padding: 0.3rem 0.85rem;
+  border: 2px solid var(--_tone, var(--nerv-alert));
+  color: var(--_tone, var(--nerv-alert));
+  background: var(--_tone-soft, transparent);
+  font-family: var(--nerv-font-display);
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.nerv-shell .nerv-stamp[data-double="true"] {
+  outline: 1px solid var(--_tone, var(--nerv-alert));
+  outline-offset: -5px;
+  padding: 0.4rem 0.95rem;
+}
+
+.nerv-shell .nerv-stamp-word {
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.14em;
+}
+
+.nerv-shell .nerv-stamp-sub {
+  font-family: var(--nerv-font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.1em;
+  opacity: 0.9;
+}
+
+.nerv-shell .nerv-stamp-wall {
+  border: 2px solid var(--_tone, var(--nerv-alert));
+  background: var(--nerv-bg);
+  padding: 4px;
+  overflow: hidden;
+  box-shadow: var(--_tone-glow, none);
+}
+
+.nerv-shell .nerv-stamp-wall-grid {
+  display: grid;
+  gap: 3px;
+}
+
+.nerv-shell .nerv-stamp-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  padding: 0.45rem 0.5rem;
+  border: 1.5px solid var(--_tone, var(--nerv-alert));
+  background: var(--_tone, var(--nerv-alert));
+  color: var(--_tone-ink, var(--nerv-alert-ink));
+  text-align: center;
+}
+
+.nerv-shell .nerv-stamp-tile[data-alt="true"] {
+  background: var(--_tone-soft, transparent);
+  color: var(--_tone, var(--nerv-alert));
+}
+
+.nerv-shell .nerv-stamp-tile-word {
+  font-family: var(--nerv-font-display);
+  font-size: clamp(1rem, 2.2vw, 1.45rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.nerv-shell .nerv-stamp-tile-sub {
+  font-family: var(--nerv-font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.08em;
+  opacity: 0.86;
+}
+
+.nerv-shell .nerv-dossier-photo-frame {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--_tone, var(--nerv-accent));
+  overflow: hidden;
+}
+
+.nerv-shell .nerv-dossier-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.1) saturate(0.85);
+}
+
+/* ── UnitDossier v2 (ex PilotCard) ── */
+.nerv-shell .nerv-dossier {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  border: var(--nerv-border-width) solid var(--nerv-border);
+  background: var(--nerv-surface);
+}
+
+@media (max-width: 520px) {
+  .nerv-shell .nerv-dossier {
+    grid-template-columns: 1fr;
+  }
+}
+
+.nerv-shell .nerv-dossier-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: var(--nerv-space-3);
+  border-right: 1px solid var(--nerv-border-soft);
+  background: var(--nerv-bg);
+}
+
+.nerv-shell .nerv-dossier-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: var(--nerv-space-2);
+}
+
+/* ── WireframeLoader v2 (3D Projected Canvas) ── */
+.nerv-shell .nerv-wireframe-loader {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--nerv-space-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nerv-shell .nerv-monitor-sweep,
+  .nerv-shell .nerv-magi-pulse,
+  .nerv-shell .nerv-magi-hex-stream,
+  .nerv-shell .nerv-reticle-spin,
+  .nerv-shell .nerv-reticle-spin-rev,
+  .nerv-shell .nerv-ts-reveal {
+    animation: none !important;
+  }
+}

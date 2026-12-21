@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nerv-checkbox",
+  "type": "registry:component",
+  "title": "Checkbox",
+  "description": "Accessible Base UI checkbox with indeterminate support and tactile audio cue.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://mdrbx.github.io/nerv-ui/r/nerv-ui.json"
+  ],
+  "files": [
+    {
+      "path": "components/nerv/components/Checkbox.tsx",
+      "type": "registry:component",
+      "target": "components/nerv/components/Checkbox.tsx",
+      "content": "import { forwardRef, useId, type ReactNode } from \"react\";\nimport { Checkbox as BaseCheckbox } from \"@base-ui/react/checkbox\";\nimport { useNervSfx } from \"../theme\";\nimport { cx } from \"../utils/cx\";\n\nexport interface CheckboxProps {\n  id?: string;\n  label?: ReactNode;\n  description?: ReactNode;\n  checked?: boolean;\n  defaultChecked?: boolean;\n  indeterminate?: boolean;\n  disabled?: boolean;\n  required?: boolean;\n  name?: string;\n  value?: string;\n  onCheckedChange?: (checked: boolean) => void;\n  className?: string;\n}\n\nexport const Checkbox = forwardRef<HTMLButtonElement, CheckboxProps>(function Checkbox(\n  {\n    id,\n    label,\n    description,\n    checked,\n    defaultChecked,\n    indeterminate,\n    disabled,\n    required,\n    name,\n    value,\n    onCheckedChange,\n    className,\n  },\n  ref\n) {\n  const autoId = useId();\n  const checkboxId = id ?? autoId;\n  const { play } = useNervSfx();\n\n  return (\n    <label\n      htmlFor={checkboxId}\n      className={cx(\"nerv-check-row\", className)}\n      data-disabled={disabled ? \"true\" : undefined}\n    >\n      <BaseCheckbox.Root\n        ref={ref}\n        id={checkboxId}\n        checked={checked}\n        defaultChecked={defaultChecked}\n        indeterminate={indeterminate}\n        disabled={disabled}\n        required={required}\n        name={name}\n        value={value}\n        className=\"nerv-checkbox\"\n        onCheckedChange={(next) => {\n          play(\"cut\");\n          onCheckedChange?.(next);\n        }}\n      >\n        <BaseCheckbox.Indicator className=\"nerv-checkbox-indicator\" keepMounted={false}>\n          {indeterminate ? (\n            <svg width=\"10\" height=\"10\" viewBox=\"0 0 10 10\" aria-hidden=\"true\">\n              <rect x=\"1.5\" y=\"4.25\" width=\"7\" height=\"1.5\" fill=\"currentColor\" />\n            </svg>\n          ) : (\n            <svg width=\"11\" height=\"11\" viewBox=\"0 0 12 12\" fill=\"none\" aria-hidden=\"true\">\n              <path\n                d=\"M2 6.2L4.7 9L10 3\"\n                stroke=\"currentColor\"\n                strokeWidth=\"2\"\n                strokeLinecap=\"square\"\n              />\n            </svg>\n          )}\n        </BaseCheckbox.Indicator>\n      </BaseCheckbox.Root>\n      {(label || description) && (\n        <span className=\"nerv-check-text\">\n          {label && <span className=\"nerv-check-label\">{label}</span>}\n          {description && <span className=\"nerv-check-desc\">{description}</span>}\n        </span>\n      )}\n    </label>\n  );\n});\n"
+    }
+  ]
+}

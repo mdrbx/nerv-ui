@@ -1,0 +1,38 @@
+# NERV-UI v2.0.0
+
+> Multi-theme, zero-Tailwind React FUI & command-room design system in 5 visual worlds (Original, Modern, Mono, Wille, Blueprint), built on @base-ui/react with 100% .nerv-shell CSS scoping, a unified 500 ms clock, procedural Web Audio SFX, Three.js 3D terrain, React Flow topology, and zero-plugin WebGPU/WebGL2 post-processing.
+
+## Quick Install
+- npm: `npm install @mdrbx/nerv-ui` (zero Tailwind, zero Framer Motion)
+- Optional peers: `npm install three` (for `@mdrbx/nerv-ui/3d`), `npm install @xyflow/react` (for `@mdrbx/nerv-ui/flow`)
+- Stylesheet: `import "@mdrbx/nerv-ui/styles.css";`
+- shadcn Registry (all items): `npx shadcn@latest add https://mdrbx.github.io/nerv-ui/r/nerv-all.json`
+- Agent Skill (Build v2): `npx skills add https://github.com/mdrbx/nerv-ui --skill nerv-ui`
+- Agent Skill (Migrate v1 -> v2): `npx skills add https://github.com/mdrbx/nerv-ui --skill nerv-ui-migrate-v2`
+
+## Key Documentation & Pages
+- [Control Room Overview](https://mdrbx.github.io/nerv-ui/): 5-Act Episode Crisis Simulator command center
+- [Component Catalog](https://mdrbx.github.io/nerv-ui/components/): 80 interactive visual-preview component stages
+- [Copyable Blocks](https://mdrbx.github.io/nerv-ui/blocks/): 7 drop-in composite blocks
+- [Typeset & TitleScreen Studio](https://mdrbx.github.io/nerv-ui/typeset/): Interactive 9-font typography & multi-aspect title card studio
+- [Application Examples](https://mdrbx.github.io/nerv-ui/examples/): 15 full-page templates across 5 themes
+- [Documentation](https://mdrbx.github.io/nerv-ui/docs/): Quick start & subpath architecture
+- [Installation Guide](https://mdrbx.github.io/nerv-ui/docs/installation/): Vite, Next.js SSR zero-FOUC, shadcn CLI
+- [Theming (5 Worlds)](https://mdrbx.github.io/nerv-ui/docs/theming/): Original, Modern, Mono, Wille, Blueprint & custom themes
+- [Motion & Web Audio](https://mdrbx.github.io/nerv-ui/docs/motion-and-sound/): Shared 500 ms clock, WCAG <= 3 Hz clamp, 8 synth cues
+- [GPU Post-Processing](https://mdrbx.github.io/nerv-ui/docs/post-processing/): WebGPU -> WebGL2 -> Canvas 2D selective bloom & CRT
+- [Migration Guide v1 -> v2](https://mdrbx.github.io/nerv-ui/docs/migration-v2/): Complete v1.0.8 to v2.0.0 upgrade table
+- [Full LLM Reference](https://mdrbx.github.io/nerv-ui/llms-full.txt): Complete API, tokens, and registry manifest
+
+## Subpath Entry Points
+- `@mdrbx/nerv-ui`: NervShell, 32 Base UI primitives, 15 telemetry & chart components, 11 real-time/crisis instruments, 9 signature exclusives, 9 canon TV/EoE/Rebuild displays, SystemMap
+- `@mdrbx/nerv-ui/styles.css`: Standalone scoped stylesheet (.nerv-shell)
+- `@mdrbx/nerv-ui/server`: SSR-safe `getNervThemeInitScript()` (Next.js Server Component safe)
+- `@mdrbx/nerv-ui/post`: `NervPostLayer` & `POST_THEME_PROFILES` (WebGPU -> WebGL2 -> Canvas 2D, 0 deps)
+- `@mdrbx/nerv-ui/3d`: `TopoMap` (Three.js wireframe + marching-squares contour isolines)
+- `@mdrbx/nerv-ui/flow`: `LogicFlow` (@xyflow/react intrusion diagram) & `SystemMap`
+- `@mdrbx/nerv-ui/telemetry`: Telemetry & theme-morphing charts subpath
+- `@mdrbx/nerv-ui/clock`, `@mdrbx/nerv-ui/sfx`, `@mdrbx/nerv-ui/skins`: Low-level engine subpaths
+
+## Registry Manifest (88 items)
+- Registry JSON: https://mdrbx.github.io/nerv-ui/r/registry.json

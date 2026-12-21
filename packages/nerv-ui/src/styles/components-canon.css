@@ -1,0 +1,664 @@
+/* ==========================================================================
+   NERV-UI v2.0 — Canon Evangelion Instruments (TV 1995 / EoE / Rebuild)
+   100% scoped to .nerv-shell. Zero global resets. Zero undefined tokens.
+   ========================================================================== */
+
+/* ── Shared LIVE broadcast pill ── */
+.nerv-shell .nerv-canon-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.1rem 0.4rem;
+  border: 1px solid var(--nerv-alert);
+  background: var(--nerv-alert-soft);
+  color: var(--nerv-alert-text);
+  font-family: var(--nerv-font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+/* ── PatternSpectrum (Blood Type: Blue // 血型解析) ── */
+.nerv-shell .nerv-pattern-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 14.5rem;
+  background: var(--nerv-bg);
+}
+
+@media (max-width: 720px) {
+  .nerv-shell .nerv-pattern-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+.nerv-shell .nerv-pattern-stage {
+  min-width: 0;
+  border-right: 1px solid var(--nerv-border-soft);
+}
+
+.nerv-shell .nerv-pattern-plate {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: var(--nerv-space-3);
+  background: var(--nerv-surface);
+  border-left: 2px solid var(--_tone, var(--nerv-info));
+}
+
+.nerv-shell .nerv-pattern-plate-kicker {
+  font-family: var(--nerv-font-title);
+  font-size: var(--nerv-text-2xs);
+  font-weight: 800;
+  color: var(--_tone);
+  letter-spacing: 0.1em;
+}
+
+.nerv-shell .nerv-pattern-plate-code {
+  font-family: var(--nerv-font-display);
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: 0.08em;
+  color: var(--_tone);
+  text-shadow: var(--nerv-text-glow);
+}
+
+.nerv-shell .nerv-pattern-plate-match {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--_tone);
+  background: var(--_tone-soft);
+  font-family: var(--nerv-font-mono);
+  font-size: 0.65rem;
+  color: var(--nerv-ink-muted);
+}
+
+.nerv-shell .nerv-pattern-plate-match strong {
+  font-size: 1rem;
+  color: var(--_tone);
+}
+
+.nerv-shell .nerv-pattern-plate-verdict {
+  font-family: var(--nerv-font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: var(--nerv-ink);
+}
+
+.nerv-shell .nerv-pattern-plate-band {
+  padding: 0.2rem 0.4rem;
+  border: 1px solid var(--nerv-border);
+  background: var(--nerv-bg);
+  font-family: var(--nerv-font-mono);
+  font-size: 0.6rem;
+  color: var(--nerv-accent);
+}
+
+.nerv-shell .nerv-pattern-switches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px;
+  margin-top: 0.25rem;
+}
+
+.nerv-shell .nerv-pattern-switch-btn {
+  padding: 0.22rem 0.35rem;
+  border: 1px solid var(--nerv-border);
+  background: var(--nerv-bg);
+  color: var(--nerv-ink-muted);
+  font-family: var(--nerv-font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.nerv-shell .nerv-pattern-switch-btn[data-active="true"] {
+  border-color: var(--_tone);
+  background: var(--_tone);
+  color: var(--_tone-ink, var(--nerv-accent-ink));
+}
+
+/* ── PlugDepthGauge (Depth Ladder + Ego Border + Vertical Lifelines ECG) ── */
+.nerv-shell .nerv-plug-grid {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1.15fr) minmax(0, 0.9fr);
+  background: var(--nerv-border-soft);
+  gap: 1px;
+}
+
+@media (max-width: 720px) {
+  .nerv-shell .nerv-plug-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.nerv-shell .nerv-plug-ladder {
+  position: relative;
+  background: var(--nerv-bg);
+  padding: 0.75rem 0.5rem;
+  min-height: 220px;
+}
+
+.nerv-shell .nerv-plug-ladder-track {
+  position: relative;
+  height: 100%;
+  min-height: 210px;
+  border-left: 2px solid var(--nerv-border-strong);
+  margin-left: 0.45rem;
+}
+
+.nerv-shell .nerv-plug-danger-zone {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-top: 1.5px dashed var(--nerv-alert);
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--nerv-alert-soft),
+    var(--nerv-alert-soft) 5px,
+    transparent 5px,
+    transparent 10px
+  );
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 0.25rem;
+}
+
+.nerv-shell .nerv-plug-danger-zone span {
+  font-family: var(--nerv-font-mono);
+  font-size: 0.52rem;
+  font-weight: 700;
+  color: var(--nerv-alert-text);
+  letter-spacing: 0.06em;
+}
+
+.nerv-shell .nerv-plug-tick {
+  position: absolute;
+  left: 0;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.nerv-shell .nerv-plug-tick-mark {
+  width: 8px;
+  height: 1px;
+  background: var(--nerv-ink-muted);
+}
+
+.nerv-shell .nerv-plug-tick[data-danger="true"] .nerv-plug-tick-mark {
+  background: var(--nerv-alert);
+}
+
+.nerv-shell .nerv-plug-tick-val {
+  font-family: var(--nerv-font-mono);
+  font-size: 0.58rem;
+  color: var(--nerv-ink-muted);
+}
+
+.nerv-shell .nerv-plug-tick[data-danger="true"] .nerv-plug-tick-val {
+  color: var(--nerv-alert-text);
+  font-weight: 700;
+}
+
+.nerv-shell .nerv-plug-carriage {
+  position: absolute;
+  left: -6px;
+  right: 0;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.12rem 0.3rem;
+  border: 1px solid var(--_tone);
+  background: var(--_tone);
+  color: var(--_tone-ink, var(--nerv-accent-ink));
+  font-family: var(--nerv-font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  box-shadow: var(--_tone-glow, none);
+  transition: top var(--nerv-dur-med) var(--nerv-ease-out);
+}
+
+.nerv-shell .nerv-plug-carriage-arrow {
+  font-size: 0.55rem;
+}
+
+.nerv-shell .nerv-plug-carriage-readout {
+  letter-spacing: 0.04em;
+}
+
+.nerv-shell .nerv-plug-pane {
+  background: var(--nerv-bg);
+  min-width: 0;
+}
+
+/* ── DummyOverride (Dummy System Matrix & Code 666 MAGI Firewall) ── */
+.nerv-shell .nerv-dummy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 3px;
+  padding: var(--nerv-space-3);
+  background: var(--nerv-bg);
+}
+
+.nerv-shell .nerv-dummy-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.25rem;
+  min-height: 4.35rem;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--nerv-border);
+  background: var(--nerv-surface);
+  color: var(--nerv-ink-muted);
+  transition:
+    background-color var(--nerv-dur-fast) var(--nerv-ease-out),
+    border-color var(--nerv-dur-fast) var(--nerv-ease-out);
+}
+
+.nerv-shell .nerv-dummy-tile[data-overtaken="true"] {
+  border: 1.5px solid var(--nerv-alert);
+  background: var(--nerv-alert-soft);
+  color: var(--nerv-alert-text);
+}
+
+.nerv-shell .nerv-dummy-tile[data-overtaken="true"][data-pulse="true"] {
+  background: var(--nerv-alert);
+  color: var(--nerv-alert-ink);
+  box-shadow: var(--nerv-alert-glow);
+}
+
+.nerv-shell .nerv-dummy-tile-idx {
+  font-family: var(--nerv-font-mono);
+  font-size: 0.55rem;
+  opacity: 0.78;
+}
+
+.nerv-shell .nerv-dummy-tile-main {
+  font-family: var(--nerv-font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.09em;
+  line-height: 1;
+}
+
+.nerv-shell .nerv-dummy-tile-sub {
+  font-family: var(--nerv-font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+}
+
+.nerv-shell .nerv-fw666-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.85fr);
+  gap: var(--nerv-space-3);
+  padding: var(--nerv-space-3);
+  background: var(--nerv-bg);
+}
+
+@media (max-width: 680px) {
+  .nerv-shell .nerv-fw666-stage {
+    grid-template-columns: 1fr;
+  }
+}
+
+.nerv-shell .nerv-fw666-attackers {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.nerv-shell .nerv-fw666-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--nerv-border-soft);
+  border-left: 3px solid var(--_tone);
+  background: var(--nerv-surface);
+}
+
+.nerv-shell .nerv-fw666-row-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--nerv-font-mono);
+  font-size: 0.625rem;
+  color: var(--nerv-ink);
+}
+
+.nerv-shell .nerv-fw666-row-meta span {
+  color: var(--_tone);
+  font-weight: 700;
+}
+
+.nerv-shell .nerv-fw666-bar-track {
+  height: 5px;
+  background: var(--nerv-bg);
+  border: 1px solid var(--nerv-border-soft);
+}
+
+.nerv-shell .nerv-fw666-bar-fill {
+  height: 100%;
+  background: var(--_tone);
+  transition: width var(--nerv-dur-med) var(--nerv-ease-out);
+}
+
+.nerv-shell .nerv-fw666-core {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: var(--nerv-space-4);
+  border: 2px solid var(--_tone);
+  outline: 1px solid var(--_tone);
+  outline-offset: -6px;
+  background: var(--_tone-soft);
+  text-align: center;
+}
+
+.nerv-shell .nerv-fw666-code {
+  font-family: var(--nerv-font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--_tone);
+}
+
+.nerv-shell .nerv-fw666-title {
+  font-family: var(--nerv-font-display);
+  font-size: 1.55rem;
+  letter-spacing: 0.08em;
+  color: var(--nerv-ink-strong);
+}
+
+.nerv-shell .nerv-fw666-status {
+  font-family: var(--nerv-font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--_tone);
+}
+
+/* ── LaunchSequence (Linked Vertical Catapult Checklist + Battery Cells) ── */
+.nerv-shell .nerv-launch-list {
+  list-style: none;
+  margin: 0;
+  padding: var(--nerv-space-3);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: var(--nerv-bg);
+}
+
+.nerv-shell .nerv-launch-row {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  gap: 0.55rem;
+}
+
+.nerv-shell .nerv-launch-spine {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.nerv-shell .nerv-launch-node {
+  width: 11px;
+  height: 11px;
+  margin-top: 0.65rem;
+  border: 2px solid var(--_tone, var(--nerv-border-strong));
+  background: var(--nerv-bg);
+  flex: 0 0 auto;
+}
+
+.nerv-shell .nerv-launch-row[data-status="cleared"] .nerv-launch-node,
+.nerv-shell .nerv-launch-row[data-status="engaging"] .nerv-launch-node {
+  background: var(--_tone);
+}
+
+.nerv-shell .nerv-launch-rail {
+  width: 2px;
+  flex: 1 1 auto;
+  min-height: 14px;
+  background: var(--nerv-border);
+}
+
+.nerv-shell .nerv-launch-row[data-status="cleared"] .nerv-launch-rail {
+  background: var(--nerv-nominal);
+}
+
+.nerv-shell .nerv-launch-slab {
+  margin-bottom: 0.4rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--nerv-border-soft);
+  border-left: 3px solid var(--_tone, var(--nerv-border));
+  background: var(--nerv-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.nerv-shell .nerv-launch-row[data-status="engaging"] .nerv-launch-slab {
+  border-color: var(--nerv-accent);
+  background: var(--nerv-accent-soft);
+}
+
+.nerv-shell .nerv-launch-slab-top,
+.nerv-shell .nerv-launch-slab-bot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.nerv-shell .nerv-launch-id-group {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.nerv-shell .nerv-launch-code {
+  font-family: var(--nerv-font-mono);
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: var(--_tone, var(--nerv-ink-muted));
+}
+
+.nerv-shell .nerv-launch-label {
+  font-family: var(--nerv-font-label);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--nerv-ink-strong);
+}
+
+.nerv-shell .nerv-launch-jp {
+  font-family: var(--nerv-font-title);
+  font-size: 0.625rem;
+  color: var(--nerv-ink-muted);
+}
+
+.nerv-shell .nerv-launch-status-tag {
+  font-family: var(--nerv-font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: var(--_tone, var(--nerv-ink-muted));
+}
+
+.nerv-shell .nerv-launch-cells {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.nerv-shell .nerv-launch-cell {
+  width: 9px;
+  height: 7px;
+  border: 1px solid var(--nerv-border-soft);
+  background: var(--nerv-bg);
+}
+
+.nerv-shell .nerv-launch-cell[data-lit="true"] {
+  border-color: var(--_tone);
+  background: var(--_tone);
+}
+
+.nerv-shell .nerv-launch-detail {
+  font-family: var(--nerv-font-mono);
+  font-size: 0.6rem;
+  color: var(--nerv-ink-muted);
+}
+
+/* ── LimiterRelease (Rebuild 2.22 The Beast / 3.33 Code 777) ── */
+.nerv-shell .nerv-limiter-frame[data-inverted="true"] {
+  border-color: var(--nerv-alert);
+  box-shadow: var(--nerv-alert-glow);
+}
+
+.nerv-shell .nerv-limiter-stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nerv-space-3);
+  padding: var(--nerv-space-3);
+  background: var(--nerv-bg);
+}
+
+.nerv-shell .nerv-limiter-rods {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+  gap: var(--nerv-space-2);
+}
+
+.nerv-shell .nerv-limiter-rod-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.35rem;
+  border: 1px solid var(--nerv-border);
+  background: var(--nerv-surface);
+  color: var(--nerv-ink-muted);
+  cursor: pointer;
+}
+
+.nerv-shell .nerv-limiter-rod-slot[data-ejected="true"] {
+  border-color: var(--nerv-alert);
+  background: var(--nerv-alert-soft);
+  color: var(--nerv-alert-text);
+}
+
+.nerv-shell .nerv-limiter-rod-id,
+.nerv-shell .nerv-limiter-rod-state {
+  font-family: var(--nerv-font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.nerv-shell .nerv-limiter-chamber {
+  position: relative;
+  width: 24px;
+  height: 76px;
+  border: 1px solid var(--nerv-border-strong);
+  background: var(--nerv-bg);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 3px;
+}
+
+.nerv-shell .nerv-limiter-rod-bar {
+  width: 14px;
+  height: 46px;
+  border: 1px solid var(--nerv-nominal);
+  background: var(--nerv-nominal);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 4px;
+  transition:
+    transform var(--nerv-dur-slow) var(--nerv-ease-snap),
+    background-color var(--nerv-dur-fast) var(--nerv-ease-out),
+    border-color var(--nerv-dur-fast) var(--nerv-ease-out);
+}
+
+.nerv-shell .nerv-limiter-rod-grip {
+  width: 8px;
+  height: 4px;
+  background: var(--nerv-bg);
+}
+
+.nerv-shell .nerv-limiter-rod-slot[data-ejected="true"] .nerv-limiter-rod-bar {
+  transform: translateY(-22px);
+  border-color: var(--nerv-alert);
+  background: var(--nerv-alert);
+}
+
+.nerv-shell .nerv-limiter-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--nerv-border);
+  background: var(--nerv-surface);
+  font-family: var(--nerv-font-mono);
+  font-size: 0.68rem;
+  color: var(--nerv-ink);
+}
+
+.nerv-shell .nerv-limiter-banner[data-inverted="true"] {
+  border: 1.5px solid var(--nerv-alert);
+  background: var(--nerv-alert);
+  color: var(--nerv-alert-ink);
+}
+
+/* ── WunderHud (AAA Wunder Spherical AR Bridge + NHG Fleet Bar) ── */
+.nerv-shell .nerv-wunder-frame[data-ignition="true"] {
+  border-color: var(--nerv-accent);
+  box-shadow: var(--nerv-glow);
+}
+
+.nerv-shell .nerv-wunder-fleet {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  border-top: 1px solid var(--nerv-border-soft);
+  background: var(--nerv-border-soft);
+}
+
+@media (max-width: 560px) {
+  .nerv-shell .nerv-wunder-fleet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.nerv-shell .nerv-wunder-ship {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 0.35rem 0.55rem;
+  background: var(--nerv-surface);
+  font-family: var(--nerv-font-mono);
+  font-size: 0.6rem;
+  color: var(--nerv-ink-muted);
+}
+
+.nerv-shell .nerv-wunder-ship strong {
+  color: var(--nerv-info);
+  letter-spacing: 0.08em;
+}
+
+.nerv-shell .nerv-wunder-ship[data-primary="true"] strong {
+  color: var(--nerv-accent);
+}

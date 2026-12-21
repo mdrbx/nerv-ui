@@ -1,4 +1,4 @@
-# Contributing to NERV-UI
+# Contributing to NERV-UI v2.0
 
 ## Getting Started
 
@@ -6,129 +6,78 @@
 git clone https://github.com/mdrbx/nerv-ui.git
 cd nerv-ui
 npm install
-npm run dev        # Start docs site at localhost:3000
-npm run build:lib  # Build the library to dist/
-npm run test       # Run tests
-npm run type-check # TypeScript check
+
+npm run dev             # Showcase & docs dev server at http://localhost:3000
+npm run build:lib       # Build @mdrbx/nerv-ui (ESM + CJS + DTS + LightningCSS)
+npm run build:registry  # Build 88 shadcn registry manifests -> apps/web/public/r/
+npm run build:llms      # Generate apps/web/public/llms.txt & llms-full.txt
+npm run test            # Run Vitest + axe-core + .nerv-shell CSS scoping tests
+npm run type-check      # Strict TypeScript check across library + web app
+npm run check:skill     # Verify SKILL.md catalogue matches all public v2 exports
+npm run build:web       # Export static Next.js 16 showcase -> apps/web/out/
+npm run check:links     # Validate all internal links across exported HTML pages
+npm run test:fixture    # Pack .tgz tarball & build real Vite + Next.js consumer fixtures
 ```
 
-## Component Structure
+---
 
-Each component lives in its own directory:
+## Monorepo Layout
 
+```text
+packages/
+├── nerv-ui/                 # @mdrbx/nerv-ui library source
+│   └── src/
+│       ├── shell/           # NervShell & NervPortalScope
+│       ├── theme/           # 5 themes, types, Canvas skins, SSR init script
+│       ├── clock/           # Unified 500 ms rAF clock & WCAG <= 3 Hz clamp
+│       ├── sfx/             # Procedural Web Audio API 8-cue synth
+│       ├── components/      # 32 accessible Base UI primitives
+│       ├── telemetry/       # 15 telemetry & theme-morphing charts
+│       ├── realtime/        # SyncModel, Waveform, HexField, Connectors, Crisis
+│       ├── command/         # SurveillanceWall, Reticle, TitleScreen, Monolith, etc.
+│       ├── canon/           # 9 iconic TV 1995 / EoE / Rebuild displays
+│       ├── three/           # @mdrbx/nerv-ui/3d (TopoMap)
+│       ├── flow/            # @mdrbx/nerv-ui/flow (LogicFlow, SystemMap)
+│       ├── post/            # @mdrbx/nerv-ui/post (WebGPU -> WebGL2 -> 2D bloom)
+│       └── styles/          # 100% .nerv-shell-scoped CSS compiled by LightningCSS
+└── registry/                # shadcn registry generator -> apps/web/public/r/
+apps/
+└── web/                     # Next.js 16 static showcase, catalog, 15 examples, docs
+skills/
+├── nerv-ui/                 # Canonical Agent Skill for building with v2.0
+└── nerv-ui-migrate-v2/      # Canonical Agent Skill for migrating v1.x -> v2.0
 ```
-src/components/ComponentName/
-├── ComponentName.tsx   # Component implementation
-├── index.ts            # Barrel export
-└── __tests__/
-    └── ComponentName.test.tsx
-```
 
-The barrel `index.ts` re-exports everything:
-
-```ts
-export { ComponentName } from "./ComponentName";
-export type { ComponentNameProps } from "./ComponentName";
-```
-
-All components are also exported from `src/components/index.ts`.
+---
 
 ## Component Patterns
 
-Every component **must** follow these patterns:
+Every component in `packages/nerv-ui/src/` **must** follow these invariants:
 
-### 1. "use client" directive
+1. **Zero Tailwind CSS & Zero Framer Motion**: Use pure CSS classes scoped strictly under `.nerv-shell` (verified automatically by `packages/nerv-ui/src/styles/styles.scoping.test.ts`), semantic `--nerv-*` custom properties, and the shared `subscribeNervClock` / `useNervBeat` clock.
+2. **All 5 Visual Worlds**: Never hardcode hex colors inside JSX or CSS. Use semantic tokens (`--nerv-accent`, `--nerv-nominal`, `--nerv-warning`, `--nerv-alert`, `--nerv-info`, `--nerv-harmonic`) and `useNervShell().skin` for Canvas / WebGL instruments so `original`, `modern`, `mono`, `wille`, and daylight `blueprint` all stay crisp.
+3. **`forwardRef` + Exported TypeScript Props**: Accept `ref`, spread native `HTMLAttributes`, and export all public prop & data types from the module barrel.
+4. **Accessibility & Safety**:
+   - Build interactive primitives on `@base-ui/react` and wrap portals in `<NervPortalScope>`.
+   - Encode status with non-color cues (`●`, `▲`, `■`, `◆` or text) so `mono` and `blueprint` remain unambiguous.
+   - Respect `@media (prefers-reduced-motion: reduce)` and never exceed `NERV_MAX_FLASH_HZ = 3` (WCAG 2.3.1).
+   - Keep Web Audio SFX opt-in (`useNervSfx()`).
+   - Ensure zero `axe-core` violations in Vitest.
 
-All components are client components (they use hooks, event handlers, or framer-motion):
+---
 
-```tsx
-"use client";
-```
+## Adding a New Component
 
-### 2. forwardRef + HTML attribute extension
+1. Implement the component in the appropriate `packages/nerv-ui/src/<domain>/` folder and export it from that folder's `index.ts` and `packages/nerv-ui/src/index.ts`.
+2. Add `.nerv-shell`-scoped CSS rules in `packages/nerv-ui/src/styles/` using only defined `--nerv-*` tokens.
+3. Register the component in:
+   - `packages/registry/registry.config.json` (`npm run build:registry` auto-updates `nerv-all`)
+   - `apps/web/src/lib/catalog.ts`
+   - `apps/web/src/components/CatalogPreview.tsx` and `CatalogCardPreview.tsx`
+   - `skills/nerv-ui/SKILL.md` (`<!-- catalog:start --> ... <!-- catalog:end -->`) and `skills/nerv-ui/references/component-catalog.md`
+4. Add unit + `axe-core` coverage in Vitest and run the full verification suite:
+   ```bash
+   npm run build:lib && npm run build:registry && npm run build:llms && npm run type-check && npm run test && npm run check:skill && npm run build:web && npm run check:links
+   ```
 
-Components must accept a `ref` and spread native HTML attributes:
-
-```tsx
-import { forwardRef, type HTMLAttributes } from "react";
-
-export interface MyComponentProps extends Omit<
-  HTMLAttributes<HTMLDivElement>,
-  "color" | "title"
-> {
-  // Custom props here
-  color?: "orange" | "green" | "cyan";
-  title?: string;
-}
-
-export const MyComponent = forwardRef<HTMLDivElement, MyComponentProps>(
-  function MyComponent(
-    { color = "orange", title, className = "", ...rest },
-    ref,
-  ) {
-    return (
-      <div ref={ref} className={`... ${className}`} {...rest}>
-        {/* content */}
-      </div>
-    );
-  },
-);
-```
-
-### 3. Exported TypeScript interface
-
-The props interface must be exported so consumers can extend or reference it.
-
-### 4. className prop
-
-Every component accepts `className` for style customization.
-
-## Design Rules
-
-- **`border-radius: 0`** — No rounded corners, ever. Sharp industrial angles only.
-- **NERV color palette** — Use the `nerv-*` Tailwind tokens (`nerv-orange`, `nerv-green`, `nerv-cyan`, `nerv-red`, `nerv-black`, `nerv-mid-gray`, `nerv-dark-gray`, `nerv-white`).
-- **Typography** — Use CSS custom property font families:
-  - `var(--font-nerv-display)` for headers/labels (Oswald)
-  - `var(--font-nerv-mono)` for data/terminal text (Fira Code)
-  - `var(--font-nerv-body)` for body text (Barlow Condensed)
-  - `var(--font-nerv-title)` for cinematic titles (Noto Serif JP)
-- **Uppercase tracking** — Labels use `uppercase tracking-[0.15em]` or `tracking-[0.2em]`
-- **Corner decorations** — Use L-bracket corner accents on cards and containers
-- **Animations** — Use framer-motion. Respect `prefers-reduced-motion`.
-
-## Adding Documentation Pages
-
-Documentation pages use MDX and live in `src/app/docs/components/`:
-
-1. Create `src/app/docs/components/your-component/page.mdx`
-2. Import the component and create interactive examples
-3. All imports in examples should use `from "@mdrbx/nerv-ui"`
-4. Add a link in the docs navigation
-
-## Testing
-
-Tests use Vitest + React Testing Library:
-
-```bash
-npm run test           # Single run
-npm run test:watch     # Watch mode
-npm run test:coverage  # Coverage report
-```
-
-Mock framer-motion in test files when needed:
-
-```tsx
-vi.mock("framer-motion", () => ({
-  motion: { div: "div", button: "button", span: "span" },
-  AnimatePresence: ({ children }) => children,
-}));
-```
-
-## Pull Request Process
-
-1. Create a feature branch from `master`
-2. Follow the component patterns above
-3. Add/update tests
-4. Run `npm run type-check` and `npm run test`
-5. Update `docs/COMPONENTS.md` if adding a new component
-6. Update `CHANGELOG.md` under `[Unreleased]`
+See [DESIGN-REFERENCES.md](DESIGN-REFERENCES.md) for visual craft guardrails.
