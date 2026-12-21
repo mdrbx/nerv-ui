@@ -821,23 +821,46 @@
 }
 
 /* ── EmergencyHex & EmergencyTakeover (Interlocking Honeycomb Wall) ── */
+@keyframes nerv-hex-ignite {
+  0% {
+    filter: brightness(2.4) contrast(1.18);
+    transform: scale(1.045);
+  }
+  40% {
+    filter: brightness(1.55) contrast(1.08);
+    transform: scale(1.01);
+  }
+  100% {
+    filter: brightness(1) contrast(1);
+    transform: scale(1);
+  }
+}
+
 .nerv-shell .nerv-emergency-hex {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition:
-    opacity var(--nerv-dur-fast) var(--nerv-ease-out),
-    transform var(--nerv-dur-fast) var(--nerv-ease-out);
+  transition: opacity 70ms steps(2, end);
 }
 
 .nerv-shell .nerv-emergency-hex[data-lit="false"] {
-  opacity: 0.1;
-  transform: scale(0.92);
+  opacity: 0.04;
+  transform: scale(0.96);
 }
 
 .nerv-shell .nerv-emergency-hex[data-lit="true"] {
   opacity: 1;
   transform: scale(1);
+}
+
+.nerv-shell:not([data-theme="blueprint"]) .nerv-emergency-hex[data-lit="true"][data-ignite="true"] {
+  animation: nerv-hex-ignite 210ms var(--nerv-ease-out) 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nerv-shell .nerv-emergency-hex[data-lit="true"][data-ignite="true"] {
+    animation: none;
+  }
 }
 
 .nerv-shell .nerv-emergency-takeover {

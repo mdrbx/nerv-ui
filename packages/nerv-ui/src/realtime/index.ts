@@ -15,7 +15,7 @@ export { EmergencyHex } from "./EmergencyHex";
 export type { EmergencyHexProps } from "./EmergencyHex";
 
 export { EmergencyTakeover } from "./EmergencyTakeover";
-export type { EmergencyTakeoverProps } from "./EmergencyTakeover";
+export type { EmergencyTakeoverProps, EmergencyTakeoverPattern } from "./EmergencyTakeover";
 
 export { AlertFlash } from "./AlertFlash";
 export type { AlertFlashProps, AlertFlashVariant } from "./AlertFlash";

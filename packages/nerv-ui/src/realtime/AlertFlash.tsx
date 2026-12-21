@@ -111,7 +111,7 @@ export const AlertFlash = forwardRef<HTMLDivElement, AlertFlashProps>(function A
         </div>
 
         <span className="nerv-type-mono" style={{ fontSize: "var(--nerv-text-2xs)", color: "var(--nerv-ink-muted)" }}>
-          {resolvedCode} · {safeHz.toFixed(1)} HZ (WCAG ≤ 3.0 HZ)
+          {resolvedCode} · {safeHz.toFixed(1)} HZ
         </span>
 
         {onDismiss && (

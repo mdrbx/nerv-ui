@@ -84,6 +84,7 @@ import {
   type ConnectorLayout,
   type ConnectorSequence,
   type DummyOverrideMode,
+  type EmergencyTakeoverPattern,
   type HexFieldMode,
   type ReticleMode,
   type SealingGlyphVariant,
@@ -104,6 +105,8 @@ export function CatalogPreview({ slug }: { slug: string }) {
   const [hexMode, setHexMode] = useState<HexFieldMode>("holding");
   const [connSeq, setConnSeq] = useState<ConnectorSequence>("seating");
   const [connLayout, setConnLayout] = useState<ConnectorLayout>("schematic");
+  const [takeoverPattern, setTakeoverPattern] = useState<EmergencyTakeoverPattern>("scatter");
+  const [takeoverRun, setTakeoverRun] = useState(0);
   const [topoPreset, setTopoPreset] = useState<TopoTerrainPreset>("geofront");
   const [sysMode, setSysMode] = useState<"triad" | "fleet">("triad");
   const [wavePhase, setWavePhase] = useState(18);
@@ -799,14 +802,36 @@ export function CatalogPreview({ slug }: { slug: string }) {
 
     case "emergency-takeover":
       return (
-        <EmergencyTakeover
-          open
-          contained
-          sound={false}
-          rows={4}
-          cols={6}
-          subtitle="CONTAINED PREVIEW // CLICK TRIGGER IN TOP PALETTE FOR FULLSCREEN"
-        />
+        <div className="site-stack-sm">
+          <div className="site-row-between">
+            <SegmentedControl
+              ariaLabel="Takeover ignition pattern"
+              value={takeoverPattern}
+              onValueChange={(v) => {
+                setTakeoverPattern(v as EmergencyTakeoverPattern);
+                setTakeoverRun((r) => r + 1);
+              }}
+              options={[
+                { value: "scatter", label: "SCATTER (ANIME)" },
+                { value: "radial", label: "RADIAL" },
+                { value: "diagonal", label: "DIAGONAL" },
+              ]}
+            />
+            <Button size="sm" variant="danger" onClick={() => setTakeoverRun((r) => r + 1)}>
+              RE-IGNITE
+            </Button>
+          </div>
+          <EmergencyTakeover
+            key={`${takeoverPattern}-${takeoverRun}`}
+            open
+            contained
+            pattern={takeoverPattern}
+            sound={false}
+            rows={4}
+            cols={6}
+            subtitle="CONTAINED PREVIEW // CLICK TRIGGER IN TOP PALETTE FOR FULLSCREEN"
+          />
+        </div>
       );
 
     case "alert-flash":

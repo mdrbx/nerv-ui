@@ -12,6 +12,8 @@ export interface EmergencyHexProps extends HTMLAttributes<HTMLDivElement> {
   lit?: boolean;
   /** Alternate high-contrast broadcast frame (dark core + bright inner bars & triangles). */
   inverted?: boolean;
+  /** Snap incandescent CRT phosphor flash (~210 ms) when illuminated. */
+  ignite?: boolean;
   /** Width in pixels (height scales to exact flat-top hexagon geometry: W * sqrt(3)/2). */
   size?: number;
 }
@@ -44,6 +46,7 @@ export const EmergencyHex = forwardRef<HTMLDivElement, EmergencyHexProps>(
       tone = "alert",
       lit = true,
       inverted = false,
+      ignite = false,
       size = 128,
       className,
       style,
@@ -67,6 +70,7 @@ export const EmergencyHex = forwardRef<HTMLDivElement, EmergencyHexProps>(
         data-tone={tone}
         data-lit={lit ? "true" : "false"}
         data-inverted={inverted ? "true" : undefined}
+        data-ignite={ignite && lit ? "true" : undefined}
         data-bloom={lit ? "box" : undefined}
         className={cx("nerv-emergency-hex", className)}
         style={{ width: size, height, ...style }}
