@@ -573,6 +573,35 @@
   gap: var(--nerv-space-3);
 }
 
+.nerv-shell .nerv-emergency-banner-code {
+  position: relative;
+  padding: 0.2rem 0.45rem;
+  background: var(--_tone);
+  color: var(--_tone-ink);
+  font-size: var(--nerv-text-xs);
+  font-weight: 700;
+}
+
+/* Deepen bright fills behind small, light lettering. */
+.nerv-shell[data-theme="original"] .nerv-emergency-banner[data-tone="alert"] .nerv-emergency-banner-code,
+.nerv-shell[data-theme="modern"] .nerv-emergency-banner[data-tone="alert"] .nerv-emergency-banner-code,
+.nerv-shell[data-theme="wille"] .nerv-emergency-banner[data-tone="alert"] .nerv-emergency-banner-code,
+.nerv-shell[data-theme="modern"] .nerv-emergency-banner[data-tone="info"] .nerv-emergency-banner-code {
+  background: color-mix(in srgb, var(--_tone) 84%, var(--nerv-bg));
+}
+
+/* Keep the code legible throughout the alert beat. */
+@media (prefers-reduced-motion: no-preference) {
+  .nerv-shell .nerv-emergency-banner[data-tone="alert"] .nerv-emergency-banner-code::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border: 1px solid var(--_tone);
+    pointer-events: none;
+    animation: nerv-beat-step calc(var(--nerv-beat) * 2) steps(1, end) infinite;
+  }
+}
+
 .nerv-shell .nerv-emergency-banner-title {
   margin: 0;
   font-family: var(--nerv-font-display);

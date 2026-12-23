@@ -13,6 +13,13 @@ export interface EmergencyBannerProps extends Omit<HTMLAttributes<HTMLDivElement
   onDismiss?: () => void;
 }
 
+const DEFAULT_CODES: Record<NonNullable<EmergencyBannerProps["tone"]>, string> = {
+  alert: "▲ ALERT",
+  warning: "◆ WARN",
+  info: "◇ INFO",
+  nominal: "● NOMINAL",
+};
+
 export const EmergencyBanner = forwardRef<HTMLDivElement, EmergencyBannerProps>(
   function EmergencyBanner(
     {
@@ -30,8 +37,6 @@ export const EmergencyBanner = forwardRef<HTMLDivElement, EmergencyBannerProps>(
     },
     ref
   ) {
-    const tapeTone = tone === "warning" ? "warning" : undefined;
-
     return (
       <div
         ref={ref}
@@ -45,25 +50,15 @@ export const EmergencyBanner = forwardRef<HTMLDivElement, EmergencyBannerProps>(
         {hazardStripes && (
           <div
             className={cx("nerv-hazard-tape", animateStripes && "nerv-hazard-animated")}
-            data-tone={tapeTone}
+            data-tone={tone}
             aria-hidden="true"
           />
         )}
 
         <div className="nerv-emergency-banner-inner">
           <div className="nerv-emergency-banner-head">
-            <span
-              className={cx("nerv-type-mono", tone === "alert" && "nerv-blink")}
-              style={{
-                padding: "0.2rem 0.45rem",
-                background: "var(--_tone)",
-                color: "var(--_tone-ink)",
-                fontSize: "var(--nerv-text-xs)",
-                fontWeight: 700,
-              }}
-              aria-hidden="true"
-            >
-              {code ?? (tone === "alert" ? "▲ ALERT" : tone === "warning" ? "◆ WARN" : "● INFO")}
+            <span className="nerv-type-mono nerv-emergency-banner-code">
+              {code ?? DEFAULT_CODES[tone]}
             </span>
             <div>
               <h2 className="nerv-emergency-banner-title">{title}</h2>
@@ -89,8 +84,8 @@ export const EmergencyBanner = forwardRef<HTMLDivElement, EmergencyBannerProps>(
 
         {hazardStripes && (
           <div
-            className={cx("nerv-hazard-tape", animateStripes && "nerv-hazard-animated")}
-            data-tone={tapeTone}
+            className={cx("nerv-hazard-tape", animateStripes && "nerv-hazard-animated nerv-hazard-reverse")}
+            data-tone={tone}
             aria-hidden="true"
           />
         )}
