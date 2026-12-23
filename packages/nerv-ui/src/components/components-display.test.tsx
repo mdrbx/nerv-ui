@@ -75,11 +75,49 @@ describe("Phase 1 Display & Navigation Primitives", () => {
     expect(onPageChange).toHaveBeenCalledWith(3);
   });
 
+  it.each([
+    ["alert", "▲ ALERT"],
+    ["warning", "◆ WARN"],
+    ["info", "◇ INFO"],
+    ["nominal", "● NOMINAL"],
+  ] as const)("matches EmergencyBanner code and both hazard bands to %s", (tone, label) => {
+    render(<NervShell><EmergencyBanner tone={tone} /></NervShell>);
+
+    const banner = screen.getByRole("alert");
+    expect(banner).toHaveTextContent(label);
+    const bands = banner.querySelectorAll(".nerv-hazard-tape");
+    expect(bands).toHaveLength(2);
+    for (const band of bands) {
+      expect(band).toHaveAttribute("data-tone", tone);
+      expect(band).toHaveClass("nerv-hazard-animated");
+    }
+    expect(bands[0]).not.toHaveClass("nerv-hazard-reverse");
+    expect(bands[1]).toHaveClass("nerv-hazard-reverse");
+  });
+
+  it("preserves custom banner codes and supports static or hidden stripes", () => {
+    const { rerender } = render(
+      <NervShell>
+        <EmergencyBanner tone="nominal" code="CODE 601" animateStripes={false} />
+      </NervShell>
+    );
+
+    const banner = screen.getByRole("alert");
+    expect(screen.getByText("CODE 601")).not.toHaveAttribute("aria-hidden", "true");
+    expect(banner).not.toHaveTextContent("NOMINAL");
+    expect(banner.querySelectorAll(".nerv-hazard-tape")).toHaveLength(2);
+    expect(banner.querySelector(".nerv-hazard-animated")).toBeNull();
+
+    rerender(<NervShell><EmergencyBanner hazardStripes={false} /></NervShell>);
+    expect(screen.getByRole("alert").querySelector(".nerv-hazard-tape")).toBeNull();
+  });
+
   it("passes axe-core checks on Display & Navigation primitives", async () => {
     const { container } = render(
       <NervShell theme="wille">
         <main>
           <Breadcrumb items={[{ label: "Root", href: "#root" }, { label: "Current" }]} />
+          <EmergencyBanner tone="nominal" title="System online" />
           <Card title="Telemetry">
             <Badge tone="nominal">Nominal</Badge>
             <Divider label="Split" />

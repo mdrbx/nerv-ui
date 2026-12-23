@@ -66,25 +66,20 @@
 
 /* Hazard chevron tape — adapts cleanly to every theme (including Mono & Blueprint) */
 .nerv-shell .nerv-hazard-tape {
+  --_tape-color: var(--nerv-alert);
   height: 10px;
+  /* At 45 degrees, half the diagonal spans one full tile horizontally.
+     Keep this repeat aligned with the 32px travel of nerv-hazard-slide. */
   background-image: repeating-linear-gradient(
     -45deg,
-    var(--nerv-alert) 0px,
-    var(--nerv-alert) 8px,
-    var(--nerv-bg) 8px,
-    var(--nerv-bg) 16px
+    var(--_tape-color) 0 25%,
+    var(--nerv-bg) 25% 50%
   );
   background-size: 32px 32px;
 }
 
-.nerv-shell .nerv-hazard-tape[data-tone="warning"] {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    var(--nerv-warning) 0px,
-    var(--nerv-warning) 8px,
-    var(--nerv-bg) 8px,
-    var(--nerv-bg) 16px
-  );
+.nerv-shell .nerv-hazard-tape[data-tone] {
+  --_tape-color: var(--_tone, var(--nerv-alert));
 }
 
 .nerv-shell .nerv-hazard-animated {
